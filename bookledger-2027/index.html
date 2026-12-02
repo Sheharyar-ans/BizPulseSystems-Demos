@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BookLedger 2027 Pro — Offline Business Bookkeeping &amp; Invoice Software</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --sidebar: #0b1220;
+    --sidebar-hover: rgba(255,255,255,0.08);
+    --accent: #0f766e;
+    --accent-2: #14b8a6;
+    --accent-soft: rgba(15,118,110,0.12);
+    --emerald: #059669;
+    --emerald-bg: #ecfdf5;
+    --rose: #dc2626;
+    --rose-bg: #fef2f2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 20px rgba(15,23,42,0.04);
+  }
+  body.dark {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #283548;
+    --emerald-bg: rgba(5,150,105,0.18);
+    --rose-bg: rgba(220,38,38,0.18);
+    --amber-bg: rgba(217,119,6,0.18);
+    --blue-bg: rgba(37,99,235,0.18);
+    --shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+  button { cursor: pointer; }
+
+  .app-shell { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--sidebar); color: #cbd5e1; padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 4px 6px; }
+  .brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px; flex-shrink: 0; overflow: hidden; }
+  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand h1 { margin: 0; font-size: 15px; color: #fff; font-weight: 700; line-height: 1.2; }
+  .brand small { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+  .mode-box { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px; }
+  .mode-box span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin-bottom: 5px; font-weight: 700; }
+  .mode-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mode-pills button { border: 0; border-radius: 7px; padding: 6px; font-size: 12px; font-weight: 600; background: transparent; color: #94a3b8; transition: 0.15s; }
+  .mode-pills button.active { background: var(--accent); color: #fff; }
+
+  .nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; color: #cbd5e1; padding: 9px 11px; border-radius: 9px; font-weight: 500; transition: 0.15s; }
+  .nav button:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav button.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .nav-icon { width: 18px; text-align: center; font-size: 15px; opacity: 0.9; }
+
+  .sidebar-footer { border-top: 1px solid rgba(255,255,255,0.09); padding-top: 12px; font-size: 11px; color: #94a3b8; display: flex; flex-direction: column; gap: 7px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-weight: 600; font-size: 11px; width: fit-content; }
+  .pill-ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+  .pill-pc { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .mobile-menu-btn { display: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+  .page-title { margin: 0; font-size: 17px; font-weight: 700; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .banner { padding: 9px 24px; font-size: 13px; display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .banner.show { display: flex; }
+  .banner-demo { background: var(--blue-bg); color: var(--blue); }
+  .banner-warn { background: var(--amber-bg); color: #92400e; }
+  .banner-update { background: var(--emerald-bg); color: var(--emerald); }
+  body.dark .banner-warn { color: #fcd34d; }
+
+  .content { padding: 20px 24px 52px; max-width: 1360px; width: 100%; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #0d9488; }
+  .btn-navy { background: #0f172a; color: #fff; border-color: #0f172a; }
+  body.dark .btn-navy { background: #334155; border-color: #475569; }
+  .btn-danger { background: var(--rose-bg); color: var(--rose); border-color: rgba(220,38,38,0.25); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 18px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 5px 0 3px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .pos { color: var(--emerald); }
+  .neg { color: var(--rose); }
+  .warn { color: var(--amber); }
+
+  .grid-charts { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--surface); color: var(--text); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-income, .badge-paid { background: var(--emerald-bg); color: var(--emerald); }
+  .badge-expense, .badge-overdue { background: var(--rose-bg); color: var(--rose); }
+  .badge-pending, .badge-quote { background: var(--amber-bg); color: var(--amber); }
+  .badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #10b981); border-radius: 999px; transition: width 0.3s; }
+
+  body.starter-mode .pro-only { display: none !important; }
+
+  /* Onboarding & Print Modals */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; backdrop-filter: blur(3px); }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+
+  .wizard-steps { display: flex; gap: 8px; margin-bottom: 18px; }
+  .wizard-step { flex: 1; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+  .wizard-step.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  .invoice-paper { border: 1px solid var(--border); border-radius: 10px; padding: 28px; background: #fff; color: #0f172a; }
+  .invoice-paper th { background: #f8fafc; color: #475569; }
+  .invoice-paper td, .invoice-paper th { border-color: #e2e8f0; }
+  .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #0f172a; padding-bottom: 16px; margin-bottom: 18px; }
+  .inv-totals { margin-left: auto; width: 270px; margin-top: 14px; }
+  .inv-totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .inv-totals .grand { font-size: 16px; font-weight: 800; border-top: 2px solid #0f172a; padding-top: 8px; margin-top: 6px; }
+
+  .empty-box { text-align: center; padding: 34px 18px; color: var(--muted); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none; z-index: 70; }
+  .toast.show { display: block; }
+
+  @media (max-width: 980px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: -280px; top: 0; z-index: 40; width: 264px; transition: left 0.2s; }
+    .sidebar.open { left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .grid-charts, .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff !important; color: #0f172a !important; }
+    .sidebar, .topbar, .banner, .no-print, .toast { display: none !important; }
+    .app-shell { display: block; }
+    .content { padding: 0; }
+    .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
+    .modal { box-shadow: none; border: 0; max-height: none; padding: 0; max-width: 100%; }
+    .invoice-paper { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo" id="sidebarLogoBox">BL</div>
+      <div>
+        <h1 id="sidebarBizName">BookLedger 2027</h1>
+        <small id="sidebarStoreBrand">by BizPulse Systems</small>
+      </div>
+    </div>
+
+    <div class="mode-box">
+      <span>Workspace Mode</span>
+      <div class="mode-pills">
+        <button type="button" id="btnModeStarter" onclick="setMode('starter')">Starter</button>
+        <button type="button" id="btnModePro" class="active" onclick="setMode('pro')">Pro</button>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button type="button" class="active" data-view="dashboard" onclick="switchView('dashboard')"><span class="nav-icon">&#9635;</span> 2027 Dashboard</button>
+      <button type="button" data-view="ledger" onclick="switchView('ledger')"><span class="nav-icon">&#8645;</span> Income &amp; Expenses</button>
+      <button type="button" data-view="invoices" onclick="switchView('invoices')"><span class="nav-icon">&#9993;</span> Invoices &amp; Quotes</button>
+      <button type="button" class="pro-only" data-view="clients" onclick="switchView('clients')"><span class="nav-icon">&#9786;</span> Clients</button>
+      <button type="button" class="pro-only" data-view="recurring" onclick="switchView('recurring')"><span class="nav-icon">&#8635;</span> Subscriptions</button>
+      <button type="button" data-view="tax" onclick="switchView('tax')"><span class="nav-icon">&#9878;</span> 2027 Tax &amp; P&amp;L</button>
+      <button type="button" data-view="settings" onclick="switchView('settings')"><span class="nav-icon">&#9881;</span> PC Database &amp; Updates</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="pill pill-ok"><span class="dot"></span> Offline Local Ready</span>
+      <span class="pill pill-pc" id="pcSyncPill" style="display:none;"><span class="dot"></span> PC File Synced</span>
+      <div id="footerBrandText">BizPulse Systems &bull; v2.0.0</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">&#9776; Menu</button>
+        <h2 class="page-title" id="topbarTitle">2027 Business Overview</h2>
+      </div>
+      <div class="topbar-actions">
+        <select id="quickPeriodFilter" onchange="renderAll()" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--text);">
+          <option value="all">Full Year 2027</option>
+          <option value="Q1">Q1 (Jan–Mar 2027)</option>
+          <option value="Q2">Q2 (Apr–Jun 2027)</option>
+          <option value="Q3">Q3 (Jul–Sep 2027)</option>
+          <option value="Q4">Q4 (Oct–Dec 2027)</option>
+          <option value="01">Jan 2027</option><option value="02">Feb 2027</option><option value="03">Mar 2027</option>
+          <option value="04">Apr 2027</option><option value="05">May 2027</option><option value="06">Jun 2027</option>
+          <option value="07">Jul 2027</option><option value="08">Aug 2027</option><option value="09">Sep 2027</option>
+          <option value="10">Oct 2027</option><option value="11">Nov 2027</option><option value="12">Dec 2027</option>
+        </select>
+        <button type="button" class="btn" onclick="toggleTheme()" id="btnThemeToggle" title="Dark/Light mode">&#9790; Theme</button>
+        <button type="button" class="btn btn-primary" onclick="switchView('ledger');document.getElementById('txAmount').focus();">+ Add Entry</button>
+        <button type="button" class="btn" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">Backup DB</button>
+      </div>
+    </header>
+
+    <div class="banner banner-demo" id="demoBanner">
+      <span><strong>FREE INTERACTIVE DEMO (SANDBOX):</strong> Exploring sample 2027 records. Saving, CSV/JSON export &amp; PDF printing are unlocked in the full Etsy edition.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="resetDemoData()">Reset Demo</button>
+        <a href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="text-decoration:none;">Get Full Offline Version on Etsy &rarr;</a>
+      </div>
+    </div>
+
+    <div class="banner banner-warn" id="backupBanner">
+      <span id="backupBannerText"><strong>Local Backup Reminder:</strong> Your records live privately on this PC. Save a weekly backup file or link a local PC database file so nothing is ever lost.</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sm btn-navy" onclick="saveDatabaseSnapshot()">Save Backup Now</button>
+        <button type="button" class="btn btn-sm" onclick="switchView('settings')">Link PC File</button>
+      </div>
+    </div>
+
+    <div class="banner banner-update" id="updateBanner">
+      <span id="updateBannerText"><strong>Update Available!</strong> A new version is ready on GitHub.</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sm btn-primary" onclick="openUpdateModal()">View Update &amp; Backup</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Gross Income</div>
+            <div class="kpi-val pos" id="kpiIncome">$0.00</div>
+            <div class="kpi-sub" id="kpiIncomeCount">0 income entries</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Total Expenses</div>
+            <div class="kpi-val neg" id="kpiExpense">$0.00</div>
+            <div class="kpi-sub" id="kpiDeductibleSub">$0.00 tax-deductible</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net Profit</div>
+            <div class="kpi-val" id="kpiProfit">$0.00</div>
+            <div class="kpi-sub" id="kpiMargin">0.0% profit margin</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. Tax Reserve</div>
+            <div class="kpi-val warn" id="kpiTax">$0.00</div>
+            <div class="kpi-sub" id="kpiTaxRateLabel">20% of net profit</div>
+          </div>
+        </div>
+
+        <div class="grid-charts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">2027 Monthly Cashflow &amp; Profit Trend</h3>
+                <p class="card-sub">Bars show Income vs Expenses; teal line tracks Net Profit</p>
+              </div>
+              <span class="badge badge-neutral" id="chartCurrencyBadge">USD ($)</span>
+            </div>
+            <div id="monthlyChartWrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Expense Breakdown &amp; 2027 Goal</h3>
+                <p class="card-sub">Where your business spending goes</p>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="switchView('settings')">Goal Settings</button>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+                <span id="goalProgressText">$0.00 / $60,000.00</span>
+                <span id="goalPctText">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="goalProgressBar" style="width:0%"></div></div>
+            </div>
+            <div id="expenseDonutWrap"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Action &amp; Cashflow Alerts</h3>
+            </div>
+            <div id="alertsWrap" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent 2027 Transactions</h3>
+              <button type="button" class="btn btn-sm" onclick="switchView('ledger')">Full Ledger &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+                <tbody id="recentTxBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEDGER -->
+      <section class="view" id="view-ledger">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="txFormTitle">Record Income or Expense</h3>
+              <p class="card-sub">Saves automatically to your local PC database</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn btn-sm" title="Import bank statement CSV">
+                &#128229; Import Bank CSV
+                <input type="file" accept=".csv" style="display:none;" onchange="importBankCSV(event)" />
+              </label>
+              <button type="button" class="btn btn-sm" id="btnCancelTxEdit" style="display:none;" onclick="resetTxForm()">Cancel Edit</button>
+            </div>
+          </div>
+          <form onsubmit="saveTransaction(event)">
+            <input type="hidden" id="txEditId" />
+            <div class="form-grid">
+              <div class="field"><label>Type</label><select id="txType" onchange="populateTxCategories()"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select></div>
+              <div class="field"><label>Date</label><input type="date" id="txDate" required /></div>
+              <div class="field"><label>Category</label><select id="txCategory"></select></div>
+              <div class="field"><label>Amount</label><input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required /></div>
+              <div class="field"><label>Description / Client / Vendor</label><input type="text" id="txDesc" placeholder="Client payment or vendor expense" required /></div>
+              <div class="field"><label>Payment Method</label><select id="txMethod"><option>Bank Transfer</option><option>Card / Stripe</option><option>Cash</option><option>PayPal / Wise</option><option>Check</option></select></div>
+              <div class="field pro-only"><label>Receipt / Ref #</label><input type="text" id="txRef" placeholder="Optional # or note" /></div>
+              <div class="field pro-only"><label>Tax Deductible?</label><select id="txDeductible"><option value="yes">Yes (Business)</option><option value="no">No / N/A</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btnSaveTx" style="margin-top:12px;">Save Entry</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">2027 Ledger History</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="txSearch" placeholder="Search description, ref, category..." oninput="renderLedger()" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--text);" />
+              <select id="txTypeFilter" onchange="renderLedger()" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--text);">
+                <option value="all">All Types</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Method</th><th class="pro-only">Ref</th><th class="pro-only">Tax Ded.</th><th>Amount</th><th>Actions</th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVOICES & QUOTES -->
+      <section class="view" id="view-invoices">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Create Branded Invoice or Quote</h3>
+              <p class="card-sub">Supports your uploaded business logo, discounts, deposits, PDF printing &amp; 1-click ledger sync</p>
+            </div>
+          </div>
+          <form onsubmit="saveInvoice(event)">
+            <div class="form-grid">
+              <div class="field"><label>Document Type</label><select id="invDocType"><option value="invoice">Invoice</option><option value="quote">Quote / Estimate</option></select></div>
+              <div class="field"><label>Document #</label><input type="text" id="invNumber" required /></div>
+              <div class="field"><label>Client Name</label><input type="text" id="invClientName" list="clientNamesList" placeholder="Client or Company" required /><datalist id="clientNamesList"></datalist></div>
+              <div class="field"><label>Client Email / Address</label><input type="text" id="invClientEmail" placeholder="client@company.com" /></div>
+              <div class="field"><label>Issue Date</label><input type="date" id="invDate" required /></div>
+              <div class="field"><label>Due Date</label><input type="date" id="invDue" required /></div>
+              <div class="field"><label>Discount (%)</label><input type="number" id="invDiscountPct" step="0.5" min="0" max="100" value="0" /></div>
+              <div class="field"><label>Tax / VAT (%)</label><input type="number" id="invTaxPct" step="0.1" min="0" value="0" /></div>
+              <div class="field"><label>Deposit / Paid Already</label><input type="number" id="invDeposit" step="0.01" min="0" value="0" /></div>
+            </div>
+            <div style="margin-top:14px;">
+              <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Line Items</label>
+              <div id="invItemsWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+              <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="addInvoiceLineRow()">+ Add Line Item</button>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label>Payment Instructions / Terms</label>
+              <input type="text" id="invNotes" value="Thank you for your business! Payment due on or before the due date." />
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;">Save &amp; Preview PDF</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Saved Invoices &amp; Quotes</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Type</th><th>Client</th><th>Due Date</th><th>Total</th><th>Balance Due</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="invoicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTS (PRO) -->
+      <section class="view" id="view-clients">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Add Client</h3></div>
+          <form onsubmit="saveClient(event)">
+            <div class="form-grid">
+              <div class="field"><label>Client / Business Name</label><input type="text" id="clName" required /></div>
+              <div class="field"><label>Email</label><input type="email" id="clEmail" /></div>
+              <div class="field"><label>Phone</label><input type="text" id="clPhone" /></div>
+              <div class="field"><label>Notes</label><input type="text" id="clNotes" placeholder="Payment terms or project notes" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Add Client</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Client Directory</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Notes</th><th>Total Billed</th><th>Actions</th></tr></thead>
+              <tbody id="clientsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECURRING SUBSCRIPTIONS (PRO) -->
+      <section class="view" id="view-recurring">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recurring Subscriptions &amp; Fixed Overhead</h3>
+              <p class="card-sub">Track recurring expenses, spot tools to cancel, and log renewals in 1 click</p>
+            </div>
+          </div>
+          <form onsubmit="saveSub(event)">
+            <div class="form-grid">
+              <div class="field"><label>Service / Tool Name</label><input type="text" id="subName" placeholder="e.g., Hosting, Insurance, Rent" required /></div>
+              <div class="field"><label>Amount</label><input type="number" id="subCost" step="0.01" min="0.01" required /></div>
+              <div class="field"><label>Billing Cycle</label><select id="subCycle"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+              <div class="field"><label>Next Renewal Date</label><input type="date" id="subNextDate" required /></div>
+              <div class="field"><label>Decision Status</label><select id="subStatus"><option value="keep">Essential (Keep)</option><option value="review">Review / Cancel</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Save Subscription</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Tracked Subscriptions</h3><strong id="subAnnualSummary">Annualized Overhead: $0.00/yr</strong></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tool / Expense</th><th>Cycle</th><th>Cost</th><th>Next Renewal</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="subsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2027 TAX & P&L -->
+      <section class="view" id="view-tax">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">2027 Profit &amp; Loss + Quarterly Tax Summary</h3>
+              <p class="card-sub" id="taxRegimeNote">Organized for bookkeeping preparation — consult a qualified CPA/accountant for official tax filing</p>
+            </div>
+            <button type="button" class="btn btn-navy" onclick="window.print()">Print Tax Summary</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>2027 Quarter</th><th>Income</th><th>Expenses</th><th>Tax-Deductible</th><th>Net Profit</th><th>Est. Tax Reserve</th></tr></thead>
+              <tbody id="taxQuarterBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">2027 Category Summary</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th>Type</th><th>Entries</th><th>Total</th></tr></thead>
+              <tbody id="taxCategoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS, PC DATABASE & GITHUB UPDATES -->
+      <section class="view" id="view-settings">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Your Business Profile &amp; Branding</h3></div>
+            <form onsubmit="saveSettings(event)">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field"><label>Business Name (Appears on Workspace &amp; Invoices)</label><input type="text" id="setBizName" required /></div>
+                <div class="field">
+                  <label>Upload Your Business Logo (Optional, stored locally for Invoices)</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="file" accept="image/*" onchange="uploadBizLogo(event)" />
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeBizLogo()">Remove</button>
+                  </div>
+                </div>
+                <div class="field"><label>Business Address / Tax ID</label><input type="text" id="setBizAddress" placeholder="123 Main St, City, Country" /></div>
+                <div class="field"><label>Contact Email / Phone</label><input type="text" id="setBizContact" placeholder="hello@yourbusiness.com" /></div>
+                <div class="field">
+                  <label>Currency</label>
+                  <select id="setCurrency">
+                    <option value="USD|$">USD ($ — United States)</option>
+                    <option value="GBP|£">GBP (£ — United Kingdom)</option>
+                    <option value="CAD|CA$">CAD (CA$ — Canada)</option>
+                    <option value="AUD|A$">AUD (A$ — Australia)</option>
+                    <option value="EUR|€">EUR (€ — Europe)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Date Format &amp; Tax Preset</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <select id="setDateFmt"><option value="US">MM/DD/YYYY (US)</option><option value="INTL">DD/MM/YYYY (UK/CA/AU)</option></select>
+                    <select id="setTaxRegime"><option value="US">USA (IRS Schedule C)</option><option value="UK">UK (HMRC Self-Assess)</option><option value="CA">Canada (CRA T2125)</option><option value="AU">Australia (ATO BAS)</option></select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Tax Reserve (%) &amp; 2027 Revenue Goal</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <input type="number" id="setTaxRate" min="0" max="60" step="0.5" />
+                    <input type="number" id="setAnnualGoal" min="100" step="100" />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:14px;">Save Profile &amp; Settings</button>
+            </form>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Local PC Database &amp; Backup</h3></div>
+              <p class="card-sub" style="margin-bottom:12px;">
+                Every change saves automatically to your browser's IndexedDB vault. On Chrome/Edge (Windows &amp; Mac), you can also <strong>link a real `.json` database file directly on your PC hard drive</strong> for automatic live disk saves!
+              </p>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <button type="button" class="btn btn-primary" onclick="linkNewPCFile()">&#128190; Create &amp; Auto-Sync New PC Database File (.json)</button>
+                <button type="button" class="btn" onclick="openExistingPCFile()">&#128194; Open Existing PC Database File (.json)</button>
+                <div id="pcFileStatusText" style="font-size:12px;color:var(--muted);">No external PC file linked yet (using Browser IndexedDB Vault).</div>
+                <hr style="border:0;border-top:1px solid var(--border);width:100%;margin:4px 0;" />
+                <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">Download Manual Backup (.json)</button>
+                <label class="btn" style="justify-content:center;">
+                  Restore from JSON Backup File
+                  <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+                </label>
+                <button type="button" class="btn" onclick="exportCSV()">Export All Entries to CSV (Excel / Sheets)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Software Updates &amp; Workspace Reset</h3></div>
+              <p class="card-sub" id="versionMetaText" style="margin-bottom:10px;"></p>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <button type="button" class="btn" onclick="checkForUpdates(true)">&#8635; Check for Updates via GitHub</button>
+                <label style="font-size:12px;display:flex;align-items:center;gap:8px;color:var(--muted);">
+                  <input type="checkbox" id="chkAutoUpdate" onchange="toggleAutoUpdateCheck()" /> Automatically check GitHub for updates when online
+                </label>
+                <hr style="border:0;border-top:1px solid var(--border);width:100%;margin:4px 0;" />
+                <button type="button" class="btn" onclick="loadSampleData()">Load Sample 2027 Test Data</button>
+                <button type="button" class="btn btn-danger" onclick="clearAllData()">Wipe Data &amp; Re-run Setup Wizard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- FIRST-RUN ONBOARDING WIZARD (PRODUCTION CLIENT EDITION) -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal" style="max-width:600px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">Welcome to BookLedger 2027</h2>
+        <small style="color:var(--muted);" id="wizardBrandSub">by BizPulse Systems &bull; 30-Second Local Setup</small>
+      </div>
+      <span class="badge badge-income">100% Offline</span>
+    </div>
+    <div class="wizard-steps">
+      <div class="wizard-step active" id="wizTab1">1. Your Business</div>
+      <div class="wizard-step" id="wizTab2">2. Currency &amp; Tax</div>
+      <div class="wizard-step" id="wizTab3">3. Mode &amp; PC Vault</div>
+    </div>
+
+    <div id="wizPane1">
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field"><label>Your Business or Studio Name *</label><input type="text" id="wizBizName" placeholder="e.g., Horizon Design LLC or Sarah's Studio" /></div>
+        <div class="field"><label>Business Address (Optional — appears on PDF invoices)</label><input type="text" id="wizBizAddress" placeholder="City, State / Postcode" /></div>
+        <div class="field"><label>Email or Phone (Optional — appears on PDF invoices)</label><input type="text" id="wizBizContact" placeholder="hello@yourbusiness.com" /></div>
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="wizNext(2)">Next: Currency &amp; Tax &rarr;</button>
+      </div>
+    </div>
+
+    <div id="wizPane2" style="display:none;">
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field">
+          <label>Primary Currency</label>
+          <select id="wizCurrency">
+            <option value="USD|$">USD ($ — United States)</option>
+            <option value="GBP|£">GBP (£ — United Kingdom)</option>
+            <option value="CAD|CA$">CAD (CA$ — Canada)</option>
+            <option value="AUD|A$">AUD (A$ — Australia)</option>
+            <option value="EUR|€">EUR (€ — Europe)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tax Preset &amp; Date Format</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="wizTaxRegime"><option value="US">USA (Schedule C)</option><option value="UK">UK (HMRC)</option><option value="CA">Canada (CRA T2125)</option><option value="AU">Australia (ATO BAS)</option></select>
+            <select id="wizDateFmt"><option value="US">MM/DD/YYYY</option><option value="INTL">DD/MM/YYYY</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Estimated Tax Reserve (%) &amp; 2027 Revenue Goal</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" id="wizTaxRate" value="20" min="0" max="60" />
+            <input type="number" id="wizGoal" value="50000" min="100" step="500" />
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;">
+        <button type="button" class="btn" onclick="wizNext(1)">&larr; Back</button>
+        <button type="button" class="btn btn-primary" onclick="wizNext(3)">Next: Mode &amp; PC Storage &rarr;</button>
+      </div>
+    </div>
+
+    <div id="wizPane3" style="display:none;">
+      <div class="field" style="margin-bottom:14px;">
+        <label>Choose Starting Mode (Switch Anytime)</label>
+        <select id="wizMode">
+          <option value="pro">Pro Mode — All Features (Dashboard, Ledger, Invoices, Clients, Subscriptions, Tax)</option>
+          <option value="starter">Starter Mode — Clean Essentials Only (Dashboard, Ledger, Invoices, Tax)</option>
+        </select>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;margin-bottom:14px;">
+        <strong>Local PC Database:</strong> Your database is automatically created inside this device's IndexedDB vault — zero dummy data, 100% private. You can also connect a dedicated <code>.json</code> file in your Documents folder anytime under <em>PC Database &amp; Updates</em>.
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="wizNext(2)">&larr; Back</button>
+        <button type="button" class="btn btn-primary" onclick="finishSetupWizard()">Launch My Clean 2027 Workspace</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE PRINT MODAL -->
+<div class="modal-backdrop" id="invoiceModal">
+  <div class="modal">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong>Document Print / PDF Preview</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="printDocument()">&#128424; Print / Save as PDF</button>
+        <button type="button" class="btn" onclick="closeModal('invoiceModal')">Close</button>
+      </div>
+    </div>
+    <div class="invoice-paper" id="invoicePaper"></div>
+  </div>
+</div>
+
+<!-- UPDATE MODAL (SUPPORTS OPTIONAL & MANDATORY ASAR-STYLE POPUP) -->
+<div class="modal-backdrop" id="updateModal">
+  <div class="modal" style="max-width:540px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+      <h3 style="margin:0;" id="updateModalTitle">Software Update Available</h3>
+      <span class="badge badge-pending" id="updateBadge">Update</span>
+    </div>
+    <div id="updateModalBody" style="font-size:13px;line-height:1.6;"></div>
+    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn" id="btnCloseUpdateModal" onclick="closeModal('updateModal')">Remind Me Later</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  // =========================================================================
+  // STORE BRAND & GITHUB AUTO-UPDATE CONFIGURATION (BIZPULSESYSTEMS)
+  // =========================================================================
+  const STORE_CONFIG = {
+    storeName: "BizPulseSystems",
+    appName: "BookLedger 2027",
+    version: "2.0.0",
+    // Public releases-only feed (keeps your main GitHub source code repo 100% PRIVATE!)
+    githubManifestUrl: "https://sheharyar-ans.github.io/BizPulseSystems-Releases/bookledger-2027/latest.json",
+    etsyShopUrl: "https://www.etsy.com/shop/BizPulseSystems"
+  };
+
+  const IS_DEMO_BUILD = true;
+  const DB_NAME = "BookLedger2027_ProdDB";
+  const DB_VERSION = 2;
+  const STORE_NAME = "appState";
+  const STATE_KEY = "main";
+
+  const CATEGORIES = {
+    income: [
+      "Client Services / Retainer",
+      "Product Sales",
+      "Digital Sales / Orders",
+      "Consulting / Sessions",
+      "Other Business Income"
+    ],
+    expense: [
+      "Advertising & Marketing",
+      "Software & Subscriptions",
+      "Supplies & Materials",
+      "Contractors / Freelancers",
+      "Rent / Studio / Office",
+      "Travel & Mileage",
+      "Education & Training",
+      "Bank & Merchant Fees",
+      "Insurance & Licenses",
+      "Equipment & Hardware"
+    ]
+  };
+
+  function emptyProductionState() {
+    return {
+      setupComplete: false,
+      mode: "pro",
+      theme: "light",
+      autoUpdateCheck: true,
+      settings: {
+        bizName: "My Business",
+        bizLogo: "",
+        bizAddress: "",
+        bizContact: "",
+        currencyCode: "USD",
+        currencySymbol: "$",
+        dateFmt: "US",
+        taxRegime: "US",
+        taxRatePct: 20,
+        annualGoal: 50000,
+        lastBackupISO: null
+      },
+      transactions: [],
+      invoices: [],
+      clients: [],
+      subscriptions: []
+    };
+  }
+
+  function sampleDataState() {
+    const s = emptyProductionState();
+    s.setupComplete = true;
+    s.settings.bizName = "Studio North Advisory";
+    s.settings.bizAddress = "Austin, TX, USA";
+    s.settings.bizContact = "billing@studionorth.example";
+    s.settings.lastBackupISO = new Date().toISOString();
+    s.clients = [
+      { id: "c1", name: "Maple Leaf Realty", email: "accounts@mapleleaf.example", phone: "555-0142", notes: "Monthly retainer" },
+      { id: "c2", name: "Lumi Aesthetics", email: "hello@lumiaesthetics.example", phone: "555-0194", notes: "Net-15 terms" }
+    ];
+    s.transactions = [
+      { id: "t1", type: "income", date: "2027-01-08", category: "Client Services / Retainer", amount: 2400, desc: "Maple Leaf Realty — Jan Retainer", method: "Bank Transfer", ref: "ACH-101", deductible: "no" },
+      { id: "t2", type: "expense", date: "2027-01-10", category: "Software & Subscriptions", amount: 89, desc: "Design & Productivity Suite", method: "Card / Stripe", ref: "INV-88", deductible: "yes" },
+      { id: "t3", type: "income", date: "2027-01-22", category: "Consulting / Sessions", amount: 1450, desc: "Q1 Operations Strategy", method: "Bank Transfer", ref: "ACH-104", deductible: "no" },
+      { id: "t4", type: "expense", date: "2027-02-03", category: "Advertising & Marketing", amount: 220, desc: "Local Print Flyers & Promo", method: "Card / Stripe", ref: "MK-12", deductible: "yes" },
+      { id: "t5", type: "income", date: "2027-02-14", category: "Client Services / Retainer", amount: 2400, desc: "Maple Leaf Realty — Feb Retainer", method: "Bank Transfer", ref: "ACH-112", deductible: "no" },
+      { id: "t6", type: "expense", date: "2027-02-25", category: "Supplies & Materials", amount: 310, desc: "Office Supplies & Toner", method: "Card / Stripe", ref: "SUP-41", deductible: "yes" },
+      { id: "t7", type: "income", date: "2027-03-09", category: "Client Services / Retainer", amount: 2650, desc: "Maple Leaf Realty — Mar Retainer", method: "Bank Transfer", ref: "ACH-125", deductible: "no" },
+      { id: "t8", type: "expense", date: "2027-03-15", category: "Contractors / Freelancers", amount: 650, desc: "Subcontractor Editing Support", method: "Bank Transfer", ref: "CON-09", deductible: "yes" },
+      { id: "t9", type: "income", date: "2027-04-06", category: "Consulting / Sessions", amount: 3100, desc: "Q2 Growth Audit Package", method: "Card / Stripe", ref: "STR-209", deductible: "no" },
+      { id: "t10", type: "expense", date: "2027-04-12", category: "Insurance & Licenses", amount: 420, desc: "Annual Liability Policy", method: "Bank Transfer", ref: "INS-27", deductible: "yes" }
+    ];
+    s.invoices = [
+      { id: "inv1", docType: "invoice", number: "INV-2027-001", clientName: "Maple Leaf Realty", clientEmail: "accounts@mapleleaf.example", date: "2027-03-01", due: "2027-03-15", discountPct: 0, taxPct: 0, deposit: 0, status: "paid", notes: "Thank you for your business!", items: [{ desc: "March Consulting Retainer", qty: 1, price: 2650 }] },
+      { id: "inv2", docType: "invoice", number: "INV-2027-002", clientName: "Lumi Aesthetics", clientEmail: "hello@lumiaesthetics.example", date: "2027-04-01", due: "2027-04-16", discountPct: 5, taxPct: 5, deposit: 300, status: "pending", notes: "Net 15 via Bank Transfer.", items: [{ desc: "Spring Campaign Setup", qty: 1, price: 1200 }, { desc: "Client Onboarding Pack", qty: 1, price: 350 }] }
+    ];
+    s.subscriptions = [
+      { id: "s1", name: "Business Email Workspace", cost: 18, cycle: "monthly", nextDate: "2027-05-01", status: "keep" },
+      { id: "s2", name: "Legacy CRM Tool", cost: 49, cycle: "monthly", nextDate: "2027-04-28", status: "review" }
+    ];
+    return s;
+  }
+
+  let state = emptyProductionState();
+  let dbInstance = null;
+  let pcFileHandle = null;
+
+  function openDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function loadPersistedState() {
+    if (IS_DEMO_BUILD) {
+      state = sampleDataState();
+      return;
+    }
+    dbInstance = await openDB();
+    if (dbInstance) {
+      const saved = await new Promise((resolve) => {
+        const tx = dbInstance.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(STATE_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+      if (saved && saved.settings) { state = saved; return; }
+    }
+    try {
+      const ls = localStorage.getItem(DB_NAME);
+      if (ls) { state = JSON.parse(ls); return; }
+    } catch (e) {}
+
+    state = emptyProductionState();
+    await persistState();
+  }
+
+  async function persistState() {
+    if (IS_DEMO_BUILD) return; // Demo runs in-memory sandbox only (cannot be used as free production app)
+    try { localStorage.setItem(DB_NAME, JSON.stringify(state)); } catch (e) {}
+    if (dbInstance) {
+      await new Promise((resolve) => {
+        const tx = dbInstance.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(state, STATE_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+    if (pcFileHandle) {
+      try {
+        const writable = await pcFileHandle.createWritable();
+        await writable.write(JSON.stringify(state, null, 2));
+        await writable.close();
+        document.getElementById("pcSyncPill").style.display = "inline-flex";
+      } catch (err) {
+        pcFileHandle = null;
+        document.getElementById("pcSyncPill").style.display = "none";
+      }
+    }
+  }
+
+  function demoBlocked(featureName) {
+    if (!IS_DEMO_BUILD) return false;
+    alert(`${featureName} is locked in the Free Interactive Demo.\n\nPurchase the full offline edition at ${STORE_CONFIG.storeName} on Etsy to unlock permanent PC storage, CSV/JSON export, and PDF printing!`);
+    return true;
+  }
+
+  // PC Hard-Drive File System Access API
+  window.linkNewPCFile = async function() {
+    if (demoBlocked("PC Database File Auto-Sync")) return;
+    if (!window.showSaveFilePicker) {
+      alert("Direct PC file auto-sync works in Google Chrome and Microsoft Edge on Desktop. On this browser, use 'Download Manual Backup (.json)' below.");
+      return;
+    }
+    try {
+      pcFileHandle = await window.showSaveFilePicker({
+        suggestedName: `BookLedger-2027-Database.json`,
+        types: [{ description: "BookLedger Database JSON", accept: { "application/json": [".json"] } }]
+      });
+      state.settings.lastBackupISO = new Date().toISOString();
+      await persistState();
+      document.getElementById("pcFileStatusText").textContent = `Auto-syncing live to PC file: ${pcFileHandle.name}`;
+      toast("PC Database File linked & synced!");
+      renderBackupBanner();
+    } catch (e) {}
+  };
+
+  window.openExistingPCFile = async function() {
+    if (demoBlocked("Opening Local PC Database")) return;
+    if (!window.showOpenFilePicker) {
+      alert("Direct PC file linking requires Chrome/Edge on Desktop. Use 'Restore from JSON Backup File' below instead.");
+      return;
+    }
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description: "BookLedger Database JSON", accept: { "application/json": [".json"] } }]
+      });
+      const file = await handle.getFile();
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || !parsed.settings || !Array.isArray(parsed.transactions)) {
+        alert("Invalid BookLedger database file.");
+        return;
+      }
+      pcFileHandle = handle;
+      state = parsed;
+      state.setupComplete = true;
+      await persistState();
+      syncSettingsInputs();
+      renderAll();
+      document.getElementById("pcFileStatusText").textContent = `Loaded & auto-syncing to: ${handle.name}`;
+      toast("Opened PC database file!");
+    } catch (e) {}
+  };
+
+  function uid(p) { return p + "_" + Math.random().toString(36).slice(2, 9); }
+  function esc(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+  function fmtMoney(num) {
+    const sym = state.settings.currencySymbol || "$";
+    const n = Number(num || 0);
+    return (n < 0 ? "-" : "") + sym + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtDate(iso) {
+    if (!iso || iso.length < 10) return iso || "";
+    const [y, m, d] = iso.slice(0, 10).split("-");
+    return state.settings.dateFmt === "INTL" ? `${d}/${m}/${y}` : `${m}/${d}/${y}`;
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function calcInvoiceTotals(inv) {
+    const rawSub = (inv.items || []).reduce((s, it) => s + (Number(it.qty || 0) * Number(it.price || 0)), 0);
+    const disc = rawSub * (Number(inv.discountPct || 0) / 100);
+    const afterDisc = Math.max(0, rawSub - disc);
+    const tax = afterDisc * (Number(inv.taxPct || 0) / 100);
+    const total = afterDisc + tax;
+    const balance = Math.max(0, total - Number(inv.deposit || 0));
+    return { rawSub, disc, tax, total, balance };
+  }
+
+  function getPeriodTxs() {
+    const f = document.getElementById("quickPeriodFilter").value;
+    return state.transactions.filter(tx => {
+      if (f === "all") return true;
+      const m = (tx.date || "").slice(5, 7);
+      if (f === "Q1") return ["01","02","03"].includes(m);
+      if (f === "Q2") return ["04","05","06"].includes(m);
+      if (f === "Q3") return ["07","08","09"].includes(m);
+      if (f === "Q4") return ["10","11","12"].includes(m);
+      return m === f;
+    });
+  }
+
+  // Navigation & Theme
+  window.switchView = function(viewName) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + viewName).classList.add("active");
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+    const titles = {
+      dashboard: "2027 Business Overview",
+      ledger: "Income & Expense Ledger",
+      invoices: "Branded Invoices & Quotes",
+      clients: "Client Directory",
+      recurring: "Subscriptions & Overhead",
+      tax: "2027 Profit & Loss + Tax Summary",
+      settings: "PC Database, Branding & Updates"
+    };
+    document.getElementById("topbarTitle").textContent = titles[viewName] || STORE_CONFIG.appName;
+    document.getElementById("sidebar").classList.remove("open");
+  };
+
+  window.toggleSidebar = function() { document.getElementById("sidebar").classList.toggle("open"); };
+
+  window.toggleTheme = async function() {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    document.body.classList.toggle("dark", state.theme === "dark");
+    await persistState();
+  };
+
+  window.setMode = async function(mode) {
+    state.mode = mode;
+    document.body.classList.toggle("starter-mode", mode === "starter");
+    document.getElementById("btnModeStarter").classList.toggle("active", mode === "starter");
+    document.getElementById("btnModePro").classList.toggle("active", mode === "pro");
+    await persistState();
+    toast(mode === "starter" ? "Starter Mode active" : "Pro Mode active");
+  };
+
+  window.closeModal = function(id) { document.getElementById(id).classList.remove("open"); };
+
+  // Setup Wizard
+  window.wizNext = function(step) {
+    if (step === 2 && !document.getElementById("wizBizName").value.trim()) {
+      toast("Please enter your Business or Studio Name");
+      document.getElementById("wizBizName").focus();
+      return;
+    }
+    [1,2,3].forEach(n => {
+      document.getElementById("wizPane" + n).style.display = n === step ? "block" : "none";
+      document.getElementById("wizTab" + n).classList.toggle("active", n === step);
+    });
+  };
+
+  window.finishSetupWizard = async function() {
+    const [cCode, cSym] = document.getElementById("wizCurrency").value.split("|");
+    state.settings.bizName = document.getElementById("wizBizName").value.trim() || "My Business";
+    state.settings.bizAddress = document.getElementById("wizBizAddress").value.trim();
+    state.settings.bizContact = document.getElementById("wizBizContact").value.trim();
+    state.settings.currencyCode = cCode;
+    state.settings.currencySymbol = cSym;
+    state.settings.taxRegime = document.getElementById("wizTaxRegime").value;
+    state.settings.dateFmt = document.getElementById("wizDateFmt").value;
+    state.settings.taxRatePct = parseFloat(document.getElementById("wizTaxRate").value) || 20;
+    state.settings.annualGoal = parseFloat(document.getElementById("wizGoal").value) || 50000;
+    state.mode = document.getElementById("wizMode").value;
+    state.setupComplete = true;
+    await persistState();
+    closeModal("setupModal");
+    syncSettingsInputs();
+    renderAll();
+    toast("Your clean 2027 workspace is ready!");
+  };
+
+  // Transactions & Bank CSV Import
+  window.populateTxCategories = function() {
+    const type = document.getElementById("txType").value;
+    document.getElementById("txCategory").innerHTML = CATEGORIES[type].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    document.getElementById("txDeductible").value = type === "expense" ? "yes" : "no";
+  };
+
+  window.saveTransaction = async function(e) {
+    e.preventDefault();
+    const editId = document.getElementById("txEditId").value;
+    const entry = {
+      id: editId || uid("tx"),
+      type: document.getElementById("txType").value,
+      date: document.getElementById("txDate").value,
+      category: document.getElementById("txCategory").value,
+      amount: parseFloat(document.getElementById("txAmount").value) || 0,
+      desc: document.getElementById("txDesc").value.trim(),
+      method: document.getElementById("txMethod").value,
+      ref: document.getElementById("txRef").value.trim(),
+      deductible: document.getElementById("txType").value === "expense" ? document.getElementById("txDeductible").value : "no"
+    };
+    if (editId) {
+      const idx = state.transactions.findIndex(t => t.id === editId);
+      if (idx > -1) state.transactions[idx] = entry;
+    } else {
+      state.transactions.unshift(entry);
+    }
+    resetTxForm();
+    await persistState();
+    renderAll();
+    toast(editId ? "Entry updated" : "Saved to local database");
+  };
+
+  window.editTx = function(id) {
+    const tx = state.transactions.find(t => t.id === id);
+    if (!tx) return;
+    switchView("ledger");
+    document.getElementById("txEditId").value = tx.id;
+    document.getElementById("txType").value = tx.type;
+    populateTxCategories();
+    document.getElementById("txDate").value = tx.date;
+    document.getElementById("txCategory").value = tx.category;
+    document.getElementById("txAmount").value = tx.amount;
+    document.getElementById("txDesc").value = tx.desc;
+    document.getElementById("txMethod").value = tx.method;
+    document.getElementById("txRef").value = tx.ref || "";
+    document.getElementById("txDeductible").value = tx.deductible || "yes";
+    document.getElementById("txFormTitle").textContent = "Edit Ledger Entry";
+    document.getElementById("btnSaveTx").textContent = "Update Entry";
+    document.getElementById("btnCancelTxEdit").style.display = "inline-flex";
+  };
+
+  window.resetTxForm = function() {
+    document.getElementById("txEditId").value = "";
+    document.getElementById("txAmount").value = "";
+    document.getElementById("txDesc").value = "";
+    document.getElementById("txRef").value = "";
+    document.getElementById("txFormTitle").textContent = "Record Income or Expense";
+    document.getElementById("btnSaveTx").textContent = "Save Entry";
+    document.getElementById("btnCancelTxEdit").style.display = "none";
+  };
+
+  window.deleteTx = async function(id) {
+    state.transactions = state.transactions.filter(t => t.id !== id);
+    await persistState();
+    renderAll();
+    toast("Entry deleted");
+  };
+
+  window.printDocument = function() {
+    if (demoBlocked("PDF Printing & Export")) return;
+    window.print();
+  };
+
+  window.importBankCSV = function(e) {
+    if (demoBlocked("Bank CSV Import")) { e.target.value = ""; return; }
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      const lines = (ev.target.result || "").split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) { alert("CSV needs a header row and at least 1 transaction row."); return; }
+      const headers = lines[0].split(",").map(h => h.replace(/"/g,"").trim().toLowerCase());
+      const dateIdx = headers.findIndex(h => h.includes("date"));
+      const descIdx = headers.findIndex(h => h.includes("desc") || h.includes("memo") || h.includes("merchant") || h.includes("name"));
+      const amtIdx = headers.findIndex(h => h.includes("amount") || h.includes("value") || h.includes("total"));
+      if (dateIdx === -1 || amtIdx === -1) {
+        alert("CSV must include 'Date' and 'Amount' columns (and optionally 'Description').");
+        return;
+      }
+      let added = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || lines[i].split(",");
+        const rawAmt = parseFloat(String(cols[amtIdx] || "").replace(/[^0-9.-]/g, ""));
+        if (isNaN(rawAmt) || rawAmt === 0) continue;
+        const rawDate = String(cols[dateIdx] || "").replace(/"/g,"").trim();
+        const isoDate = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? rawDate.slice(0,10) : "2027-01-15";
+        const desc = descIdx > -1 ? String(cols[descIdx] || "Imported Bank Entry").replace(/"/g,"").trim() : "Imported Bank Entry";
+        state.transactions.unshift({
+          id: uid("tx"),
+          type: rawAmt >= 0 ? "income" : "expense",
+          date: isoDate,
+          category: rawAmt >= 0 ? "Other Business Income" : "Supplies & Materials",
+          amount: Math.abs(rawAmt),
+          desc,
+          method: "Bank Transfer",
+          ref: "CSV",
+          deductible: rawAmt < 0 ? "yes" : "no"
+        });
+        added++;
+      }
+      await persistState();
+      renderAll();
+      toast(`Imported ${added} entries from CSV!`);
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
+  // Invoices & Quotes
+  window.addInvoiceLineRow = function(desc = "", qty = 1, price = "") {
+    const wrap = document.getElementById("invItemsWrap");
+    const row = document.createElement("div");
+    row.style.cssText = "display:grid;grid-template-columns:2fr 80px 120px 36px;gap:8px;align-items:center;";
+    row.innerHTML = `
+      <input type="text" class="inv-item-desc" placeholder="Service or deliverable" value="${esc(desc)}" required style="border:1px solid var(--border);border-radius:8px;padding:7px 9px;background:var(--surface);color:var(--text);" />
+      <input type="number" class="inv-item-qty" min="1" step="1" value="${qty}" required style="border:1px solid var(--border);border-radius:8px;padding:7px 9px;background:var(--surface);color:var(--text);" />
+      <input type="number" class="inv-item-price" min="0" step="0.01" placeholder="Price" value="${price}" required style="border:1px solid var(--border);border-radius:8px;padding:7px 9px;background:var(--surface);color:var(--text);" />
+      <button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">&times;</button>
+    `;
+    wrap.appendChild(row);
+  };
+
+  window.saveInvoice = async function(e) {
+    e.preventDefault();
+    const rows = document.querySelectorAll("#invItemsWrap > div");
+    const items = Array.from(rows).map(r => ({
+      desc: r.querySelector(".inv-item-desc").value.trim(),
+      qty: parseFloat(r.querySelector(".inv-item-qty").value) || 1,
+      price: parseFloat(r.querySelector(".inv-item-price").value) || 0
+    })).filter(i => i.desc);
+    if (!items.length) { toast("Add at least 1 line item"); return; }
+    const docType = document.getElementById("invDocType").value;
+    const inv = {
+      id: uid("inv"),
+      docType,
+      number: document.getElementById("invNumber").value.trim(),
+      clientName: document.getElementById("invClientName").value.trim(),
+      clientEmail: document.getElementById("invClientEmail").value.trim(),
+      date: document.getElementById("invDate").value,
+      due: document.getElementById("invDue").value,
+      discountPct: parseFloat(document.getElementById("invDiscountPct").value) || 0,
+      taxPct: parseFloat(document.getElementById("invTaxPct").value) || 0,
+      deposit: parseFloat(document.getElementById("invDeposit").value) || 0,
+      status: docType === "quote" ? "quote" : "pending",
+      notes: document.getElementById("invNotes").value.trim(),
+      items
+    };
+    state.invoices.unshift(inv);
+    await persistState();
+    renderAll();
+    previewInvoice(inv.id);
+    document.getElementById("invNumber").value = `INV-2027-00${state.invoices.length + 1}`;
+    document.getElementById("invClientName").value = "";
+    document.getElementById("invClientEmail").value = "";
+    document.getElementById("invItemsWrap").innerHTML = "";
+    addInvoiceLineRow();
+    toast("Document saved");
+  };
+
+  window.convertQuoteToInvoice = async function(id) {
+    const inv = state.invoices.find(i => i.id === id);
+    if (!inv) return;
+    inv.docType = "invoice";
+    inv.status = "pending";
+    inv.number = inv.number.replace(/^QTE/i, "INV");
+    await persistState();
+    renderAll();
+    toast("Converted Quote to Invoice!");
+  };
+
+  window.markInvoicePaid = async function(id) {
+    const inv = state.invoices.find(i => i.id === id);
+    if (!inv || inv.status === "paid") return;
+    inv.status = "paid";
+    const { total } = calcInvoiceTotals(inv);
+    state.transactions.unshift({
+      id: uid("tx"),
+      type: "income",
+      date: new Date().toISOString().slice(0,10),
+      category: "Client Services / Retainer",
+      amount: Number(total.toFixed(2)),
+      desc: `${inv.clientName} — Paid ${inv.number}`,
+      method: "Bank Transfer",
+      ref: inv.number,
+      deductible: "no"
+    });
+    await persistState();
+    renderAll();
+    toast(`${inv.number} marked Paid & logged!`);
+  };
+
+  window.deleteInvoice = async function(id) {
+    state.invoices = state.invoices.filter(i => i.id !== id);
+    await persistState();
+    renderAll();
+  };
+
+  window.previewInvoice = function(id) {
+    const inv = state.invoices.find(i => i.id === id);
+    if (!inv) return;
+    const { rawSub, disc, tax, total, balance } = calcInvoiceTotals(inv);
+    const logoHtml = state.settings.bizLogo
+      ? `<img src="${state.settings.bizLogo}" style="max-height:54px;max-width:160px;object-fit:contain;margin-bottom:8px;display:block;" alt="Logo" />`
+      : "";
+    const label = inv.docType === "quote" ? "ESTIMATE / QUOTE" : "INVOICE";
+    const itemsHtml = inv.items.map(it => `
+      <tr>
+        <td>${esc(it.desc)}</td>
+        <td>${it.qty}</td>
+        <td>${fmtMoney(it.price)}</td>
+        <td style="text-align:right;">${fmtMoney(it.qty * it.price)}</td>
+      </tr>
+    `).join("");
+
+    const demoWatermark = IS_DEMO_BUILD
+      ? `<div style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:12px;text-align:center;">DEMO PREVIEW ONLY — Full PDF Printing &amp; White-Label Invoices Included With Purchase at BizPulseSystems</div>`
+      : "";
+    document.getElementById("invoicePaper").innerHTML = `
+      ${demoWatermark}
+      <div class="inv-head">
+        <div>
+          ${logoHtml}
+          <h2 style="margin:0;color:#0f172a;">${esc(state.settings.bizName)}</h2>
+          <div style="color:#64748b;font-size:13px;">${esc(state.settings.bizAddress)}</div>
+          <div style="color:#64748b;font-size:13px;">${esc(state.settings.bizContact)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:21px;font-weight:800;color:#0f766e;">${label}</div>
+          <div><strong># ${esc(inv.number)}</strong></div>
+          <div style="font-size:12px;color:#64748b;">Issued: ${fmtDate(inv.date)} | Due: ${fmtDate(inv.due)}</div>
+          <div style="margin-top:4px;"><span class="badge badge-${inv.status === 'paid' ? 'paid' : 'pending'}">${inv.status.toUpperCase()}</span></div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Bill To</div>
+        <div style="font-weight:700;font-size:15px;">${esc(inv.clientName)}</div>
+        <div style="color:#64748b;font-size:13px;">${esc(inv.clientEmail)}</div>
+      </div>
+      <table>
+        <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody>${itemsHtml}</tbody>
+      </table>
+      <div class="inv-totals">
+        <div><span>Subtotal</span><span>${fmtMoney(rawSub)}</span></div>
+        ${disc > 0 ? `<div><span>Discount (${inv.discountPct}%)</span><span>-${fmtMoney(disc)}</span></div>` : ""}
+        <div><span>Tax (${inv.taxPct}%)</span><span>${fmtMoney(tax)}</span></div>
+        <div><span>Total</span><span>${fmtMoney(total)}</span></div>
+        ${inv.deposit > 0 ? `<div><span>Deposit Paid</span><span>-${fmtMoney(inv.deposit)}</span></div>` : ""}
+        <div class="grand"><span>Balance Due</span><span>${fmtMoney(inv.status === "paid" ? 0 : balance)}</span></div>
+      </div>
+      <div style="margin-top:24px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+        ${esc(inv.notes)}
+      </div>
+    `;
+    document.getElementById("invoiceModal").classList.add("open");
+  };
+
+  // Clients & Subscriptions
+  window.saveClient = async function(e) {
+    e.preventDefault();
+    state.clients.unshift({ id: uid("cl"), name: document.getElementById("clName").value.trim(), email: document.getElementById("clEmail").value.trim(), phone: document.getElementById("clPhone").value.trim(), notes: document.getElementById("clNotes").value.trim() });
+    e.target.reset();
+    await persistState();
+    renderAll();
+    toast("Client saved");
+  };
+  window.deleteClient = async function(id) { state.clients = state.clients.filter(c => c.id !== id); await persistState(); renderAll(); };
+
+  window.saveSub = async function(e) {
+    e.preventDefault();
+    state.subscriptions.unshift({ id: uid("sub"), name: document.getElementById("subName").value.trim(), cost: parseFloat(document.getElementById("subCost").value) || 0, cycle: document.getElementById("subCycle").value, nextDate: document.getElementById("subNextDate").value, status: document.getElementById("subStatus").value });
+    e.target.reset();
+    await persistState();
+    renderAll();
+    toast("Subscription saved");
+  };
+  window.logSubAsExpense = async function(id) {
+    const s = state.subscriptions.find(x => x.id === id);
+    if (!s) return;
+    state.transactions.unshift({ id: uid("tx"), type: "expense", date: new Date().toISOString().slice(0,10), category: "Software & Subscriptions", amount: s.cost, desc: `${s.name} (${s.cycle})`, method: "Card / Stripe", ref: "SUB", deductible: "yes" });
+    await persistState();
+    renderAll();
+    toast(`Logged ${s.name} as expense`);
+  };
+  window.deleteSub = async function(id) { state.subscriptions = state.subscriptions.filter(s => s.id !== id); await persistState(); renderAll(); };
+
+  // Settings, Logo, Backups, Updates
+  window.uploadBizLogo = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      state.settings.bizLogo = ev.target.result;
+      await persistState();
+      renderAll();
+      toast("Business logo uploaded to local vault!");
+    };
+    reader.readAsDataURL(file);
+  };
+  window.removeBizLogo = async function() { state.settings.bizLogo = ""; await persistState(); renderAll(); toast("Logo removed"); };
+
+  window.saveSettings = async function(e) {
+    e.preventDefault();
+    const [curCode, curSym] = document.getElementById("setCurrency").value.split("|");
+    state.settings.bizName = document.getElementById("setBizName").value.trim();
+    state.settings.bizAddress = document.getElementById("setBizAddress").value.trim();
+    state.settings.bizContact = document.getElementById("setBizContact").value.trim();
+    state.settings.currencyCode = curCode;
+    state.settings.currencySymbol = curSym;
+    state.settings.dateFmt = document.getElementById("setDateFmt").value;
+    state.settings.taxRegime = document.getElementById("setTaxRegime").value;
+    state.settings.taxRatePct = parseFloat(document.getElementById("setTaxRate").value) || 0;
+    state.settings.annualGoal = parseFloat(document.getElementById("setAnnualGoal").value) || 50000;
+    await persistState();
+    renderAll();
+    toast("Settings saved");
+  };
+
+  window.saveDatabaseSnapshot = async function() {
+    if (demoBlocked("JSON Backup Export")) return;
+    state.settings.lastBackupISO = new Date().toISOString();
+    await persistState();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `BookLedger-2027-Backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    renderBackupBanner();
+    toast("Database backup (.json) downloaded!");
+  };
+
+  window.importJSON = function(e) {
+    if (demoBlocked("JSON Restore")) { e.target.value = ""; return; }
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || !parsed.settings || !Array.isArray(parsed.transactions)) { alert("Invalid backup file."); return; }
+        state = parsed;
+        state.setupComplete = true;
+        await persistState();
+        syncSettingsInputs();
+        renderAll();
+        toast("Database restored!");
+      } catch (err) { alert("Could not read JSON file."); }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
+  window.exportCSV = function() {
+    if (demoBlocked("CSV Spreadsheet Export")) return;
+    const headers = ["Date","Type","Category","Description","PaymentMethod","Reference","TaxDeductible","Amount"];
+    const rows = state.transactions.map(t => [
+      t.date, t.type, `"${(t.category||"").replace(/"/g,'""')}"`, `"${(t.desc||"").replace(/"/g,'""')}"`,
+      `"${(t.method||"").replace(/"/g,'""')}"`, `"${(t.ref||"").replace(/"/g,'""')}"`, t.deductible, t.amount
+    ].join(","));
+    const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `BookLedger-2027-Export-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("CSV exported for Excel / Google Sheets");
+  };
+
+  window.loadSampleData = async function() {
+    if (!confirm("Load sample 2027 test data? Current entries will be replaced.")) return;
+    state = sampleDataState();
+    await persistState();
+    syncSettingsInputs();
+    renderAll();
+    toast("Sample test data loaded");
+  };
+  window.resetDemoData = async function() {
+    state = sampleDataState();
+    await persistState();
+    syncSettingsInputs();
+    renderAll();
+    toast("Demo workspace reset");
+  };
+
+  window.clearAllData = async function() {
+    if (demoBlocked("Workspace Reset")) return;
+    if (!confirm("Wipe all records and restart the clean setup wizard? Make sure you downloaded a backup first.")) return;
+    state = emptyProductionState();
+    await persistState();
+    renderAll();
+    document.getElementById("setupModal").classList.add("open");
+    wizNext(1);
+  };
+
+  // GitHub Auto-Update Checker
+  let latestRemoteInfo = null;
+  window.toggleAutoUpdateCheck = async function() {
+    state.autoUpdateCheck = document.getElementById("chkAutoUpdate").checked;
+    await persistState();
+  };
+
+  function compareSemver(a, b) {
+    const pa = String(a).split(".").map(Number);
+    const pb = String(b).split(".").map(Number);
+    for (let i = 0; i < 3; i++) {
+      if ((pb[i]||0) > (pa[i]||0)) return 1;
+      if ((pb[i]||0) < (pa[i]||0)) return -1;
+    }
+    return 0;
+  }
+
+  window.checkForUpdates = async function(interactive = false) {
+    if (!STORE_CONFIG.githubManifestUrl) {
+      if (interactive) {
+        document.getElementById("updateModalTitle").textContent = "Software Version Status";
+        document.getElementById("updateBadge").textContent = "Up to Date";
+        document.getElementById("btnCloseUpdateModal").style.display = "inline-flex";
+        document.getElementById("updateModalBody").innerHTML = `
+          <p><strong>Current Version:</strong> v${esc(STORE_CONFIG.version)} (${esc(STORE_CONFIG.storeName)})</p>
+          <p>Your offline software is up to date.</p>
+        `;
+        document.getElementById("updateModal").classList.add("open");
+      }
+      return;
+    }
+    try {
+      const res = await fetch(STORE_CONFIG.githubManifestUrl + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("Feed not published yet");
+      const info = await res.json();
+      const remoteVer = info && (info.version || info.latestVersion);
+      if (remoteVer && compareSemver(STORE_CONFIG.version, remoteVer) > 0) {
+        latestRemoteInfo = info;
+        latestRemoteInfo._ver = remoteVer;
+        const notesArr = info.changelog || (info.notes ? [info.notes] : ["Performance improvements and new 2027 features."]);
+        document.getElementById("updateBannerText").innerHTML = `<strong>Update Available (v${esc(remoteVer)}):</strong> ${esc(notesArr.join(" • "))}`;
+        document.getElementById("updateBanner").classList.add("show");
+        openUpdateModal(); // Always show popup automatically like ASAR BI!
+      } else if (interactive) {
+        toast(`You are on the latest version (v${STORE_CONFIG.version})`);
+      }
+    } catch (e) {
+      if (interactive) toast("No remote update found or offline — app runs 100% locally.");
+    }
+  };
+
+  window.openUpdateModal = function() {
+    if (!latestRemoteInfo) return;
+    const isMandatory = Boolean(latestRemoteInfo.mandatory);
+    const notesArr = latestRemoteInfo.changelog || (latestRemoteInfo.notes ? [latestRemoteInfo.notes] : ["Bug fixes & enhancements"]);
+    const notes = notesArr.map(x => `<li>${esc(x)}</li>`).join("");
+    const etsyPurchasesUrl = latestRemoteInfo.etsyPurchasesUrl || "https://www.etsy.com/your/purchases";
+    document.getElementById("updateModalTitle").textContent = isMandatory ? "Mandatory Update Required" : "New Update Available";
+    document.getElementById("updateBadge").textContent = isMandatory ? "Required" : `v${latestRemoteInfo._ver}`;
+    document.getElementById("updateBadge").className = "badge " + (isMandatory ? "badge-overdue" : "badge-paid");
+    document.getElementById("btnCloseUpdateModal").style.display = isMandatory ? "none" : "inline-flex";
+    document.getElementById("updateModalBody").innerHTML = `
+      <p><strong>Installed:</strong> v${esc(STORE_CONFIG.version)} &rarr; <strong>New Release:</strong> v${esc(latestRemoteInfo._ver)} (${esc(STORE_CONFIG.storeName)})</p>
+      <ul>${notes}</ul>
+      <p>${isMandatory ? "<strong>Action Required:</strong> Please back up your local PC database and download the updated ZIP directly from your Etsy Purchases page." : "Back up your local PC database first, then download the updated ZIP directly from your Etsy Purchases page."}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">1. Backup My Data (.json)</button>
+        <a href="${esc(etsyPurchasesUrl)}" target="_blank" rel="noopener" class="btn btn-primary">2. Download Update from Etsy Purchases</a>
+      </div>
+    `;
+    document.getElementById("updateModal").classList.add("open");
+  };
+
+  // Charts
+  function renderMonthlySVGChart() {
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const inc = new Array(12).fill(0), exp = new Array(12).fill(0);
+    state.transactions.forEach(t => {
+      if (!t.date || !t.date.startsWith("2027-")) return;
+      const m = parseInt(t.date.slice(5,7), 10) - 1;
+      if (m >= 0 && m < 12) {
+        if (t.type === "income") inc[m] += Number(t.amount || 0);
+        else exp[m] += Number(t.amount || 0);
+      }
+    });
+    const maxVal = Math.max(100, ...inc, ...exp);
+    const W = 640, H = 225, padL = 50, padB = 28, ch = H - padB - 14;
+    const slot = (W - padL - 10) / 12;
+    let bars = "", pts = [];
+    months.forEach((m, i) => {
+      const x = padL + i * slot + 5;
+      const h1 = (inc[i] / maxVal) * ch;
+      const h2 = (exp[i] / maxVal) * ch;
+      const net = Math.max(0, inc[i] - exp[i]);
+      const yNet = 14 + ch - (net / maxVal) * ch;
+      pts.push(`${x + 15},${yNet.toFixed(1)}`);
+      bars += `<rect x="${x}" y="${14 + ch - h1}" width="13" height="${h1}" rx="3" fill="#0f766e"><title>${m} Income: ${fmtMoney(inc[i])}</title></rect>`;
+      bars += `<rect x="${x + 15}" y="${14 + ch - h2}" width="13" height="${h2}" rx="3" fill="#ef4444"><title>${m} Expenses: ${fmtMoney(exp[i])}</title></rect>`;
+      bars += `<text x="${x + 14}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#64748b">${m}</text>`;
+    });
+    document.getElementById("monthlyChartWrap").innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+        <line x1="${padL}" y1="14" x2="${W-10}" y2="14" stroke="var(--border)" stroke-dasharray="3,3"/>
+        <line x1="${padL}" y1="${14 + ch/2}" x2="${W-10}" y2="${14 + ch/2}" stroke="var(--border)" stroke-dasharray="3,3"/>
+        <line x1="${padL}" y1="${14 + ch}" x2="${W-10}" y2="${14 + ch}" stroke="var(--border)"/>
+        <text x="${padL-6}" y="18" text-anchor="end" font-size="10" fill="#64748b">${esc(fmtMoney(maxVal).replace(/\.00$/,""))}</text>
+        <text x="${padL-6}" y="${18 + ch/2}" text-anchor="end" font-size="10" fill="#64748b">${esc(fmtMoney(maxVal/2).replace(/\.00$/,""))}</text>
+        <text x="${padL-6}" y="${14 + ch}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+        ${bars}
+        <polyline fill="none" stroke="#14b8a6" stroke-width="2" points="${pts.join(" ")}" />
+      </svg>
+      <div style="display:flex;gap:16px;font-size:12px;margin-top:6px;color:var(--muted);">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#0f766e;border-radius:2px;"></span> Income</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#ef4444;border-radius:2px;"></span> Expenses</span>
+        <span><span style="display:inline-block;width:12px;height:2px;background:#14b8a6;vertical-align:middle;"></span> Net Profit Trend</span>
+      </div>
+    `;
+  }
+
+  function renderExpenseDonut(expTxs) {
+    const wrap = document.getElementById("expenseDonutWrap");
+    if (!expTxs.length) {
+      wrap.innerHTML = `<div class="empty-box" style="padding:18px;">Record your first expense to see category percentages here.</div>`;
+      return;
+    }
+    const palette = ["#0f766e","#2563eb","#d97706","#dc2626","#7c3aed","#059669","#475569"];
+    const sums = {};
+    let total = 0;
+    expTxs.forEach(t => { const v = Number(t.amount||0); sums[t.category] = (sums[t.category]||0) + v; total += v; });
+    const entries = Object.entries(sums).sort((a,b) => b[1] - a[1]);
+    const top = entries.slice(0, 5);
+    const R = 48, C = 2 * Math.PI * R;
+    let offset = 0;
+    const circles = top.map(([cat, val], idx) => {
+      const frac = total > 0 ? val / total : 0;
+      const dash = frac * C;
+      const el = `<circle cx="64" cy="64" r="${R}" fill="transparent" stroke="${palette[idx % palette.length]}" stroke-width="18" stroke-dasharray="${dash} ${C}" stroke-dashoffset="${-offset}" transform="rotate(-90 64 64)"><title>${esc(cat)}: ${fmtMoney(val)}</title></circle>`;
+      offset += dash;
+      return el;
+    }).join("");
+    const legend = top.map(([cat, val], idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;">
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:${palette[idx % palette.length]};flex-shrink:0;"></span>${esc(cat)}</span>
+        <strong>${((val/total)*100).toFixed(0)}%</strong>
+      </div>
+    `).join("");
+
+    wrap.innerHTML = `
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <svg width="128" height="128" viewBox="0 0 128 128" style="flex-shrink:0;">
+          <circle cx="64" cy="64" r="${R}" fill="transparent" stroke="var(--border)" stroke-width="18" />
+          ${circles}
+        </svg>
+        <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;">${legend}</div>
+      </div>
+    `;
+  }
+
+  function renderBackupBanner() {
+    const last = state.settings.lastBackupISO;
+    let show = false;
+    if (!last && state.transactions.length >= 3) show = true;
+    else if (last) {
+      const days = Math.floor((Date.now() - new Date(last).getTime()) / 86400000);
+      if (days >= 7 && state.transactions.length > 0) show = true;
+    }
+    document.getElementById("backupBanner").classList.toggle("show", show && !IS_DEMO_BUILD && !pcFileHandle);
+  }
+
+  window.renderLedger = function() {
+    const q = (document.getElementById("txSearch").value || "").toLowerCase();
+    const tf = document.getElementById("txTypeFilter").value;
+    const rows = getPeriodTxs().filter(t => {
+      if (tf !== "all" && t.type !== tf) return false;
+      if (q && !(t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || (t.ref||"").toLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a,b) => b.date.localeCompare(a.date));
+
+    const body = document.getElementById("ledgerBody");
+    if (!rows.length) {
+      body.innerHTML = `<tr><td colspan="9" class="empty-box">No transactions yet. Add an entry above or click <strong>Import Bank CSV</strong>.</td></tr>`;
+      return;
+    }
+    body.innerHTML = rows.map(t => `
+      <tr>
+        <td>${fmtDate(t.date)}</td>
+        <td><span class="badge badge-${t.type}">${t.type.toUpperCase()}</span></td>
+        <td>${esc(t.category)}</td>
+        <td>${esc(t.desc)}</td>
+        <td>${esc(t.method)}</td>
+        <td class="pro-only">${esc(t.ref || "—")}</td>
+        <td class="pro-only">${t.type === "expense" ? (t.deductible === "yes" ? "Yes" : "No") : "—"}</td>
+        <td style="font-weight:700;" class="${t.type === "income" ? "pos" : "neg"}">${t.type === "income" ? "+" : "-"}${fmtMoney(t.amount)}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-sm" onclick="editTx('${t.id}')">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteTx('${t.id}')">Del</button>
+        </td>
+      </tr>
+    `).join("");
+  };
+
+  window.renderAll = function() {
+    document.body.classList.toggle("dark", state.theme === "dark");
+    document.body.classList.toggle("starter-mode", state.mode === "starter");
+    document.getElementById("btnModeStarter").classList.toggle("active", state.mode === "starter");
+    document.getElementById("btnModePro").classList.toggle("active", state.mode === "pro");
+    document.getElementById("demoBanner").classList.toggle("show", IS_DEMO_BUILD);
+    document.getElementById("chkAutoUpdate").checked = state.autoUpdateCheck !== false;
+
+    document.getElementById("sidebarBizName").textContent = state.settings.bizName || STORE_CONFIG.appName;
+    document.getElementById("sidebarStoreBrand").textContent = `by ${STORE_CONFIG.storeName}`;
+    document.getElementById("footerBrandText").textContent = `${STORE_CONFIG.storeName} • v${STORE_CONFIG.version}`;
+    document.getElementById("wizardBrandSub").textContent = `by ${STORE_CONFIG.storeName} • 30-Second Local Setup`;
+    document.getElementById("versionMetaText").textContent = `${STORE_CONFIG.appName} v${STORE_CONFIG.version} — Licensed for local use by ${STORE_CONFIG.storeName}.`;
+
+    const logoBox = document.getElementById("sidebarLogoBox");
+    if (state.settings.bizLogo) {
+      logoBox.innerHTML = `<img src="${state.settings.bizLogo}" alt="Logo"/>`;
+    } else {
+      const initials = (state.settings.bizName || "BL").split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase() || "BL";
+      logoBox.textContent = initials;
+    }
+
+    document.getElementById("chartCurrencyBadge").textContent = `${state.settings.currencyCode} (${state.settings.currencySymbol})`;
+
+    const txs = getPeriodTxs();
+    const incTxs = txs.filter(t => t.type === "income");
+    const expTxs = txs.filter(t => t.type === "expense");
+    const totalInc = incTxs.reduce((s,t) => s + Number(t.amount||0), 0);
+    const totalExp = expTxs.reduce((s,t) => s + Number(t.amount||0), 0);
+    const totalDed = expTxs.filter(t => t.deductible === "yes").reduce((s,t) => s + Number(t.amount||0), 0);
+    const profit = totalInc - totalExp;
+    const margin = totalInc > 0 ? (profit / totalInc) * 100 : 0;
+    const estTax = Math.max(0, profit * (Number(state.settings.taxRatePct || 0) / 100));
+
+    document.getElementById("kpiIncome").textContent = fmtMoney(totalInc);
+    document.getElementById("kpiIncomeCount").textContent = `${incTxs.length} income entries`;
+    document.getElementById("kpiExpense").textContent = fmtMoney(totalExp);
+    document.getElementById("kpiDeductibleSub").textContent = `${fmtMoney(totalDed)} tax-deductible`;
+    document.getElementById("kpiProfit").textContent = fmtMoney(profit);
+    document.getElementById("kpiProfit").className = "kpi-val " + (profit >= 0 ? "pos" : "neg");
+    document.getElementById("kpiMargin").textContent = `${margin.toFixed(1)}% profit margin`;
+    document.getElementById("kpiTax").textContent = fmtMoney(estTax);
+    document.getElementById("kpiTaxRateLabel").textContent = `${state.settings.taxRatePct}% of net profit (${state.settings.taxRegime})`;
+
+    const yrInc = state.transactions.filter(t => t.type === "income" && (t.date||"").startsWith("2027-")).reduce((s,t) => s + Number(t.amount||0), 0);
+    const goal = Math.max(1, Number(state.settings.annualGoal || 50000));
+    const goalPct = Math.min(100, (yrInc / goal) * 100);
+    document.getElementById("goalProgressText").textContent = `${fmtMoney(yrInc)} / ${fmtMoney(goal)}`;
+    document.getElementById("goalPctText").textContent = `${goalPct.toFixed(0)}%`;
+    document.getElementById("goalProgressBar").style.width = `${goalPct}%`;
+
+    renderMonthlySVGChart();
+    renderExpenseDonut(expTxs);
+
+    // Alerts
+    const todayISO = new Date().toISOString().slice(0,10);
+    const unpaidInvs = state.invoices.filter(i => i.docType !== "quote" && i.status !== "paid");
+    const unpaidTotal = unpaidInvs.reduce((s,i) => s + calcInvoiceTotals(i).balance, 0);
+    const overdueCount = unpaidInvs.filter(i => i.due && i.due < todayISO).length;
+    const reviewSubs = state.subscriptions.filter(s => s.status === "review");
+    const monthlySubs = state.subscriptions.reduce((s, sub) => s + (sub.cycle === "monthly" ? sub.cost : sub.cost/12), 0);
+
+    const alerts = [
+      `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Unpaid Invoices Balance (${unpaidInvs.length})</span><strong class="${overdueCount ? 'neg' : ''}">${fmtMoney(unpaidTotal)} ${overdueCount ? `(${overdueCount} overdue)` : ''}</strong></div>`,
+      `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;" class="pro-only"><span>Monthly Recurring Overhead</span><strong>${fmtMoney(monthlySubs)}/mo (${reviewSubs.length} to review)</strong></div>`,
+      `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Local PC Storage</span><strong>${pcFileHandle ? esc(pcFileHandle.name) : 'Browser IndexedDB Vault'}</strong></div>`
+    ];
+    document.getElementById("alertsWrap").innerHTML = alerts.join("");
+
+    // Recent transactions
+    const rec = [...txs].sort((a,b) => b.date.localeCompare(a.date)).slice(0, 5);
+    document.getElementById("recentTxBody").innerHTML = rec.length ? rec.map(t => `
+      <tr>
+        <td>${fmtDate(t.date)}</td>
+        <td><span class="badge badge-${t.type}">${t.type.toUpperCase()}</span></td>
+        <td>${esc(t.desc)}</td>
+        <td style="font-weight:700;" class="${t.type === "income" ? "pos" : "neg"}">${t.type === "income" ? "+" : "-"}${fmtMoney(t.amount)}</td>
+      </tr>
+    `).join("") : `<tr><td colspan="4" class="empty-box">Clean workspace! Click <strong>+ Add Entry</strong> to log your first transaction.</td></tr>`;
+
+    renderLedger();
+
+    // Invoices
+    document.getElementById("invoicesBody").innerHTML = state.invoices.length ? state.invoices.map(i => {
+      const { total, balance } = calcInvoiceTotals(i);
+      const isOverdue = i.docType !== "quote" && i.status !== "paid" && i.due && i.due < todayISO;
+      const badgeCls = i.status === "paid" ? "paid" : (isOverdue ? "overdue" : (i.docType === "quote" ? "quote" : "pending"));
+      const badgeTxt = isOverdue ? "OVERDUE" : i.status.toUpperCase();
+      return `
+        <tr>
+          <td><strong>${esc(i.number)}</strong></td>
+          <td>${esc((i.docType||"invoice").toUpperCase())}</td>
+          <td>${esc(i.clientName)}</td>
+          <td>${fmtDate(i.due)}</td>
+          <td>${fmtMoney(total)}</td>
+          <td><strong>${fmtMoney(i.status === "paid" ? 0 : balance)}</strong></td>
+          <td><span class="badge badge-${badgeCls}">${badgeTxt}</span></td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="previewInvoice('${i.id}')">PDF</button>
+            ${i.docType === "quote" ? `<button type="button" class="btn btn-sm btn-primary" onclick="convertQuoteToInvoice('${i.id}')">To Invoice</button>` : ""}
+            ${i.docType !== "quote" && i.status !== "paid" ? `<button type="button" class="btn btn-sm btn-primary" onclick="markInvoicePaid('${i.id}')">Mark Paid</button>` : ""}
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteInvoice('${i.id}')">Del</button>
+          </td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="8" class="empty-box">No invoices or quotes created yet.</td></tr>`;
+
+    // Clients
+    document.getElementById("clientNamesList").innerHTML = state.clients.map(c => `<option value="${esc(c.name)}">`).join("");
+    document.getElementById("clientsBody").innerHTML = state.clients.length ? state.clients.map(c => {
+      const billed = state.invoices.filter(i => i.clientName.toLowerCase() === c.name.toLowerCase()).reduce((s,i) => s + calcInvoiceTotals(i).total, 0);
+      return `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${esc(c.notes)}</td><td><strong>${fmtMoney(billed)}</strong></td><td><button type="button" class="btn btn-sm btn-danger" onclick="deleteClient('${c.id}')">Del</button></td></tr>`;
+    }).join("") : `<tr><td colspan="6" class="empty-box">No clients added yet.</td></tr>`;
+
+    // Subscriptions
+    document.getElementById("subAnnualSummary").textContent = `Annualized Overhead: ${fmtMoney(monthlySubs * 12)}/yr`;
+    document.getElementById("subsBody").innerHTML = state.subscriptions.length ? state.subscriptions.map(s => `
+      <tr>
+        <td><strong>${esc(s.name)}</strong></td>
+        <td>${s.cycle}</td>
+        <td><strong>${fmtMoney(s.cost)}</strong></td>
+        <td>${fmtDate(s.nextDate)}</td>
+        <td><span class="badge ${s.status === "review" ? "badge-pending" : "badge-paid"}">${s.status === "review" ? "REVIEW / CUT?" : "ESSENTIAL"}</span></td>
+        <td style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="logSubAsExpense('${s.id}')">Log Expense</button><button type="button" class="btn btn-sm btn-danger" onclick="deleteSub('${s.id}')">Del</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="6" class="empty-box">No recurring subscriptions added yet.</td></tr>`;
+
+    // Quarterly Tax
+    const qDefs = [
+      { label: "Q1 (Jan–Mar 2027)", months: ["01","02","03"] },
+      { label: "Q2 (Apr–Jun 2027)", months: ["04","05","06"] },
+      { label: "Q3 (Jul–Sep 2027)", months: ["07","08","09"] },
+      { label: "Q4 (Oct–Dec 2027)", months: ["10","11","12"] }
+    ];
+    document.getElementById("taxQuarterBody").innerHTML = qDefs.map(q => {
+      const qt = state.transactions.filter(t => (t.date||"").startsWith("2027-") && q.months.includes(t.date.slice(5,7)));
+      const qI = qt.filter(t => t.type === "income").reduce((s,t) => s + Number(t.amount||0), 0);
+      const qE = qt.filter(t => t.type === "expense").reduce((s,t) => s + Number(t.amount||0), 0);
+      const qD = qt.filter(t => t.type === "expense" && t.deductible === "yes").reduce((s,t) => s + Number(t.amount||0), 0);
+      const qP = qI - qE;
+      const qTax = Math.max(0, qP * (Number(state.settings.taxRatePct || 0) / 100));
+      return `<tr><td><strong>${q.label}</strong></td><td class="pos">${fmtMoney(qI)}</td><td class="neg">${fmtMoney(qE)}</td><td>${fmtMoney(qD)}</td><td><strong>${fmtMoney(qP)}</strong></td><td class="warn">${fmtMoney(qTax)}</td></tr>`;
+    }).join("");
+
+    const catMap = {};
+    state.transactions.filter(t => (t.date||"").startsWith("2027-")).forEach(t => {
+      const k = `${t.type}|${t.category}`;
+      if (!catMap[k]) catMap[k] = { type: t.type, category: t.category, count: 0, total: 0 };
+      catMap[k].count++;
+      catMap[k].total += Number(t.amount || 0);
+    });
+    const catRows = Object.values(catMap).sort((a,b) => b.total - a.total);
+    document.getElementById("taxCategoryBody").innerHTML = catRows.length ? catRows.map(r => `
+      <tr><td>${esc(r.category)}</td><td><span class="badge badge-${r.type}">${r.type.toUpperCase()}</span></td><td>${r.count}</td><td style="font-weight:700;">${fmtMoney(r.total)}</td></tr>
+    `).join("") : `<tr><td colspan="4" class="empty-box">No 2027 entries recorded yet.</td></tr>`;
+
+    renderBackupBanner();
+  };
+
+  function syncSettingsInputs() {
+    document.getElementById("setBizName").value = state.settings.bizName || "";
+    document.getElementById("setBizAddress").value = state.settings.bizAddress || "";
+    document.getElementById("setBizContact").value = state.settings.bizContact || "";
+    document.getElementById("setCurrency").value = `${state.settings.currencyCode}|${state.settings.currencySymbol}`;
+    document.getElementById("setDateFmt").value = state.settings.dateFmt || "US";
+    document.getElementById("setTaxRegime").value = state.settings.taxRegime || "US";
+    document.getElementById("setTaxRate").value = state.settings.taxRatePct ?? 20;
+    document.getElementById("setAnnualGoal").value = state.settings.annualGoal ?? 50000;
+  }
+
+  async function init() {
+    await loadPersistedState();
+    populateTxCategories();
+    const today = new Date().toISOString().slice(0,10);
+    const defaultDate = today.startsWith("2027-") ? today : "2027-01-15";
+    document.getElementById("txDate").value = defaultDate;
+    document.getElementById("invDate").value = defaultDate;
+    document.getElementById("invDue").value = "2027-01-30";
+    document.getElementById("subNextDate").value = "2027-02-01";
+    document.getElementById("invNumber").value = `INV-2027-00${state.invoices.length + 1}`;
+    addInvoiceLineRow();
+    syncSettingsInputs();
+    renderAll();
+
+    if (!IS_DEMO_BUILD && !state.setupComplete) {
+      document.getElementById("setupModal").classList.add("open");
+    }
+    if (state.autoUpdateCheck !== false && navigator.onLine) {
+      checkForUpdates(false);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
