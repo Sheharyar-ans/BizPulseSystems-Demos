@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[LIVE DEMO] SalonPulse 2027 Pro — Offline Beauty Salon CRM, Booking &amp; Finance Software</title>
+<style>
+  :root {
+    --bg: #f5f3f7;
+    --surface: #ffffff;
+    --surface-2: #faf8fc;
+    --sidebar: #140f1d;
+    --sidebar-hover: rgba(255,255,255,0.09);
+    --accent: #9d174d;
+    --accent-2: #db2777;
+    --accent-soft: rgba(157,23,77,0.12);
+    --teal: #0f766e;
+    --emerald: #059669;
+    --emerald-bg: #ecfdf5;
+    --rose: #dc2626;
+    --rose-bg: #fef2f2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --text: #140f1d;
+    --muted: #64748b;
+    --border: #e5e0ec;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(20,15,29,0.05), 0 8px 20px rgba(20,15,29,0.04);
+  }
+  body.dark {
+    --bg: #0e0b16;
+    --surface: #181326;
+    --surface-2: #221c35;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+    --border: #2f2847;
+    --emerald-bg: rgba(5,150,105,0.18);
+    --rose-bg: rgba(220,38,38,0.18);
+    --amber-bg: rgba(217,119,6,0.18);
+    --blue-bg: rgba(37,99,235,0.18);
+    --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+  button { cursor: pointer; }
+
+  .app-shell { display: grid; grid-template-columns: 266px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--sidebar); color: #e2e8f0; padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 4px 6px; }
+  .brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px; flex-shrink: 0; overflow: hidden; }
+  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand h1 { margin: 0; font-size: 15px; color: #fff; font-weight: 700; line-height: 1.2; }
+  .brand small { display: block; font-size: 11px; color: #cbd5e1; margin-top: 2px; opacity: 0.78; }
+
+  .mode-box { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px; }
+  .mode-box span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; opacity: 0.75; margin-bottom: 5px; font-weight: 700; }
+  .mode-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mode-pills button { border: 0; border-radius: 7px; padding: 6px; font-size: 12px; font-weight: 600; background: transparent; color: #cbd5e1; transition: 0.15s; }
+  .mode-pills button.active { background: var(--accent-2); color: #fff; }
+
+  .nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; color: #e2e8f0; padding: 9px 11px; border-radius: 9px; font-weight: 500; transition: 0.15s; }
+  .nav button:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav button.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .nav-icon { width: 18px; text-align: center; font-size: 14px; }
+
+  .sidebar-footer { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; font-size: 11px; color: #cbd5e1; display: flex; flex-direction: column; gap: 7px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-weight: 600; font-size: 11px; width: fit-content; }
+  .pill-ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+  .pill-pc { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .mobile-menu-btn { display: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+  .page-title { margin: 0; font-size: 17px; font-weight: 700; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .banner { padding: 9px 24px; font-size: 13px; display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .banner.show { display: flex; }
+  .banner-demo { background: var(--blue-bg); color: var(--blue); }
+  .banner-warn { background: var(--amber-bg); color: #92400e; }
+  .banner-update { background: var(--emerald-bg); color: var(--emerald); }
+  body.dark .banner-warn { color: #fcd34d; }
+
+  .content { padding: 20px 24px 52px; max-width: 1360px; width: 100%; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn-navy { background: #140f1d; color: #fff; border-color: #140f1d; }
+  body.dark .btn-navy { background: #334155; border-color: #475569; }
+  .btn-danger { background: var(--rose-bg); color: var(--rose); border-color: rgba(220,38,38,0.25); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 18px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 5px 0 3px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .pos { color: var(--emerald); }
+  .neg { color: var(--rose); }
+  .warn { color: var(--amber); }
+
+  .grid-charts { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--surface); color: var(--text); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-income, .badge-paid, .badge-completed { background: var(--emerald-bg); color: var(--emerald); }
+  .badge-expense, .badge-overdue, .badge-allergy { background: var(--rose-bg); color: var(--rose); }
+  .badge-pending, .badge-scheduled { background: var(--amber-bg); color: var(--amber); }
+  .badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width 0.3s; }
+
+  body.starter-mode .pro-only { display: none !important; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,10,25,0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; backdrop-filter: blur(3px); }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+
+  .wizard-steps { display: flex; gap: 8px; margin-bottom: 18px; }
+  .wizard-step { flex: 1; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+  .wizard-step.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  .print-paper { border: 1px solid var(--border); border-radius: 10px; padding: 28px; background: #fff; color: #140f1d; }
+  .print-paper th { background: #faf8fc; color: #475569; }
+  .print-paper td, .print-paper th { border-color: #e5e0ec; }
+  .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #9d174d; padding-bottom: 14px; margin-bottom: 16px; }
+  .empty-box { text-align: center; padding: 30px 16px; color: var(--muted); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #140f1d; color: #fff; padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none; z-index: 70; }
+  .toast.show { display: block; }
+
+  @media (max-width: 980px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: -280px; top: 0; z-index: 40; width: 266px; transition: left 0.2s; }
+    .sidebar.open { left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .grid-charts, .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff !important; color: #140f1d !important; }
+    .sidebar, .topbar, .banner, .no-print, .toast { display: none !important; }
+    .app-shell { display: block; }
+    .content { padding: 0; }
+    .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
+    .modal { box-shadow: none; border: 0; max-height: none; padding: 0; max-width: 100%; }
+    .print-paper { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo" id="sidebarLogoBox">SP</div>
+      <div>
+        <h1 id="sidebarBizName">SalonPulse 2027</h1>
+        <small id="sidebarStoreBrand">by BizPulseSystems</small>
+      </div>
+    </div>
+
+    <div class="mode-box">
+      <span>Workspace Mode</span>
+      <div class="mode-pills">
+        <button type="button" id="btnModeStarter" onclick="setMode('starter')">Starter</button>
+        <button type="button" id="btnModePro" class="active" onclick="setMode('pro')">Pro</button>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button type="button" class="active" data-view="dashboard" onclick="switchView('dashboard')"><span class="nav-icon">&#9635;</span> Studio Dashboard</button>
+      <button type="button" data-view="appointments" onclick="switchView('appointments')"><span class="nav-icon">&#128197;</span> Bookings &amp; Menu</button>
+      <button type="button" data-view="clients" onclick="switchView('clients')"><span class="nav-icon">&#9786;</span> Clients &amp; Formulas</button>
+      <button type="button" data-view="finance" onclick="switchView('finance')"><span class="nav-icon">&#8645;</span> Booth Rent &amp; Ledger</button>
+      <button type="button" class="pro-only" data-view="inventory" onclick="switchView('inventory')"><span class="nav-icon">&#128230;</span> Backbar &amp; Stock</button>
+      <button type="button" class="pro-only" data-view="promos" onclick="switchView('promos')"><span class="nav-icon">&#9733;</span> 2027 Promo Planner</button>
+      <button type="button" data-view="forms" onclick="switchView('forms')"><span class="nav-icon">&#9998;</span> Client Consent Forms</button>
+      <button type="button" data-view="settings" onclick="switchView('settings')"><span class="nav-icon">&#9881;</span> PC Database &amp; Updates</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="pill pill-ok"><span class="dot"></span> Offline Local Ready</span>
+      <span class="pill pill-pc" id="pcSyncPill" style="display:none;"><span class="dot"></span> PC File Synced</span>
+      <div id="footerBrandText">BizPulseSystems &bull; v2.0.0</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">&#9776; Menu</button>
+        <h2 class="page-title" id="topbarTitle">2027 Studio Overview</h2>
+      </div>
+      <div class="topbar-actions">
+        <select id="quickPeriodFilter" onchange="renderAll()" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--text);">
+          <option value="all">Full Year 2027</option>
+          <option value="Q1">Q1 (Jan–Mar 2027)</option>
+          <option value="Q2">Q2 (Apr–Jun 2027)</option>
+          <option value="Q3">Q3 (Jul–Sep 2027)</option>
+          <option value="Q4">Q4 (Oct–Dec 2027)</option>
+          <option value="01">Jan 2027</option><option value="02">Feb 2027</option><option value="03">Mar 2027</option>
+          <option value="04">Apr 2027</option><option value="05">May 2027</option><option value="06">Jun 2027</option>
+          <option value="07">Jul 2027</option><option value="08">Aug 2027</option><option value="09">Sep 2027</option>
+          <option value="10">Oct 2027</option><option value="11">Nov 2027</option><option value="12">Dec 2027</option>
+        </select>
+        <button type="button" class="btn" onclick="toggleTheme()" id="btnThemeToggle">&#9790; Theme</button>
+        <button type="button" class="btn btn-primary" onclick="switchView('appointments');document.getElementById('apptClient').focus();">+ New Booking</button>
+        <button type="button" class="btn" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">Backup DB</button>
+      </div>
+    </header>
+
+    <div class="banner banner-demo" id="demoBanner">
+      <span><strong>FREE INTERACTIVE DEMO (SANDBOX):</strong> Exploring sample 2027 salon data. Local saving, CSV/JSON export &amp; PDF printing unlock in the full Etsy edition.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="resetDemoData()">Reset Demo</button>
+        <a href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="text-decoration:none;">Get Full Offline Version on Etsy &rarr;</a>
+      </div>
+    </div>
+
+    <div class="banner banner-warn" id="backupBanner">
+      <span><strong>Local Backup Reminder:</strong> Your salon records stay privately on this device. Save a weekly JSON backup or link a PC database file.</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sm btn-navy" onclick="saveDatabaseSnapshot()">Backup Now</button>
+        <button type="button" class="btn btn-sm" onclick="switchView('settings')">Link PC File</button>
+      </div>
+    </div>
+
+    <div class="banner banner-update" id="updateBanner">
+      <span id="updateBannerText"><strong>Update Available!</strong></span>
+      <button type="button" class="btn btn-sm btn-primary" onclick="openUpdateModal()">View Update</button>
+    </div>
+
+    <div class="content">
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Service + Retail Revenue</div>
+            <div class="kpi-val pos" id="kpiRevenue">$0.00</div>
+            <div class="kpi-sub" id="kpiTipsSub">Includes $0.00 tips</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Booth Rent &amp; Supplies</div>
+            <div class="kpi-val neg" id="kpiExpense">$0.00</div>
+            <div class="kpi-sub" id="kpiDeductibleSub">$0.00 tax-deductible</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Studio Net Profit</div>
+            <div class="kpi-val" id="kpiProfit">$0.00</div>
+            <div class="kpi-sub" id="kpiMargin">0.0% profit margin</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. Tax Reserve</div>
+            <div class="kpi-val warn" id="kpiTax">$0.00</div>
+            <div class="kpi-sub" id="kpiTaxRateLabel">20% of net profit</div>
+          </div>
+        </div>
+
+        <div class="grid-charts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">2027 Monthly Studio Cashflow</h3>
+                <p class="card-sub">Service &amp; retail income vs. booth rent &amp; expenses</p>
+              </div>
+              <span class="badge badge-neutral" id="chartCurrencyBadge">USD ($)</span>
+            </div>
+            <div id="monthlyChartWrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">2027 Revenue Goal &amp; Service Mix</h3>
+                <p class="card-sub">Track annual growth &amp; top earning categories</p>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="switchView('settings')">Goal Settings</button>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+                <span id="goalProgressText">$0.00 / $60,000.00</span>
+                <span id="goalPctText">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="goalProgressBar" style="width:0%"></div></div>
+            </div>
+            <div id="serviceDonutWrap"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Rebook Due &amp; Studio Alerts</h3>
+                <p class="card-sub">Clients overdue for refill / touch-up (&gt;35 days) &amp; stock warnings</p>
+              </div>
+            </div>
+            <div id="studioAlertsWrap" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Upcoming Appointments</h3>
+              <button type="button" class="btn btn-sm" onclick="switchView('appointments')">All Bookings &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date &amp; Time</th><th>Client</th><th>Service</th><th>Status</th></tr></thead>
+                <tbody id="upcomingApptsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: BOOKINGS & SERVICE MENU -->
+      <section class="view" id="view-appointments">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Book Client Appointment</h3></div>
+            <form onsubmit="saveAppointment(event)">
+              <div class="form-grid">
+                <div class="field"><label>Client Name</label><input type="text" id="apptClient" list="clientNamesList" placeholder="Client name" required /><datalist id="clientNamesList"></datalist></div>
+                <div class="field"><label>Primary Service</label><select id="apptServiceSelect" onchange="autoFillServicePrice()"></select></div>
+                <div class="field"><label>Add-On / Custom Note</label><input type="text" id="apptAddon" placeholder="e.g., Gloss, Lash Bath, Nail Art" /></div>
+                <div class="field"><label>Date</label><input type="date" id="apptDate" required /></div>
+                <div class="field"><label>Time</label><input type="time" id="apptTime" value="10:00" required /></div>
+                <div class="field"><label>Total Service Price</label><input type="number" id="apptPrice" step="0.01" min="0" required /></div>
+                <div class="field"><label>Deposit Paid</label><input type="number" id="apptDeposit" step="0.01" min="0" value="0" /></div>
+                <div class="field"><label>Expected Tip</label><input type="number" id="apptTip" step="0.01" min="0" value="0" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:12px;">Schedule Appointment</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Your Service Menu &amp; Margins</h3></div>
+            <form onsubmit="saveServiceItem(event)" style="margin-bottom:12px;">
+              <div class="form-grid">
+                <div class="field"><label>Service Name</label><input type="text" id="svcName" placeholder="e.g., Full Balayage or Classic Lash Set" required /></div>
+                <div class="field"><label>Category</label><select id="svcCat"><option>Hair</option><option>Lashes &amp; Brows</option><option>Nails</option><option>Skin &amp; Aesthetics</option><option>Barbering</option><option>Bridal &amp; Makeup</option></select></div>
+                <div class="field"><label>Price</label><input type="number" id="svcPrice" step="0.01" min="0" required /></div>
+                <div class="field"><label>Product Cost</label><input type="number" id="svcCost" step="0.01" min="0" value="0" /></div>
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary" style="margin-top:10px;">+ Add to Service Menu</button>
+            </form>
+            <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>Service</th><th>Cat</th><th>Price</th><th>Est. Profit</th><th></th></tr></thead>
+                <tbody id="serviceMenuBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Appointment Schedule</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date/Time</th><th>Client</th><th>Service &amp; Add-On</th><th>Price</th><th>Deposit</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="appointmentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CLIENTS & BEAUTY FORMULAS -->
+      <section class="view" id="view-clients">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Add Client &amp; Formula Card</h3>
+              <p class="card-sub">Store hair color formulas, lash curl/length maps, nail shapes, skin notes &amp; allergies</p>
+            </div>
+            <label class="btn btn-sm">&#128229; Import Clients CSV<input type="file" accept=".csv" style="display:none;" onchange="importClientsCSV(event)" /></label>
+          </div>
+          <form onsubmit="saveClient(event)">
+            <div class="form-grid">
+              <div class="field"><label>Client Name *</label><input type="text" id="clName" required /></div>
+              <div class="field"><label>Phone / SMS</label><input type="text" id="clPhone" placeholder="+1 555-0192" /></div>
+              <div class="field"><label>Email</label><input type="email" id="clEmail" /></div>
+              <div class="field"><label>Last Visit Date</label><input type="date" id="clLastVisit" /></div>
+              <div class="field"><label>Allergies / Sensitivities (Red Flag)</label><input type="text" id="clAllergy" placeholder="e.g., Latex, Cyanoacrylate, None" /></div>
+              <div class="field"><label>Beauty Formula / Lash Map / Skin Notes</label><input type="text" id="clFormula" placeholder="e.g., 7N+20vol roots, C-curl 9-12mm, or Almond Gel-X" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Save Client Card</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Client Directory &amp; Formula Vault</h3>
+            <input type="text" id="clientSearch" placeholder="Search client or formula..." oninput="renderClients()" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--text);" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Client</th><th>Contact</th><th>Allergies</th><th>Formula / Service Notes</th><th>Last Visit</th><th>Actions</th></tr></thead>
+              <tbody id="clientsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: BOOTH RENT, TIPS & LEDGER -->
+      <section class="view" id="view-finance">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Log Studio Income, Tips, Booth Rent or Expense</h3></div>
+          <form onsubmit="saveTransaction(event)">
+            <div class="form-grid">
+              <div class="field"><label>Type</label><select id="txType" onchange="populateTxCategories()"><option value="income">Studio Income (+)</option><option value="expense">Expense / Booth Rent (-)</option></select></div>
+              <div class="field"><label>Date</label><input type="date" id="txDate" required /></div>
+              <div class="field"><label>Category</label><select id="txCategory"></select></div>
+              <div class="field"><label>Amount</label><input type="number" id="txAmount" step="0.01" min="0.01" required /></div>
+              <div class="field"><label>Tip Amount (if any)</label><input type="number" id="txTip" step="0.01" min="0" value="0" /></div>
+              <div class="field"><label>Description</label><input type="text" id="txDesc" placeholder="e.g., Booth rent week 1 or Client service" required /></div>
+              <div class="field pro-only"><label>Tax Deductible?</label><select id="txDeductible"><option value="yes">Yes</option><option value="no">No / N/A</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Save to Ledger</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">2027 Studio Financial Ledger</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Tip</th><th class="pro-only">Tax Ded.</th><th>Amount</th><th></th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: BACKBAR & RETAIL INVENTORY (PRO) -->
+      <section class="view" id="view-inventory">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Backbar &amp; Retail Stock (+ Expiry Guard)</h3>
+              <p class="card-sub">Track lash adhesives, hair color tubes, skincare &amp; retail stock before items expire or run out</p>
+            </div>
+          </div>
+          <form onsubmit="saveInventoryItem(event)">
+            <div class="form-grid">
+              <div class="field"><label>Product / Supply Name</label><input type="text" id="invName" placeholder="e.g., Lash Adhesive 5ml or Bond Serum" required /></div>
+              <div class="field"><label>Stock Qty</label><input type="number" id="invQty" min="0" value="1" required /></div>
+              <div class="field"><label>Reorder Alert At</label><input type="number" id="invMin" min="0" value="2" /></div>
+              <div class="field"><label>Unit Cost</label><input type="number" id="invCost" step="0.01" min="0" value="0" /></div>
+              <div class="field"><label>Retail Price</label><input type="number" id="invRetail" step="0.01" min="0" value="0" /></div>
+              <div class="field"><label>Expiry Date (Optional)</label><input type="date" id="invExpiry" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Add Stock Item</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Studio Stock &amp; Expiry Status</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Qty</th><th>Unit Cost</th><th>Retail</th><th>Expiry</th><th>Alert</th><th>Actions</th></tr></thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: 2027 SEASONAL PROMO PLANNER & MARGIN GUARD (PRO) -->
+      <section class="view" id="view-promos">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Promo Discount Margin Guard</h3>
+                <p class="card-sub">Check your real profit before running holiday discounts!</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>Regular Service Price</label><input type="number" id="pmPrice" value="120" step="1" oninput="calcPromoMargin()" /></div>
+              <div class="field"><label>Product / Supply Cost</label><input type="number" id="pmCost" value="18" step="1" oninput="calcPromoMargin()" /></div>
+              <div class="field"><label>Discount (%)</label><input type="number" id="pmDisc" value="20" min="0" max="90" oninput="calcPromoMargin()" /></div>
+            </div>
+            <div id="pmResultBox" style="margin-top:14px;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Add Custom Seasonal Campaign</h3></div>
+            <form onsubmit="savePromo(event)">
+              <div class="form-grid">
+                <div class="field"><label>Month</label><input type="text" id="promoMonth" placeholder="e.g., February" required /></div>
+                <div class="field"><label>Event / Holiday</label><input type="text" id="promoEvent" placeholder="e.g., Valentine's Lash Combo" required /></div>
+                <div class="field"><label>Offer Hook</label><input type="text" id="promoOffer" placeholder="Free Brow Tint w/ Full Set" required /></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:12px;">Add to 2027 Calendar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">2027 12-Month Salon Seasonal Campaign Calendar (USA, UK, CA, AU)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th>2027 Seasonal Event</th><th>Campaign Idea</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="promosBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: CLIENT CONSENT FORMS & RECEIPTS -->
+      <section class="view" id="view-forms">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Printable Client Consent Forms &amp; Branded Receipts</h3>
+              <p class="card-sub">Auto-branded with your studio name &amp; logo — print or save to PDF in 1 click</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Select Form / Receipt Template</label>
+              <select id="formTemplateType">
+                <option value="intake">General Salon Client Intake &amp; Allergy Waiver</option>
+                <option value="lash">Lash &amp; Brow Extension Consent + Aftercare Card</option>
+                <option value="skin">Esthetician / Facial Treatment Consultation Form</option>
+                <option value="nail">Nail Service Consultation &amp; Booking Policy Card</option>
+                <option value="hair">Hair Color History &amp; Formula Release Form</option>
+              </select>
+            </div>
+            <div class="field"><label>Pre-Fill Client Name (Optional)</label><input type="text" id="formClientName" list="clientNamesList" placeholder="Leave blank for blank printable form" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px;" onclick="previewConsentForm()">Preview &amp; Print Form PDF</button>
+        </div>
+      </section>
+
+      <!-- VIEW 8: PC DATABASE & UPDATES -->
+      <section class="view" id="view-settings">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Studio Profile &amp; White-Label Branding</h3></div>
+            <form onsubmit="saveSettings(event)">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field"><label>Studio / Stylist Business Name *</label><input type="text" id="setBizName" required /></div>
+                <div class="field">
+                  <label>Upload Studio Logo (Appears on Forms &amp; Receipts)</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="file" accept="image/*" onchange="uploadBizLogo(event)" />
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeBizLogo()">Remove</button>
+                  </div>
+                </div>
+                <div class="field"><label>Studio Address / Booking Policy Footer</label><input type="text" id="setBizAddress" placeholder="Suite 4, City, State" /></div>
+                <div class="field"><label>Phone / Instagram / Booking Email</label><input type="text" id="setBizContact" placeholder="@yourstudio • hello@yourstudio.com" /></div>
+                <div class="field">
+                  <label>Currency &amp; Date Format</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <select id="setCurrency">
+                      <option value="USD|$">USD ($)</option><option value="GBP|£">GBP (£)</option>
+                      <option value="CAD|CA$">CAD (CA$)</option><option value="AUD|A$">AUD (A$)</option><option value="EUR|€">EUR (€)</option>
+                    </select>
+                    <select id="setDateFmt"><option value="US">MM/DD/YYYY</option><option value="INTL">DD/MM/YYYY</option></select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Tax Reserve (%) &amp; 2027 Annual Goal</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <input type="number" id="setTaxRate" min="0" max="60" step="0.5" />
+                    <input type="number" id="setAnnualGoal" min="100" step="500" />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:14px;">Save Studio Settings</button>
+            </form>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Local PC Database &amp; Backups</h3></div>
+              <p class="card-sub" style="margin-bottom:10px;">Saves privately inside IndexedDB. On Chrome/Edge Desktop, link a <code>.json</code> file on your PC hard drive for live auto-saving!</p>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <button type="button" class="btn btn-primary" onclick="linkNewPCFile()">&#128190; Create &amp; Auto-Sync PC Database (.json)</button>
+                <button type="button" class="btn" onclick="openExistingPCFile()">&#128194; Open Existing PC Database (.json)</button>
+                <div id="pcFileStatusText" style="font-size:12px;color:var(--muted);">Using Browser IndexedDB Vault</div>
+                <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
+                <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">Download Manual Backup (.json)</button>
+                <label class="btn" style="justify-content:center;">Restore from JSON Backup<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" /></label>
+                <button type="button" class="btn" onclick="exportCSV()">Export Ledger to CSV (Excel / Sheets)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Updates &amp; Reset</h3></div>
+              <p class="card-sub" id="versionMetaText" style="margin-bottom:10px;"></p>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <button type="button" class="btn" onclick="checkForUpdates(true)">&#8635; Check for Updates</button>
+                <label style="font-size:12px;display:flex;align-items:center;gap:8px;color:var(--muted);"><input type="checkbox" id="chkAutoUpdate" onchange="toggleAutoUpdateCheck()" /> Auto-check for updates when online</label>
+                <button type="button" class="btn" onclick="loadSampleData()">Load Sample 2027 Salon Data</button>
+                <button type="button" class="btn btn-danger" onclick="clearAllData()">Wipe Data &amp; Re-run Setup Wizard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP WIZARD -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal" style="max-width:600px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">Welcome to SalonPulse 2027</h2>
+        <small style="color:var(--muted);" id="wizardBrandSub">by BizPulseSystems &bull; 30-Second Studio Setup</small>
+      </div>
+      <span class="badge badge-income">100% Offline</span>
+    </div>
+    <div class="wizard-steps">
+      <div class="wizard-step active" id="wizTab1">1. Your Studio</div>
+      <div class="wizard-step" id="wizTab2">2. Currency &amp; Goal</div>
+      <div class="wizard-step" id="wizTab3">3. Mode &amp; Vault</div>
+    </div>
+    <div id="wizPane1">
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field"><label>Studio / Stylist Name *</label><input type="text" id="wizBizName" placeholder="e.g., Velvet Lash Studio or Maya Hair" /></div>
+        <div class="field"><label>Specialty</label><select id="wizSpecialty"><option>Hair Stylist / Salon</option><option>Lash &amp; Brow Artist</option><option>Esthetician / MedSpa</option><option>Nail Technician</option><option>Barber / Men's Grooming</option><option>Full-Service Beauty Studio</option></select></div>
+        <div class="field"><label>Studio Contact / Location (Optional)</label><input type="text" id="wizBizContact" placeholder="@yourstudio • hello@yourstudio.com" /></div>
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="wizNext(2)">Next: Currency &amp; Goal &rarr;</button>
+      </div>
+    </div>
+    <div id="wizPane2" style="display:none;">
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field"><label>Currency</label><select id="wizCurrency"><option value="USD|$">USD ($ — USA)</option><option value="GBP|£">GBP (£ — UK)</option><option value="CAD|CA$">CAD (CA$ — Canada)</option><option value="AUD|A$">AUD (A$ — Australia)</option><option value="EUR|€">EUR (€ — Europe)</option></select></div>
+        <div class="field"><label>Date Format</label><select id="wizDateFmt"><option value="US">MM/DD/YYYY (USA)</option><option value="INTL">DD/MM/YYYY (UK/CA/AU)</option></select></div>
+        <div class="field"><label>Tax Reserve (%) &amp; 2027 Revenue Goal</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input type="number" id="wizTaxRate" value="20" /><input type="number" id="wizGoal" value="75000" step="500" /></div></div>
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;">
+        <button type="button" class="btn" onclick="wizNext(1)">&larr; Back</button>
+        <button type="button" class="btn btn-primary" onclick="wizNext(3)">Next: Mode &rarr;</button>
+      </div>
+    </div>
+    <div id="wizPane3" style="display:none;">
+      <div class="field" style="margin-bottom:14px;">
+        <label>Choose Starting Mode</label>
+        <select id="wizMode">
+          <option value="pro">Pro Mode — All Modules (Bookings, Formulas, Booth Rent, Inventory, Seasonal Promos, Consent Forms)</option>
+          <option value="starter">Starter Mode — Clean Essentials (Bookings, Clients, Ledger, Consent Forms)</option>
+        </select>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;">
+        <strong>Zero Dummy Data:</strong> Starts completely clean and private on your device. You can also sync directly to a <code>.json</code> file on your PC hard drive anytime.
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;">
+        <button type="button" class="btn" onclick="wizNext(2)">&larr; Back</button>
+        <button type="button" class="btn btn-primary" onclick="finishSetupWizard()">Launch My 2027 Studio OS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT MODAL (RECEIPTS & CONSENT FORMS) -->
+<div class="modal-backdrop" id="printModal">
+  <div class="modal">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong id="printModalTitle">Print / Save as PDF</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="printDocument()">&#128424; Print / Save PDF</button>
+        <button type="button" class="btn" onclick="closeModal('printModal')">Close</button>
+      </div>
+    </div>
+    <div class="print-paper" id="printPaper"></div>
+  </div>
+</div>
+
+<!-- UPDATE MODAL -->
+<div class="modal-backdrop" id="updateModal">
+  <div class="modal" style="max-width:540px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <h3 style="margin:0;" id="updateModalTitle">Software Update</h3>
+      <span class="badge badge-pending" id="updateBadge">v2.0.0</span>
+    </div>
+    <div id="updateModalBody" style="font-size:13px;line-height:1.6;"></div>
+    <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+      <button type="button" class="btn" id="btnCloseUpdateModal" onclick="closeModal('updateModal')">Remind Me Later</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORE_CONFIG = {
+    storeName: "BizPulseSystems",
+    appName: "SalonPulse 2027",
+    version: "2.0.0",
+    githubManifestUrl: "https://sheharyar-ans.github.io/BizPulseSystems-Releases/salonpulse-2027/latest.json",
+    etsyShopUrl: "https://www.etsy.com/shop/BizPulseSystems"
+  };
+
+  const IS_DEMO_BUILD = true;
+  const DB_NAME = "SalonPulse2027_DemoDB";
+  const DB_VERSION = 1;
+  const STORE_NAME = "appState";
+  const STATE_KEY = "main";
+
+  const CATEGORIES = {
+    income: ["Hair Service", "Lash & Brow Service", "Nail Service", "Facial / Skin Service", "Retail Product Sale", "Gift Card Sale", "Other Studio Income"],
+    expense: ["Booth / Suite Rent", "Backbar & Salon Supplies", "Retail Stock Purchase", "Marketing & Flyers", "Booking / Card Fees", "Licensing & Insurance", "Education & Classes", "Equipment & Tools"]
+  };
+
+  const DEFAULT_PROMOS_2027 = [
+    { id: "p1", month: "January", event: "New Year Glow-Up & Reset", offer: "New Client Welcome Package + Rebook Incentive", done: false },
+    { id: "p2", month: "February", event: "Valentine's & Galentine's Day", offer: "Lash/Nail Bestie Combo + Gift Vouchers", done: false },
+    { id: "p3", month: "March", event: "UK Mother's Day (Mar 7) & Early Easter (Mar 28)", offer: "Spring Menu Refresh & Pamper Gift Cards", done: false },
+    { id: "p4", month: "April", event: "Tax Season & Spring Skin Prep", offer: "Dermaplane / Brow Lamination Spring Bundle", done: false },
+    { id: "p5", month: "May", event: "US/CA/AU Mother's Day (May 9) & Prom", offer: "Mother's Day Spa Card + Prom Glam Slots", done: false },
+    { id: "p6", month: "June", event: "Bridal Season & Father's Day (Jun 20)", offer: "Bridal Trial Deposits + Grooming Packages", done: false },
+    { id: "p7", month: "July", event: "Summer Vacation Glow & Mid-Year Review", offer: "Lash Lift + Tint & Summer Wax/Tan Combo", done: false },
+    { id: "p8", month: "August", event: "Back to School & Teacher Self-Care", offer: "Mid-Week Slow Slot Flash Offer", done: false },
+    { id: "p9", month: "September", event: "Fall Color & Skin Transition (AU Father's Day)", offer: "Autumn Gloss + Pumpkin Peel Feature", done: false },
+    { id: "p10", month: "October", event: "Halloween Nails & Glam", offer: "Themed Nail Art & Event Makeup Bookings", done: false },
+    { id: "p11", month: "November", event: "Black Friday / Cyber Monday (Nov 26)", offer: "Annual Gift Card Bonus ($100 + $20 Bonus)", done: false },
+    { id: "p12", month: "December", event: "Christmas & NYE Holiday Glam", offer: "Holiday Party Pre-Booking & Retail Gift Sets", done: false }
+  ];
+
+  function emptyProductionState() {
+    return {
+      setupComplete: false,
+      mode: "pro",
+      theme: "light",
+      autoUpdateCheck: true,
+      settings: {
+        bizName: "My Beauty Studio",
+        specialty: "Full-Service Beauty Studio",
+        bizLogo: "",
+        bizAddress: "",
+        bizContact: "",
+        currencyCode: "USD",
+        currencySymbol: "$",
+        dateFmt: "US",
+        taxRatePct: 20,
+        annualGoal: 75000,
+        lastBackupISO: null
+      },
+      services: [
+        { id: "sv1", name: "Signature Service (Customize)", cat: "Hair", price: 120, cost: 18 }
+      ],
+      clients: [],
+      appointments: [],
+      transactions: [],
+      inventory: [],
+      promos: JSON.parse(JSON.stringify(DEFAULT_PROMOS_2027))
+    };
+  }
+
+  function sampleDataState() {
+    const s = emptyProductionState();
+    s.setupComplete = true;
+    s.settings.bizName = "Velvet & Glow Studio";
+    s.settings.bizAddress = "Suite 204, Austin, TX";
+    s.settings.bizContact = "@velvetglowstudio • booking@velvetglow.example";
+    s.settings.lastBackupISO = new Date().toISOString();
+    s.services = [
+      { id: "sv1", name: "Dimensional Balayage + Gloss", cat: "Hair", price: 240, cost: 34 },
+      { id: "sv2", name: "Hybrid Lash Full Set", cat: "Lashes & Brows", price: 165, cost: 15 },
+      { id: "sv3", name: "Lash Refill (2-3 Week)", cat: "Lashes & Brows", price: 85, cost: 8 },
+      { id: "sv4", name: "Gel-X Extensions + Nail Art", cat: "Nails", price: 95, cost: 12 },
+      { id: "sv5", name: "Hydra-Glow Facial (60m)", cat: "Skin & Aesthetics", price: 145, cost: 22 }
+    ];
+    s.clients = [
+      { id: "cl1", name: "Chloe Bennett", phone: "555-0131", email: "chloe@example.com", lastVisit: "2026-10-15", allergy: "None", formula: "Roots 6N + 20vol | Gloss 8V + 9G; C-Curl 9-12mm" },
+      { id: "cl2", name: "Maya Patel", phone: "555-0174", email: "maya@example.com", lastVisit: "2027-02-12", allergy: "Sensitive eyes (use low-fume glue)", formula: "CC-Curl 0.05 8-13mm Cat Eye" },
+      { id: "cl3", name: "Hannah Brooks", phone: "555-0189", email: "hannah@example.com", lastVisit: "2027-02-20", allergy: "None", formula: "Almond Medium Gel-X + Milky White" }
+    ];
+    s.appointments = [
+      { id: "ap1", client: "Maya Patel", service: "Lash Refill (2-3 Week)", addon: "Lash Bath", date: "2027-03-04", time: "10:30", price: 95, deposit: 25, tip: 20, status: "scheduled" },
+      { id: "ap2", client: "Chloe Bennett", service: "Dimensional Balayage + Gloss", addon: "Bond Treatment", date: "2027-03-05", time: "13:00", price: 265, deposit: 50, tip: 45, status: "scheduled" },
+      { id: "ap3", client: "Hannah Brooks", service: "Gel-X Extensions + Nail Art", addon: "", date: "2027-02-20", time: "15:00", price: 95, deposit: 20, tip: 18, status: "completed" }
+    ];
+    s.transactions = [
+      { id: "tx1", type: "income", date: "2027-01-09", category: "Hair Service", amount: 1850, tip: 310, desc: "Week 1-2 Color & Cut Clients", deductible: "no" },
+      { id: "tx2", type: "expense", date: "2027-01-12", category: "Booth / Suite Rent", amount: 950, tip: 0, desc: "Monthly Studio Suite Rent", deductible: "yes" },
+      { id: "tx3", type: "income", date: "2027-01-24", category: "Lash & Brow Service", amount: 1420, tip: 240, desc: "January Lash Sets & Refills", deductible: "no" },
+      { id: "tx4", type: "expense", date: "2027-02-02", category: "Backbar & Salon Supplies", amount: 260, tip: 0, desc: "Color Tubes, Foil & Lash Adhesive", deductible: "yes" },
+      { id: "tx5", type: "income", date: "2027-02-15", category: "Hair Service", amount: 2240, tip: 380, desc: "Valentine's Balayage Week", deductible: "no" },
+      { id: "tx6", type: "income", date: "2027-02-20", category: "Nail Service", amount: 890, tip: 155, desc: "Gel-X & Valentine Nail Sets", deductible: "no" },
+      { id: "tx7", type: "expense", date: "2027-02-22", category: "Booth / Suite Rent", amount: 950, tip: 0, desc: "February Studio Suite Rent", deductible: "yes" },
+      { id: "tx8", type: "income", date: "2027-03-02", category: "Facial / Skin Service", amount: 1320, tip: 210, desc: "Spring Peel & Facial Clients", deductible: "no" }
+    ];
+    s.inventory = [
+      { id: "in1", name: "Ultra-Bond Lash Adhesive (5ml)", qty: 1, min: 2, cost: 32, retail: 0, expiry: "2027-03-20" },
+      { id: "in2", name: "Silk Repair Hair Mask (Retail)", qty: 6, min: 3, cost: 16, retail: 38, expiry: "2028-06-01" }
+    ];
+    s.promos[0].done = true;
+    return s;
+  }
+
+  let state = emptyProductionState();
+  let dbInstance = null;
+  let pcFileHandle = null;
+  let latestRemoteInfo = null;
+
+  function openDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function loadPersistedState() {
+    if (IS_DEMO_BUILD) { state = sampleDataState(); return; }
+    dbInstance = await openDB();
+    if (dbInstance) {
+      const saved = await new Promise((resolve) => {
+        const tx = dbInstance.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(STATE_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+      if (saved && saved.settings) { state = saved; return; }
+    }
+    try {
+      const ls = localStorage.getItem(DB_NAME);
+      if (ls) { state = JSON.parse(ls); return; }
+    } catch (e) {}
+    state = emptyProductionState();
+    await persistState();
+  }
+
+  async function persistState() {
+    if (IS_DEMO_BUILD) return;
+    try { localStorage.setItem(DB_NAME, JSON.stringify(state)); } catch (e) {}
+    if (dbInstance) {
+      await new Promise((resolve) => {
+        const tx = dbInstance.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(state, STATE_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+    if (pcFileHandle) {
+      try {
+        const w = await pcFileHandle.createWritable();
+        await w.write(JSON.stringify(state, null, 2));
+        await w.close();
+        document.getElementById("pcSyncPill").style.display = "inline-flex";
+      } catch (e) {
+        pcFileHandle = null;
+        document.getElementById("pcSyncPill").style.display = "none";
+      }
+    }
+  }
+
+  function demoBlocked(feature) {
+    if (!IS_DEMO_BUILD) return false;
+    alert(`${feature} is locked in the Free Sandbox Demo.\n\nPurchase the full offline edition at ${STORE_CONFIG.storeName} on Etsy to unlock permanent PC storage, CSV/JSON export, and PDF printing!`);
+    return true;
+  }
+
+  function uid(p) { return p + "_" + Math.random().toString(36).slice(2, 9); }
+  function esc(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+  function fmtMoney(n) { const sym = state.settings.currencySymbol || "$"; const v = Number(n||0); return (v<0?"-":"") + sym + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fmtDate(iso) { if (!iso || iso.length<10) return iso||""; const [y,m,d] = iso.slice(0,10).split("-"); return state.settings.dateFmt==="INTL" ? `${d}/${m}/${y}` : `${m}/${d}/${y}`; }
+  function toast(msg) { const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(window.__tt); window.__tt=setTimeout(()=>el.classList.remove("show"),2600); }
+
+  function getPeriodTxs() {
+    const f = document.getElementById("quickPeriodFilter").value;
+    return state.transactions.filter(t => {
+      if (f === "all") return true;
+      const m = (t.date || "").slice(5, 7);
+      if (f === "Q1") return ["01","02","03"].includes(m);
+      if (f === "Q2") return ["04","05","06"].includes(m);
+      if (f === "Q3") return ["07","08","09"].includes(m);
+      if (f === "Q4") return ["10","11","12"].includes(m);
+      return m === f;
+    });
+  }
+
+  window.switchView = function(v) {
+    document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+    document.getElementById("view-" + v).classList.add("active");
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    const titles = {
+      dashboard: "2027 Studio Overview", appointments: "Bookings & Service Menu",
+      clients: "Client CRM & Beauty Formulas", finance: "Booth Rent, Tips & Ledger",
+      inventory: "Backbar & Retail Inventory", promos: "2027 Promo Planner & Margin Guard",
+      forms: "Client Consent Forms & Receipts", settings: "PC Database, Branding & Updates"
+    };
+    document.getElementById("topbarTitle").textContent = titles[v] || STORE_CONFIG.appName;
+    document.getElementById("sidebar").classList.remove("open");
+  };
+  window.toggleSidebar = () => document.getElementById("sidebar").classList.toggle("open");
+  window.toggleTheme = async () => { state.theme = state.theme === "dark" ? "light" : "dark"; document.body.classList.toggle("dark", state.theme === "dark"); await persistState(); };
+  window.setMode = async (m) => { state.mode = m; await persistState(); renderAll(); toast(m === "starter" ? "Starter Mode active" : "Pro Mode active"); };
+  window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+  // Setup Wizard
+  window.wizNext = (step) => {
+    if (step === 2 && !document.getElementById("wizBizName").value.trim()) { toast("Enter your Studio or Stylist Name"); return; }
+    [1,2,3].forEach(n => {
+      document.getElementById("wizPane"+n).style.display = n===step ? "block" : "none";
+      document.getElementById("wizTab"+n).classList.toggle("active", n===step);
+    });
+  };
+  window.finishSetupWizard = async () => {
+    const [cCode, cSym] = document.getElementById("wizCurrency").value.split("|");
+    state.settings.bizName = document.getElementById("wizBizName").value.trim() || "My Studio";
+    state.settings.specialty = document.getElementById("wizSpecialty").value;
+    state.settings.bizContact = document.getElementById("wizBizContact").value.trim();
+    state.settings.currencyCode = cCode;
+    state.settings.currencySymbol = cSym;
+    state.settings.dateFmt = document.getElementById("wizDateFmt").value;
+    state.settings.taxRatePct = parseFloat(document.getElementById("wizTaxRate").value) || 20;
+    state.settings.annualGoal = parseFloat(document.getElementById("wizGoal").value) || 75000;
+    state.mode = document.getElementById("wizMode").value;
+    state.setupComplete = true;
+    await persistState();
+    closeModal("setupModal");
+    syncSettingsInputs();
+    renderAll();
+    toast("Your clean 2027 Studio OS is ready!");
+  };
+
+  // Services & Bookings
+  window.autoFillServicePrice = () => {
+    const sel = document.getElementById("apptServiceSelect");
+    const svc = state.services.find(s => s.name === sel.value);
+    if (svc) document.getElementById("apptPrice").value = svc.price;
+  };
+  window.saveServiceItem = async (e) => {
+    e.preventDefault();
+    state.services.unshift({
+      id: uid("sv"), name: document.getElementById("svcName").value.trim(),
+      cat: document.getElementById("svcCat").value,
+      price: parseFloat(document.getElementById("svcPrice").value)||0,
+      cost: parseFloat(document.getElementById("svcCost").value)||0
+    });
+    e.target.reset();
+    await persistState(); renderAll(); toast("Service added to menu");
+  };
+  window.deleteServiceItem = async (id) => { state.services = state.services.filter(s => s.id !== id); await persistState(); renderAll(); };
+
+  window.saveAppointment = async (e) => {
+    e.preventDefault();
+    state.appointments.unshift({
+      id: uid("ap"),
+      client: document.getElementById("apptClient").value.trim(),
+      service: document.getElementById("apptServiceSelect").value,
+      addon: document.getElementById("apptAddon").value.trim(),
+      date: document.getElementById("apptDate").value,
+      time: document.getElementById("apptTime").value,
+      price: parseFloat(document.getElementById("apptPrice").value)||0,
+      deposit: parseFloat(document.getElementById("apptDeposit").value)||0,
+      tip: parseFloat(document.getElementById("apptTip").value)||0,
+      status: "scheduled"
+    });
+    document.getElementById("apptClient").value = "";
+    document.getElementById("apptAddon").value = "";
+    await persistState(); renderAll(); toast("Appointment scheduled!");
+  };
+
+  window.copyReminderText = (id) => {
+    const a = state.appointments.find(x => x.id === id);
+    if (!a) return;
+    const msg = `Hi ${a.client}! Reminder for your ${a.service} appointment with ${state.settings.bizName} on ${fmtDate(a.date)} at ${a.time}. Reply YES to confirm!`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
+    toast("SMS/WhatsApp reminder copied!");
+  };
+
+  window.completeAppointment = async (id) => {
+    const a = state.appointments.find(x => x.id === id);
+    if (!a || a.status === "completed") return;
+    a.status = "completed";
+    const svcObj = state.services.find(s => s.name === a.service);
+    const catMap = { "Hair":"Hair Service", "Lashes & Brows":"Lash & Brow Service", "Nails":"Nail Service", "Skin & Aesthetics":"Facial / Skin Service" };
+    const incCat = (svcObj && catMap[svcObj.cat]) || "Hair Service";
+    state.transactions.unshift({
+      id: uid("tx"), type: "income", date: a.date, category: incCat,
+      amount: Number(a.price||0), tip: Number(a.tip||0),
+      desc: `${a.client} — ${a.service}${a.addon ? ' + ' + a.addon : ''}`, deductible: "no"
+    });
+    const cl = state.clients.find(c => c.name.toLowerCase() === a.client.toLowerCase());
+    if (cl) cl.lastVisit = a.date;
+    await persistState(); renderAll(); toast("Completed & logged to Revenue Ledger!");
+  };
+
+  window.previewApptReceipt = (id) => {
+    const a = state.appointments.find(x => x.id === id);
+    if (!a) return;
+    const bal = Math.max(0, Number(a.price||0) - Number(a.deposit||0)) + Number(a.tip||0);
+    const logo = state.settings.bizLogo ? `<img src="${state.settings.bizLogo}" style="max-height:52px;margin-bottom:8px;display:block;" alt="Logo"/>` : "";
+    const wm = IS_DEMO_BUILD ? `<div style="background:#eff6ff;color:#1e40af;padding:6px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;">DEMO PREVIEW ONLY — Full PDF Printing Included With Purchase</div>` : "";
+    document.getElementById("printModalTitle").textContent = "Studio Client Receipt";
+    document.getElementById("printPaper").innerHTML = `
+      ${wm}
+      <div class="inv-head">
+        <div>${logo}<h2 style="margin:0;">${esc(state.settings.bizName)}</h2><div style="color:#64748b;font-size:13px;">${esc(state.settings.bizAddress)}</div><div style="color:#64748b;font-size:13px;">${esc(state.settings.bizContact)}</div></div>
+        <div style="text-align:right;"><div style="font-size:20px;font-weight:800;color:#9d174d;">STUDIO RECEIPT</div><div>${fmtDate(a.date)} &bull; ${esc(a.time)}</div></div>
+      </div>
+      <p><strong>Client:</strong> ${esc(a.client)}</p>
+      <table>
+        <thead><tr><th>Service</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>${esc(a.service)}${a.addon ? ` (${esc(a.addon)})` : ""}</td><td style="text-align:right;">${fmtMoney(a.price)}</td></tr>
+          <tr><td>Deposit Paid</td><td style="text-align:right;">-${fmtMoney(a.deposit)}</td></tr>
+          <tr><td>Tip / Gratuity</td><td style="text-align:right;">${fmtMoney(a.tip)}</td></tr>
+          <tr><td><strong>Total Paid / Due</strong></td><td style="text-align:right;"><strong>${fmtMoney(bal)}</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:20px;font-size:12px;color:#64748b;">Thank you for visiting ${esc(state.settings.bizName)}! Please arrive 5 minutes early for your next appointment.</p>
+    `;
+    document.getElementById("printModal").classList.add("open");
+  };
+  window.deleteAppointment = async (id) => { state.appointments = state.appointments.filter(a => a.id !== id); await persistState(); renderAll(); };
+
+  // Clients & Formulas
+  window.saveClient = async (e) => {
+    e.preventDefault();
+    state.clients.unshift({
+      id: uid("cl"), name: document.getElementById("clName").value.trim(),
+      phone: document.getElementById("clPhone").value.trim(),
+      email: document.getElementById("clEmail").value.trim(),
+      lastVisit: document.getElementById("clLastVisit").value || new Date().toISOString().slice(0,10),
+      allergy: document.getElementById("clAllergy").value.trim() || "None",
+      formula: document.getElementById("clFormula").value.trim()
+    });
+    e.target.reset();
+    await persistState(); renderAll(); toast("Client card saved");
+  };
+  window.deleteClient = async (id) => { state.clients = state.clients.filter(c => c.id !== id); await persistState(); renderAll(); };
+  window.importClientsCSV = (e) => {
+    if (demoBlocked("Clients CSV Import")) { e.target.value = ""; return; }
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      const lines = (ev.target.result || "").split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return;
+      let count = 0;
+      for (let i=1; i<lines.length; i++) {
+        const cols = lines[i].split(",").map(x => x.replace(/"/g,"").trim());
+        if (!cols[0]) continue;
+        state.clients.unshift({ id: uid("cl"), name: cols[0], phone: cols[1]||"", email: cols[2]||"", lastVisit: cols[3]||"", allergy: cols[4]||"None", formula: cols[5]||"" });
+        count++;
+      }
+      await persistState(); renderAll(); toast(`Imported ${count} client cards!`);
+    };
+    reader.readAsText(file); e.target.value = "";
+  };
+
+  // Finance Ledger
+  window.populateTxCategories = () => {
+    const t = document.getElementById("txType").value;
+    document.getElementById("txCategory").innerHTML = CATEGORIES[t].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    document.getElementById("txDeductible").value = t === "expense" ? "yes" : "no";
+  };
+  window.saveTransaction = async (e) => {
+    e.preventDefault();
+    const type = document.getElementById("txType").value;
+    state.transactions.unshift({
+      id: uid("tx"), type, date: document.getElementById("txDate").value,
+      category: document.getElementById("txCategory").value,
+      amount: parseFloat(document.getElementById("txAmount").value)||0,
+      tip: type==="income" ? (parseFloat(document.getElementById("txTip").value)||0) : 0,
+      desc: document.getElementById("txDesc").value.trim(),
+      deductible: type==="expense" ? document.getElementById("txDeductible").value : "no"
+    });
+    document.getElementById("txAmount").value = "";
+    document.getElementById("txTip").value = "0";
+    document.getElementById("txDesc").value = "";
+    await persistState(); renderAll(); toast("Saved to studio ledger");
+  };
+  window.deleteTx = async (id) => { state.transactions = state.transactions.filter(t => t.id !== id); await persistState(); renderAll(); };
+
+  // Inventory
+  window.saveInventoryItem = async (e) => {
+    e.preventDefault();
+    state.inventory.unshift({
+      id: uid("in"), name: document.getElementById("invName").value.trim(),
+      qty: parseInt(document.getElementById("invQty").value,10)||0,
+      min: parseInt(document.getElementById("invMin").value,10)||2,
+      cost: parseFloat(document.getElementById("invCost").value)||0,
+      retail: parseFloat(document.getElementById("invRetail").value)||0,
+      expiry: document.getElementById("invExpiry").value
+    });
+    e.target.reset(); await persistState(); renderAll(); toast("Stock item saved");
+  };
+  window.adjustStock = async (id, delta) => {
+    const it = state.inventory.find(x => x.id === id); if (!it) return;
+    it.qty = Math.max(0, Number(it.qty||0) + delta);
+    await persistState(); renderAll();
+  };
+  window.deleteInventory = async (id) => { state.inventory = state.inventory.filter(x => x.id !== id); await persistState(); renderAll(); };
+
+  // Promos & Margin Guard
+  window.calcPromoMargin = () => {
+    const p = parseFloat(document.getElementById("pmPrice").value)||0;
+    const c = parseFloat(document.getElementById("pmCost").value)||0;
+    const d = parseFloat(document.getElementById("pmDisc").value)||0;
+    const discounted = p * (1 - d/100);
+    const profit = discounted - c;
+    const margin = discounted > 0 ? (profit/discounted)*100 : 0;
+    document.getElementById("pmResultBox").innerHTML = `
+      <strong>Promo Price:</strong> ${fmtMoney(discounted)} &nbsp;|&nbsp;
+      <strong>Net Profit After Supplies:</strong> <span class="${profit>0?'pos':'neg'}"><strong>${fmtMoney(profit)} (${margin.toFixed(1)}%)</strong></span>
+      ${margin < 40 ? `<div class="neg" style="margin-top:6px;">Warning: Margin below 40% — consider a value-add bonus instead of a deep percentage cut!</div>` : `<div class="pos" style="margin-top:6px;">Healthy promo margin!</div>`}
+    `;
+  };
+  window.savePromo = async (e) => {
+    e.preventDefault();
+    state.promos.push({ id: uid("p"), month: document.getElementById("promoMonth").value.trim(), event: document.getElementById("promoEvent").value.trim(), offer: document.getElementById("promoOffer").value.trim(), done: false });
+    e.target.reset(); await persistState(); renderAll(); toast("Promo added");
+  };
+  window.togglePromoDone = async (id) => {
+    const p = state.promos.find(x => x.id === id); if (!p) return;
+    p.done = !p.done; await persistState(); renderAll();
+  };
+
+  // Printable Client Consent Forms
+  window.previewConsentForm = () => {
+    const type = document.getElementById("formTemplateType").value;
+    const cl = document.getElementById("formClientName").value.trim() || "___________________________";
+    const titles = {
+      intake: "Client Intake, Allergy & Liability Waiver",
+      lash: "Lash & Brow Extension Consent + Aftercare Card",
+      skin: "Facial & Aesthetic Skin Consultation Form",
+      nail: "Nail Service Consultation & Studio Policy",
+      hair: "Hair Color History & Service Release Form"
+    };
+    const questions = {
+      intake: ["Known allergies (latex, adhesives, fragrances, metals):", "Current skin sensitivities or medications:", "Emergency Contact Name & Phone:"],
+      lash: ["Eye sensitivities, contact lenses, or recent lash lift:", "Previous lash extension allergic reactions (Yes/No):", "Aftercare: Avoid steam/oil for 24h; cleanse daily with lash shampoo."],
+      skin: ["Current retinoids, AHAs/BHAs, or Accutane use in past 6 months:", "Recent peels, waxing, laser, or sunburn:", "Primary skin goals & concerns:"],
+      nail: ["Nail enhancements preference & length:", "Any nail fungal history or product allergies:", "48-Hour Cancellation / 15-Minute Late Policy Acknowledged"],
+      hair: ["Box dye, henna, or keratin treatments in past 12 months:", "Scalp sensitivities or bleach reactions:", "Color Maintenance & Formula Consent Acknowledged"]
+    };
+    const logo = state.settings.bizLogo ? `<img src="${state.settings.bizLogo}" style="max-height:50px;margin-bottom:6px;display:block;" alt="Logo"/>` : "";
+    const wm = IS_DEMO_BUILD ? `<div style="background:#eff6ff;color:#1e40af;padding:6px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;">DEMO PREVIEW ONLY — Full Printable PDF Forms Included With Purchase</div>` : "";
+    document.getElementById("printModalTitle").textContent = titles[type];
+    document.getElementById("printPaper").innerHTML = `
+      ${wm}
+      <div class="inv-head">
+        <div>${logo}<h2 style="margin:0;">${esc(state.settings.bizName)}</h2><div style="color:#64748b;font-size:12px;">${esc(state.settings.bizContact)}</div></div>
+        <div style="text-align:right;"><div style="font-size:17px;font-weight:800;color:#9d174d;">${esc(titles[type])}</div><div style="font-size:12px;color:#64748b;">Date: ______________</div></div>
+      </div>
+      <p><strong>Client Full Name:</strong> ${esc(cl)} &nbsp;&nbsp;&nbsp; <strong>Phone:</strong> ________________________</p>
+      <p><strong>Email:</strong> __________________________________ &nbsp;&nbsp;&nbsp; <strong>Birthday (MM/DD):</strong> __________</p>
+      <div style="margin:18px 0;padding:14px;border:1px solid #e5e0ec;border-radius:8px;background:#faf8fc;">
+        ${questions[type].map(q => `<p style="margin:12px 0;"><strong>${esc(q)}</strong><br/>________________________________________________________________________</p>`).join("")}
+      </div>
+      <p style="font-size:12px;color:#475569;">By signing below, I confirm the health &amp; allergy details provided are accurate and consent to the agreed salon/studio service at ${esc(state.settings.bizName)}.</p>
+      <p style="margin-top:28px;"><strong>Client Signature:</strong> ___________________________________ &nbsp;&nbsp;&nbsp; <strong>Date:</strong> ______________</p>
+    `;
+    document.getElementById("printModal").classList.add("open");
+  };
+
+  window.printDocument = () => {
+    if (demoBlocked("PDF Printing & Export")) return;
+    window.print();
+  };
+
+  // PC File Sync, Settings, Backups & Updates
+  window.linkNewPCFile = async () => {
+    if (demoBlocked("PC Database File Auto-Sync")) return;
+    if (!window.showSaveFilePicker) { alert("Use Chrome or Edge Desktop for direct PC file auto-sync."); return; }
+    try {
+      pcFileHandle = await window.showSaveFilePicker({ suggestedName: "SalonPulse-2027-DB.json", types: [{ description: "SalonPulse DB", accept: { "application/json": [".json"] } }] });
+      state.settings.lastBackupISO = new Date().toISOString();
+      await persistState();
+      document.getElementById("pcFileStatusText").textContent = `Auto-syncing live to: ${pcFileHandle.name}`;
+      toast("PC Database file linked!");
+    } catch (e) {}
+  };
+  window.openExistingPCFile = async () => {
+    if (demoBlocked("Opening PC Database")) return;
+    if (!window.showOpenFilePicker) { alert("Use Chrome or Edge Desktop."); return; }
+    try {
+      const [h] = await window.showOpenFilePicker({ types: [{ description: "SalonPulse DB", accept: { "application/json": [".json"] } }] });
+      const parsed = JSON.parse(await (await h.getFile()).text());
+      if (!parsed || !parsed.settings) { alert("Invalid SalonPulse database file."); return; }
+      pcFileHandle = h; state = parsed; state.setupComplete = true;
+      await persistState(); syncSettingsInputs(); renderAll();
+      document.getElementById("pcFileStatusText").textContent = `Auto-syncing live to: ${h.name}`;
+      toast("Database opened!");
+    } catch (e) {}
+  };
+  window.uploadBizLogo = (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = async (ev) => { state.settings.bizLogo = ev.target.result; await persistState(); renderAll(); toast("Studio logo uploaded!"); };
+    r.readAsDataURL(file);
+  };
+  window.removeBizLogo = async () => { state.settings.bizLogo = ""; await persistState(); renderAll(); toast("Logo removed"); };
+  window.saveSettings = async (e) => {
+    e.preventDefault();
+    const [cCode, cSym] = document.getElementById("setCurrency").value.split("|");
+    state.settings.bizName = document.getElementById("setBizName").value.trim();
+    state.settings.bizAddress = document.getElementById("setBizAddress").value.trim();
+    state.settings.bizContact = document.getElementById("setBizContact").value.trim();
+    state.settings.currencyCode = cCode; state.settings.currencySymbol = cSym;
+    state.settings.dateFmt = document.getElementById("setDateFmt").value;
+    state.settings.taxRatePct = parseFloat(document.getElementById("setTaxRate").value)||0;
+    state.settings.annualGoal = parseFloat(document.getElementById("setAnnualGoal").value)||75000;
+    await persistState(); renderAll(); toast("Settings saved");
+  };
+  window.saveDatabaseSnapshot = async () => {
+    if (demoBlocked("JSON Backup Export")) return;
+    state.settings.lastBackupISO = new Date().toISOString();
+    await persistState();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)], { type: "application/json" }));
+    a.download = `SalonPulse-2027-Backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click(); URL.revokeObjectURL(a.href); renderBackupBanner(); toast("Backup downloaded!");
+  };
+  window.importJSON = (e) => {
+    if (demoBlocked("JSON Restore")) { e.target.value=""; return; }
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = async (ev) => {
+      try {
+        const p = JSON.parse(ev.target.result);
+        if (!p || !p.settings) { alert("Invalid backup file."); return; }
+        state = p; state.setupComplete = true; await persistState(); syncSettingsInputs(); renderAll(); toast("Backup restored!");
+      } catch (err) { alert("Invalid JSON."); }
+    };
+    r.readAsText(f); e.target.value="";
+  };
+  window.exportCSV = () => {
+    if (demoBlocked("CSV Spreadsheet Export")) return;
+    const hdr = ["Date","Type","Category","Description","Tip","TaxDeductible","Amount"];
+    const rows = state.transactions.map(t => [t.date,t.type,`"${(t.category||"").replace(/"/g,'""')}"`,`"${(t.desc||"").replace(/"/g,'""')}"`,t.tip||0,t.deductible,t.amount].join(","));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([[hdr.join(","),...rows].join("\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = `SalonPulse-2027-Export-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click(); URL.revokeObjectURL(a.href); toast("CSV exported for Excel / Sheets!");
+  };
+  window.loadSampleData = async () => { if (!confirm("Load sample 2027 salon data?")) return; state = sampleDataState(); await persistState(); syncSettingsInputs(); renderAll(); toast("Sample data loaded"); };
+  window.resetDemoData = async () => { state = sampleDataState(); await persistState(); syncSettingsInputs(); renderAll(); toast("Demo reset"); };
+  window.clearAllData = async () => { if (demoBlocked("Workspace Reset")) return; if (!confirm("Wipe all records and restart setup wizard?")) return; state = emptyProductionState(); await persistState(); renderAll(); document.getElementById("setupModal").classList.add("open"); wizNext(1); };
+  window.toggleAutoUpdateCheck = async () => { state.autoUpdateCheck = document.getElementById("chkAutoUpdate").checked; await persistState(); };
+
+  function compareSemver(a, b) {
+    const pa = String(a).split(".").map(Number), pb = String(b).split(".").map(Number);
+    for (let i=0;i<3;i++) { if ((pb[i]||0)>(pa[i]||0)) return 1; if ((pb[i]||0)<(pa[i]||0)) return -1; }
+    return 0;
+  }
+  window.checkForUpdates = async (interactive=false) => {
+    try {
+      const res = await fetch(STORE_CONFIG.githubManifestUrl + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("None");
+      const info = await res.json();
+      const rv = info && (info.version || info.latestVersion);
+      if (rv && compareSemver(STORE_CONFIG.version, rv) > 0) {
+        latestRemoteInfo = info; latestRemoteInfo._ver = rv;
+        document.getElementById("updateBannerText").innerHTML = `<strong>Update Available (v${esc(rv)})</strong>`;
+        document.getElementById("updateBanner").classList.add("show");
+        openUpdateModal();
+      } else if (interactive) { toast(`Up to date (v${STORE_CONFIG.version})`); }
+    } catch (e) { if (interactive) toast("Up to date / running 100% locally."); }
+  };
+  window.openUpdateModal = () => {
+    if (!latestRemoteInfo) return;
+    const mand = Boolean(latestRemoteInfo.mandatory);
+    const notes = (latestRemoteInfo.changelog || ["Enhancements & fixes"]).map(x => `<li>${esc(x)}</li>`).join("");
+    document.getElementById("updateModalTitle").textContent = mand ? "Mandatory Update Required" : "Update Available";
+    document.getElementById("btnCloseUpdateModal").style.display = mand ? "none" : "inline-flex";
+    document.getElementById("updateModalBody").innerHTML = `
+      <p><strong>Installed:</strong> v${esc(STORE_CONFIG.version)} &rarr; <strong>New:</strong> v${esc(latestRemoteInfo._ver)}</p>
+      <ul>${notes}</ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn btn-navy" onclick="saveDatabaseSnapshot()">1. Backup My Data (.json)</button>
+        <a href="https://www.etsy.com/your/purchases" target="_blank" rel="noopener" class="btn btn-primary">2. Download Update from Etsy Purchases</a>
+      </div>`;
+    document.getElementById("updateModal").classList.add("open");
+  };
+
+  function renderMonthlySVGChart() {
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const inc = new Array(12).fill(0), exp = new Array(12).fill(0);
+    state.transactions.forEach(t => {
+      if (!t.date || !t.date.startsWith("2027-")) return;
+      const m = parseInt(t.date.slice(5,7),10)-1;
+      if (m>=0 && m<12) { if (t.type==="income") inc[m]+=Number(t.amount||0)+Number(t.tip||0); else exp[m]+=Number(t.amount||0); }
+    });
+    const maxVal = Math.max(100, ...inc, ...exp);
+    const W=640,H=225,padL=50,padB=28,ch=H-padB-14,slot=(W-padL-10)/12;
+    let bars="", pts=[];
+    months.forEach((m,i) => {
+      const x=padL+i*slot+5, h1=(inc[i]/maxVal)*ch, h2=(exp[i]/maxVal)*ch;
+      const yNet = 14 + ch - (Math.max(0, inc[i]-exp[i])/maxVal)*ch;
+      pts.push(`${x+15},${yNet.toFixed(1)}`);
+      bars += `<rect x="${x}" y="${14+ch-h1}" width="13" height="${h1}" rx="3" fill="#9d174d"/><rect x="${x+15}" y="${14+ch-h2}" width="13" height="${h2}" rx="3" fill="#64748b"/><text x="${x+14}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${m}</text>`;
+    });
+    document.getElementById("monthlyChartWrap").innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+        <line x1="${padL}" y1="14" x2="${W-10}" y2="14" stroke="var(--border)" stroke-dasharray="3,3"/>
+        <line x1="${padL}" y1="${14+ch/2}" x2="${W-10}" y2="${14+ch/2}" stroke="var(--border)" stroke-dasharray="3,3"/>
+        <line x1="${padL}" y1="${14+ch}" x2="${W-10}" y2="${14+ch}" stroke="var(--border)"/>
+        <text x="${padL-6}" y="18" text-anchor="end" font-size="10" fill="#64748b">${esc(fmtMoney(maxVal).replace(/\.00$/,""))}</text>
+        <text x="${padL-6}" y="${14+ch}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+        ${bars}<polyline fill="none" stroke="#0f766e" stroke-width="2" points="${pts.join(" ")}" />
+      </svg>
+      <div style="display:flex;gap:16px;font-size:12px;margin-top:6px;color:var(--muted);">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#9d174d;border-radius:2px;"></span> Studio Income + Tips</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#64748b;border-radius:2px;"></span> Rent &amp; Expenses</span>
+        <span><span style="display:inline-block;width:12px;height:2px;background:#0f766e;vertical-align:middle;"></span> Net Profit Trend</span>
+      </div>`;
+  }
+
+  function renderServiceDonut(incTxs) {
+    const wrap = document.getElementById("serviceDonutWrap");
+    if (!incTxs.length) { wrap.innerHTML = `<div class="empty-box" style="padding:16px;">Log studio services to see your revenue breakdown here.</div>`; return; }
+    const pal = ["#9d174d","#db2777","#0f766e","#2563eb","#d97706"];
+    const sums = {}; let total = 0;
+    incTxs.forEach(t => { const v = Number(t.amount||0)+Number(t.tip||0); sums[t.category]=(sums[t.category]||0)+v; total+=v; });
+    const top = Object.entries(sums).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const R=46, C=2*Math.PI*R; let off=0;
+    const circles = top.map(([k,v],i)=>{ const d=(v/total)*C; const s=`<circle cx="60" cy="60" r="${R}" fill="transparent" stroke="${pal[i%pal.length]}" stroke-width="18" stroke-dasharray="${d} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off+=d; return s; }).join("");
+    const leg = top.map(([k,v],i)=>`<div style="display:flex;justify-content:space-between;font-size:12px;gap:8px;"><span><span style="display:inline-block;width:9px;height:9px;background:${pal[i%pal.length]};border-radius:2px;margin-right:6px;"></span>${esc(k)}</span><strong>${((v/total)*100).toFixed(0)}%</strong></div>`).join("");
+    wrap.innerHTML = `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="transparent" stroke="var(--border)" stroke-width="18"/>${circles}</svg><div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;">${leg}</div></div>`;
+  }
+
+  function renderBackupBanner() {
+    const last = state.settings.lastBackupISO;
+    let show = !last && state.transactions.length >= 3;
+    if (last && Math.floor((Date.now()-new Date(last).getTime())/86400000) >= 7 && state.transactions.length > 0) show = true;
+    document.getElementById("backupBanner").classList.toggle("show", show && !IS_DEMO_BUILD && !pcFileHandle);
+  }
+
+  window.renderClients = () => {
+    const q = (document.getElementById("clientSearch").value||"").toLowerCase();
+    const list = state.clients.filter(c => !q || c.name.toLowerCase().includes(q) || (c.formula||"").toLowerCase().includes(q));
+    document.getElementById("clientsBody").innerHTML = list.length ? list.map(c => `
+      <tr>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td>${esc(c.phone)}<br/><small style="color:var(--muted);">${esc(c.email)}</small></td>
+        <td>${c.allergy && c.allergy.toLowerCase()!=="none" ? `<span class="badge badge-allergy">${esc(c.allergy)}</span>` : `<span class="badge badge-neutral">None</span>`}</td>
+        <td>${esc(c.formula || "—")}</td>
+        <td>${fmtDate(c.lastVisit)}</td>
+        <td><button type="button" class="btn btn-sm btn-danger" onclick="deleteClient('${c.id}')">Del</button></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="empty-box">No clients saved yet. Add your first client card above!</td></tr>`;
+  };
+
+  window.renderAll = () => {
+    document.body.classList.toggle("dark", state.theme === "dark");
+    document.body.classList.toggle("starter-mode", state.mode === "starter");
+    document.getElementById("btnModeStarter").classList.toggle("active", state.mode === "starter");
+    document.getElementById("btnModePro").classList.toggle("active", state.mode === "pro");
+    document.getElementById("demoBanner").classList.toggle("show", IS_DEMO_BUILD);
+    document.getElementById("chkAutoUpdate").checked = state.autoUpdateCheck !== false;
+
+    document.getElementById("sidebarBizName").textContent = state.settings.bizName || STORE_CONFIG.appName;
+    document.getElementById("sidebarStoreBrand").textContent = `by ${STORE_CONFIG.storeName}`;
+    document.getElementById("footerBrandText").textContent = `${STORE_CONFIG.storeName} • v${STORE_CONFIG.version}`;
+    document.getElementById("wizardBrandSub").textContent = `by ${STORE_CONFIG.storeName} • 30-Second Studio Setup`;
+    document.getElementById("versionMetaText").textContent = `${STORE_CONFIG.appName} v${STORE_CONFIG.version} — Licensed by ${STORE_CONFIG.storeName}.`;
+
+    const logoBox = document.getElementById("sidebarLogoBox");
+    if (state.settings.bizLogo) logoBox.innerHTML = `<img src="${state.settings.bizLogo}" alt="Logo"/>`;
+    else logoBox.textContent = (state.settings.bizName||"SP").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() || "SP";
+
+    document.getElementById("chartCurrencyBadge").textContent = `${state.settings.currencyCode} (${state.settings.currencySymbol})`;
+
+    const txs = getPeriodTxs();
+    const incTxs = txs.filter(t => t.type === "income");
+    const expTxs = txs.filter(t => t.type === "expense");
+    const tips = incTxs.reduce((s,t) => s + Number(t.tip||0), 0);
+    const rev = incTxs.reduce((s,t) => s + Number(t.amount||0), 0) + tips;
+    const exp = expTxs.reduce((s,t) => s + Number(t.amount||0), 0);
+    const ded = expTxs.filter(t => t.deductible==="yes").reduce((s,t) => s + Number(t.amount||0), 0);
+    const profit = rev - exp;
+    const margin = rev > 0 ? (profit/rev)*100 : 0;
+    const tax = Math.max(0, profit * (Number(state.settings.taxRatePct||0)/100));
+
+    document.getElementById("kpiRevenue").textContent = fmtMoney(rev);
+    document.getElementById("kpiTipsSub").textContent = `Includes ${fmtMoney(tips)} tips`;
+    document.getElementById("kpiExpense").textContent = fmtMoney(exp);
+    document.getElementById("kpiDeductibleSub").textContent = `${fmtMoney(ded)} tax-deductible`;
+    document.getElementById("kpiProfit").textContent = fmtMoney(profit);
+    document.getElementById("kpiProfit").className = "kpi-val " + (profit >= 0 ? "pos" : "neg");
+    document.getElementById("kpiMargin").textContent = `${margin.toFixed(1)}% profit margin`;
+    document.getElementById("kpiTax").textContent = fmtMoney(tax);
+    document.getElementById("kpiTaxRateLabel").textContent = `${state.settings.taxRatePct}% of net profit`;
+
+    const yrRev = state.transactions.filter(t => t.type==="income" && (t.date||"").startsWith("2027-")).reduce((s,t)=>s+Number(t.amount||0)+Number(t.tip||0),0);
+    const goal = Math.max(1, Number(state.settings.annualGoal||75000));
+    const gp = Math.min(100, (yrRev/goal)*100);
+    document.getElementById("goalProgressText").textContent = `${fmtMoney(yrRev)} / ${fmtMoney(goal)}`;
+    document.getElementById("goalPctText").textContent = `${gp.toFixed(0)}%`;
+    document.getElementById("goalProgressBar").style.width = `${gp}%`;
+
+    renderMonthlySVGChart();
+    renderServiceDonut(incTxs);
+
+    // Rebook due alerts (>35 days from Mar 2027 reference or current)
+    const refMs = new Date("2027-03-01").getTime();
+    const rebookDue = state.clients.filter(c => c.lastVisit && ((refMs - new Date(c.lastVisit).getTime())/86400000) > 35);
+    const lowStock = state.inventory.filter(i => i.qty <= i.min);
+    document.getElementById("studioAlertsWrap").innerHTML = `
+      <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Clients Due for Rebook (&gt;35 days)</span><strong class="${rebookDue.length?'warn':''}">${rebookDue.length} client(s)</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;" class="pro-only"><span>Low Backbar / Retail Stock Alerts</span><strong class="${lowStock.length?'neg':''}">${lowStock.length} item(s)</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Local PC Storage</span><strong>${pcFileHandle ? esc(pcFileHandle.name) : 'Browser IndexedDB Vault'}</strong></div>`;
+
+    // Upcoming appointments
+    const up = state.appointments.slice(0,5);
+    document.getElementById("upcomingApptsBody").innerHTML = up.length ? up.map(a => `<tr><td>${fmtDate(a.date)} ${esc(a.time)}</td><td><strong>${esc(a.client)}</strong></td><td>${esc(a.service)}</td><td><span class="badge badge-${a.status}">${a.status.toUpperCase()}</span></td></tr>`).join("") : `<tr><td colspan="4" class="empty-box">No bookings yet. Click <strong>+ New Booking</strong>!</td></tr>`;
+
+    // Service menu & select
+    document.getElementById("apptServiceSelect").innerHTML = state.services.map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${fmtMoney(s.price)})</option>`).join("");
+    autoFillServicePrice();
+    document.getElementById("serviceMenuBody").innerHTML = state.services.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.cat)}</td><td>${fmtMoney(s.price)}</td><td class="pos">${fmtMoney(s.price-s.cost)}</td><td><button type="button" class="btn btn-sm btn-danger" onclick="deleteServiceItem('${s.id}')">&times;</button></td></tr>`).join("");
+
+    document.getElementById("appointmentsBody").innerHTML = state.appointments.length ? state.appointments.map(a => {
+      const bal = Math.max(0, Number(a.price||0) - Number(a.deposit||0));
+      return `<tr><td>${fmtDate(a.date)}<br/><small>${esc(a.time)}</small></td><td><strong>${esc(a.client)}</strong></td><td>${esc(a.service)}${a.addon?`<br/><small style="color:var(--muted);">+ ${esc(a.addon)}</small>`:""}</td><td>${fmtMoney(a.price)}</td><td>${fmtMoney(a.deposit)}</td><td><strong>${fmtMoney(bal)}</strong></td><td><span class="badge badge-${a.status}">${a.status.toUpperCase()}</span></td><td style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-sm" onclick="copyReminderText('${a.id}')">SMS</button><button type="button" class="btn btn-sm" onclick="previewApptReceipt('${a.id}')">Receipt</button>${a.status!=="completed"?`<button type="button" class="btn btn-sm btn-primary" onclick="completeAppointment('${a.id}')">Complete</button>`:""}<button type="button" class="btn btn-sm btn-danger" onclick="deleteAppointment('${a.id}')">Del</button></td></tr>`;
+    }).join("") : `<tr><td colspan="8" class="empty-box">No appointments scheduled yet.</td></tr>`;
+
+    document.getElementById("clientNamesList").innerHTML = state.clients.map(c => `<option value="${esc(c.name)}">`).join("");
+    renderClients();
+
+    document.getElementById("ledgerBody").innerHTML = txs.length ? [...txs].sort((a,b)=>b.date.localeCompare(a.date)).map(t => `<tr><td>${fmtDate(t.date)}</td><td><span class="badge badge-${t.type}">${t.type.toUpperCase()}</span></td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${t.tip?fmtMoney(t.tip):"—"}</td><td class="pro-only">${t.type==="expense"?(t.deductible==="yes"?"Yes":"No"):"—"}</td><td style="font-weight:700;" class="${t.type==="income"?"pos":"neg"}">${t.type==="income"?"+":"-"}${fmtMoney(t.amount)}</td><td><button type="button" class="btn btn-sm btn-danger" onclick="deleteTx('${t.id}')">Del</button></td></tr>`).join("") : `<tr><td colspan="8" class="empty-box">No ledger entries yet.</td></tr>`;
+
+    document.getElementById("inventoryBody").innerHTML = state.inventory.length ? state.inventory.map(i => `<tr><td><strong>${esc(i.name)}</strong></td><td>${i.qty} <button type="button" class="btn btn-sm" onclick="adjustStock('${i.id}',-1)">-</button> <button type="button" class="btn btn-sm" onclick="adjustStock('${i.id}',1)">+</button></td><td>${fmtMoney(i.cost)}</td><td>${fmtMoney(i.retail)}</td><td>${i.expiry ? fmtDate(i.expiry) : "—"}</td><td>${i.qty<=i.min?'<span class="badge badge-overdue">LOW STOCK</span>':'<span class="badge badge-paid">OK</span>'}</td><td><button type="button" class="btn btn-sm btn-danger" onclick="deleteInventory('${i.id}')">Del</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-box">No backbar/retail stock items added yet.</td></tr>`;
+
+    document.getElementById("promosBody").innerHTML = state.promos.map(p => `<tr><td><strong>${esc(p.month)}</strong></td><td>${esc(p.event)}</td><td>${esc(p.offer)}</td><td><span class="badge ${p.done?'badge-paid':'badge-pending'}">${p.done?'LAUNCHED':'PLANNED'}</span></td><td><button type="button" class="btn btn-sm" onclick="togglePromoDone('${p.id}')">${p.done?'Reopen':'Mark Launched'}</button></td></tr>`).join("");
+    calcPromoMargin();
+    renderBackupBanner();
+  };
+
+  function syncSettingsInputs() {
+    document.getElementById("setBizName").value = state.settings.bizName || "";
+    document.getElementById("setBizAddress").value = state.settings.bizAddress || "";
+    document.getElementById("setBizContact").value = state.settings.bizContact || "";
+    document.getElementById("setCurrency").value = `${state.settings.currencyCode}|${state.settings.currencySymbol}`;
+    document.getElementById("setDateFmt").value = state.settings.dateFmt || "US";
+    document.getElementById("setTaxRate").value = state.settings.taxRatePct ?? 20;
+    document.getElementById("setAnnualGoal").value = state.settings.annualGoal ?? 75000;
+  }
+
+  async function init() {
+    await loadPersistedState();
+    populateTxCategories();
+    document.getElementById("txDate").value = "2027-01-15";
+    document.getElementById("apptDate").value = "2027-01-18";
+    syncSettingsInputs();
+    renderAll();
+    if (!IS_DEMO_BUILD && !state.setupComplete) document.getElementById("setupModal").classList.add("open");
+    if (state.autoUpdateCheck !== false && navigator.onLine) checkForUpdates(false);
+  }
+  init();
+})();
+</script>
+</body>
+</html>
