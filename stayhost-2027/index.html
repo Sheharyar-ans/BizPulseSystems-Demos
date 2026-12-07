@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>[READ-ONLY PREVIEW] StayHost 2027 Pro | BizPulseSystems</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>[READ-ONLY PRO PREVIEW] StayHost 2027 Pro v2 | BizPulseSystems</title>
 <style>
   :root { --bg:#F8FAFC; --surf:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#CBD5E1; --accent:#4F46E5; --dark:#312E81; --soft:#EEF2FF; }
   * { box-sizing:border-box; }
@@ -12,20 +9,24 @@
   .demo-bar strong { color:#34D399; }
   .btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:7px 13px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
   .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .banner { background:linear-gradient(90deg,#312E81,#4F46E5); color:#fff; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .banner { background:linear-gradient(90deg,#312E81,#4F46E5); color:#fff; padding:15px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .banner h1 { margin:0; font-size:19px; }
-  .banner small { opacity:0.88; font-size:12.5px; }
+  .banner small { opacity:0.9; font-size:12.5px; }
+  .filter-strip { background:#fff; border-bottom:1px solid var(--border); padding:10px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .filter-strip select { padding:6px 12px; border:2px solid var(--accent); border-radius:8px; font-weight:700; color:var(--dark); background:var(--soft); cursor:pointer; }
   .sheet-tabs { background:#E2E8F0; border-bottom:1px solid var(--border); padding:8px 20px 0; display:flex; gap:6px; overflow-x:auto; }
-  .tab-btn { border:1px solid transparent; border-bottom:none; background:rgba(255,255,255,0.55); color:#334155; padding:9px 15px; border-radius:8px 8px 0 0; font-weight:600; font-size:12.5px; cursor:pointer; white-space:nowrap; }
+  .tab-btn { border:1px solid transparent; border-bottom:none; background:rgba(255,255,255,0.6); color:#334155; padding:9px 14px; border-radius:8px 8px 0 0; font-weight:600; font-size:12.5px; cursor:pointer; white-space:nowrap; }
   .tab-btn.active { background:#fff; color:var(--dark); border-color:var(--border); box-shadow:0 -2px 0 var(--accent) inset; }
-  .wrap { max-width:1340px; margin:0 auto; padding:20px 22px 44px; }
-  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:18px; }
-  .kpi { background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px 17px; border-top:4px solid var(--accent); }
-  .kpi .lbl { font-size:11.5px; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:0.04em; }
-  .kpi .val { font-size:24px; font-weight:800; color:var(--dark); margin:5px 0 2px; }
-  .kpi .sub { font-size:12px; color:var(--muted); }
-  .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; overflow:hidden; }
-  .card h3 { margin:0 0 12px; font-size:15px; color:var(--dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:1360px; margin:0 auto; padding:18px 22px 44px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:13px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 16px; border-top:4px solid var(--accent); }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:0.04em; }
+  .kpi .val { font-size:22px; font-weight:800; color:var(--dark); margin:4px 0 2px; }
+  .kpi .sub { font-size:11.5px; color:var(--muted); }
+  .charts-row { display:grid; grid-template-columns:2fr 1.15fr; gap:16px; margin-bottom:16px; }
+  @media (max-width:900px) { .charts-row { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; overflow:hidden; }
+  .card h3 { margin:0 0 11px; font-size:14.5px; color:var(--dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   .table-wrap { overflow-x:auto; border:1px solid #CBD5E1; border-radius:8px; }
   table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:650px; }
   th { background:#0F172A; color:#fff; text-align:left; padding:9px 11px; font-weight:700; white-space:nowrap; }
@@ -35,59 +36,57 @@
   .blue-in { color:#1D4ED8; font-weight:600; }
   .pill-ok { background:#DCFCE7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
   .pill-warn { background:#FEF3C7; color:#92400E; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
-  .foot-lock { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); margin-top:8px; }
-</style>
-</head>
-<body>
+  .foot-lock { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); margin-top:6px; }
+</style></head><body>
 <div class="demo-bar" id="demoBanner">
-  <div><strong>INTERACTIVE EXCEL PREVIEW (READ-ONLY):</strong> Click spreadsheet tabs below to inspect real layouts. <strong>.xlsx download, formulas &amp; editing are locked.</strong></div>
+  <div><strong>READ-ONLY EXCEL PREVIEW:</strong> Try the <strong>Live Property Filter Dropdown</strong> &amp; connected report tabs below. <strong>.XLSX file, formulas &amp; editing are locked.</strong></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <button type="button" class="btn" onclick="demoLocked('Download .XLSX Workbook')">Download .XLSX</button>
-    <a class="btn btn-primary" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Buy Editable Excel Bundle on Etsy &rarr;</a>
+    <a class="btn btn-primary" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Get Full 10-Tab Bundle on Etsy &rarr;</a>
   </div>
 </div>
 <div class="banner">
-  <div>
-    <h1>StayHost 2027 Pro &mdash; Interactive Workbook Preview</h1>
-    <small>8-Tab Airbnb & STR Superhost Profit, Occupancy & Co-Host Split System &bull; Licensed by BizPulseSystems &bull; Works in Excel &amp; Google Sheets</small>
-  </div>
+  <div><h1>StayHost 2027 Pro v2 &mdash; 10 Connected Tabs Showcase</h1><small>10-Tab Connected Superhost Profit, RevPAR, Owner Statement & Break-Even Calc &bull; BizPulseSystems &bull; Excel &amp; Google Sheets</small></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button type="button" class="btn" onclick="demoLocked('Google Sheets Copy Link')">Save to Google Sheets</button>
-    <button type="button" class="btn" onclick="demoLocked('Export Formula Workbook')">Export .XLSX</button>
+    <button type="button" class="btn" onclick="demoLocked('Save Google Sheets Copy')">Save to Google Sheets</button>
+    <button type="button" class="btn" onclick="demoLocked('Export Editable .XLSX')">Export .XLSX</button>
   </div>
+</div>
+<div class="filter-strip">
+  <div><strong>Filter Portfolio By Listing:</strong> <select id="propFilter" onchange="onFilterChange(this.value)"></select></div>
+  <div style="font-size:12px;color:var(--muted);">Connected Workflow: <strong>Data Entry &rarr; Live Dashboard Filter &rarr; Printable Tax / Owner Reports</strong></div>
 </div>
 <div class="sheet-tabs" id="sheetTabs"></div>
 <div class="wrap">
   <div class="kpi-grid" id="kpiGrid"></div>
-  <div class="card" id="chartCard"></div>
+  <div class="charts-row" id="chartsRow">
+    <div class="card" id="barCard" style="margin-bottom:0;"></div>
+    <div class="card" id="pieCard" style="margin-bottom:0;"></div>
+  </div>
   <div class="card">
     <h3><span id="tableTitle"></span><span style="font-size:11.5px;color:var(--muted);font-weight:500;">Blue cells = User Inputs | Black cells = Protected Formulas</span></h3>
     <div class="table-wrap"><table id="sheetTable"></table></div>
   </div>
-  <div class="foot-lock">
-    <span>BizPulseSystems &bull; Sample Preview Data Shown &bull; Clean + Sample .XLSX Workbooks Included in Etsy Download</span>
-    <span>Read-Only Sandbox Preview</span>
-  </div>
+  <div class="foot-lock"><span>BizPulseSystems &bull; Clean Production + Sample Filled Workbooks Inside Etsy Download</span><span>10 Connected Worksheets</span></div>
 </div>
 <script>
-const TABS = [{"id": "dashboard", "label": "Annual_STR_Dashboard", "kpis": [["Total Net Host Payouts", "$22,500.00", "Across 12 sample stays (74 nights)"], ["Portfolio Avg Nightly ADR", "$286.62", "SUM(Accom.) / Total Nights"], ["Operating & Turnover Exp.", "$1,535.00", "Cleaning, supplies & tools"], ["Net Pre-Tax STR Profit", "$18,270.85", "After $2,694.15 Co-Host split (81.2% margin)"]], "chart": {"title": "2027 Monthly STR Host Payouts vs. Turnover Expenses", "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s1_name": "Host Payouts", "s1": [3434, 2755, 2430, 1770, 2133, 1678, 2701, 1830, 0, 1834, 0, 1935], "s2_name": "Expenses", "s2": [320, 110, 265, 0, 410, 0, 190, 0, 0, 240, 0, 0]}, "table_title": "STR Listing Targets & Co-Host Settings (Up to 30 Units)", "cols": ["Listing ID", "Listing Nickname", "Market", "Bedrooms", "Target ADR", "Target Occ %", "Co-Host %"], "rows": [{"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["STR-01", "Skyline Loft 2BR", "Nashville, TN", "2 BR", "$215.00", "72.0%", "0.0%"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["STR-02", "Bayside Coastal Villa", "Destin, FL", "3 BR", "$310.00", "68.0%", "20.0%"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["STR-03", "Redwood Cabin Retreat", "Sedona, AZ", "2 BR", "$265.00", "75.0%", "15.0%"]}]}, {"id": "bookings", "label": "Bookings_Payouts", "kpis": [["Airbnb Net Payout", "$11,102.00", "49.3% of revenue (6 bookings)"], ["VRBO Net Payout", "$6,323.00", "28.1% of revenue (3 bookings)"], ["Direct Booking Payout", "$5,075.00", "22.6% \u2014 $0 platform fee!"], ["Total Platform Fees Saved", "$0 on Direct", "Tracks host margin per channel"]], "chart": null, "table_title": "2027 Channel Bookings & Host Payout Log", "cols": ["Res Code", "Check-In", "Listing", "Channel", "Guest", "Nights", "Accom. Payout", "Cleaning", "Fee (-)", "Net Host Payout"], "rows": [{"blue": [0, 1, 2, 3, 4, 5, 6, 7, 8], "cells": ["HM9102", "2027-01-03", "Skyline Loft 2BR", "Airbnb", "Liam Carter", "5", "$1,075.00", "$140.00", "$36.00", "$1,179.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6, 7, 8], "cells": ["VR4419", "2027-01-14", "Bayside Coastal Villa", "VRBO", "Sarah Jenkins", "7", "$2,170.00", "$195.00", "$110.00", "$2,255.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6, 7, 8], "cells": ["DB1104", "2027-02-02", "Redwood Cabin Retreat", "Direct Booking", "Noah Bennett", "5", "$1,325.00", "$150.00", "$0.00", "$1,475.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6, 7, 8], "cells": ["HM9880", "2027-07-01", "Bayside Coastal Villa", "Airbnb", "Sophia Kim", "7", "$2,590.00", "$195.00", "$84.00", "$2,701.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6, 7, 8], "cells": ["VR5010", "2027-12-23", "Skyline Loft 2BR", "VRBO", "Harper Gray", "7", "$1,890.00", "$140.00", "$95.00", "$1,935.00"]}]}, {"id": "cohost", "label": "CoHost_Split", "kpis": [["Total Commissionable Rev.", "$20,560.00", "Excludes $1,940 pass-through cleaning"], ["Co-Host Payouts Owed", "$2,694.15", "Auto-split by listing %"], ["Owner Retained Share", "$19,805.85", "Net Host Share"], ["Fair Fee Protection", "Auto-Deducted", "Never overpay commission on cleaning!"]], "chart": null, "table_title": "Co-Host & Management Commission Split Calculator", "cols": ["Listing", "Net Host Payout", "Less: Cleaning", "Commissionable Rev.", "Co-Host %", "Co-Host Owed", "Owner Retained"], "rows": [{"cells": ["Skyline Loft 2BR", "$6,072.00", "$560.00", "$5,512.00", "0.0%", "$0.00", "$6,072.00"]}, {"cells": ["Bayside Coastal Villa", "$9,519.00", "$780.00", "$8,739.00", "20.0%", "$1,747.80", "$7,771.20"]}, {"cells": ["Redwood Cabin Retreat", "$6,909.00", "$600.00", "$6,309.00", "15.0%", "$946.35", "$5,962.65"]}]}, {"id": "pnl", "label": "Channel_Tax_PNL", "kpis": [["All Channels Total", "$22,500.00", "74 Nights across 12 Stays"], ["Airbnb Share", "49.3%", "$11,102.00 Net"], ["VRBO Share", "28.1%", "$6,323.00 Net"], ["Direct Share", "22.6%", "$5,075.00 ($0 Commission)"]], "chart": null, "table_title": "Channel Comparison & Annual Tax P&L Summary", "cols": ["Booking Channel", "Bookings", "Nights Booked", "Net Host Payout", "Share of Revenue %"], "rows": [{"cells": ["Airbnb", "6", "37", "$11,102.00", "49.3%"]}, {"cells": ["VRBO", "3", "20", "$6,323.00", "28.1%"]}, {"cells": ["Direct Booking", "3", "17", "$5,075.00", "22.6%"]}, {"_total": true, "cells": ["ALL CHANNELS TOTAL", "12", "74", "$22,500.00", "100.0%"]}]}];
-let activeTab = TABS[0].id;
-function demoLocked(feat) {
-  alert(feat + " is locked in the Free Interactive Preview.\n\nPurchase the full editable Excel & Google Sheets bundle at BizPulseSystems on Etsy to unlock both the Clean Template and Sample Workbook!");
-}
+const APP = {"filter_options": ["All Listings", "Bayside Coastal Villa"], "datasets": {"All Listings": {"kpis": [["Net Host Payouts", "$22,500.00", "74 Nights Across 3 STRs"], ["Effective ADR / RevPAR", "$286.62 / $19.37", "Industry STR Benchmarks"], ["Turnover & Op. Expenses", "$1,535.00", "Cleaning, Restock, Tools"], ["Net Pre-Tax STR Profit", "$18,270.85", "After $2,694.15 Co-Host Split"]], "bar": {"title": "All Listings: 2027 Monthly Payouts vs. Expenses", "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s1_name": "Host Payouts", "s1": [3434, 2755, 2430, 1770, 2133, 1678, 2701, 1830, 0, 1834, 0, 1935], "s2_name": "Expenses", "s2": [320, 110, 265, 0, 410, 0, 190, 0, 0, 240, 0, 0]}, "pie": {"title": "Channel Payout Share", "slices": [["Airbnb", 11102], ["VRBO", 6323], ["Direct Booking", 5075]]}, "table_title": "STR Listing Leaderboard (ADR, Nights, Co-Host Split & Net Profit)", "cols": ["ID", "Listing Nickname", "Market", "Nights", "ADR", "Net Payout", "Co-Host Owed", "Net Profit"], "rows": [{"blue": [0, 1, 2], "cells": ["STR-01", "Skyline Loft 2BR", "Nashville, TN", "24", "$238.96", "$6,072.00", "$0.00", "$5,937.00"]}, {"blue": [0, 1, 2], "cells": ["STR-02", "Bayside Coastal Villa", "Destin, FL", "27", "$337.41", "$9,519.00", "$1,747.80", "$6,721.20"]}, {"blue": [0, 1, 2], "cells": ["STR-03", "Redwood Cabin Retreat", "Sedona, AZ", "23", "$276.74", "$6,909.00", "$946.35", "$5,612.65"]}]}, "Bayside Coastal Villa": {"kpis": [["Listing Net Payout", "$9,519.00", "27 Nights Across 4 Stays"], ["Listing ADR", "$337.41", "3-BR Coastal High Season"], ["Listing Expenses", "$1,050.00", "Cleaners, Utilities, Insurance, Tech"], ["Net Owner Profit", "$6,721.20", "After $1,747.80 Co-Host Fee (20%)"]], "bar": {"title": "Filtered: Bayside Coastal Villa Cashflow", "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s1_name": "Payout", "s1": [2255, 0, 2430, 0, 2133, 0, 2701, 0, 0, 0, 0, 0], "s2_name": "Exp", "s2": [185, 0, 265, 0, 410, 0, 190, 0, 0, 0, 0, 0]}, "pie": {"title": "Listing Channel Mix", "slices": [["Airbnb", 5131], ["VRBO", 4388]]}, "table_title": "Filtered Property Record \u2014 Bayside Coastal Villa", "cols": ["Listing", "Channel Mix", "Nights", "Cleaning Included", "Platform Fees", "Co-Host Split", "Net Profit"], "rows": [{"blue": [0], "cells": ["Bayside Coastal Villa", "Airbnb + VRBO", "27", "$780.00", "$371.00", "$1,747.80", "$6,721.20"]}]}}, "tabs": [{"id": "dashboard", "label": "Annual_STR_Dashboard (Filtered)"}, {"id": "owner_stmt", "label": "Owner_Monthly_Statement", "kpis": [["Statement Listing", "Bayside Coastal Villa", "Destin, FL (20% Co-Host)"], ["Selected Month", "January 2027", "Month #1 Dropdown"], ["Gross + Cleaning Payout", "$2,255.00", "After $110 Channel Fee"], ["Final Owner Remittance", "$1,658.00", "Net Payout - Co-Host - $185 Cleaning"]], "table_title": "Printable Monthly Owner & Co-Host Payout Statement", "cols": ["Statement Line Item", "January 2027 Amount", "Calculation Rule"], "rows": [{"cells": ["Reservation Count / Nights Booked", "1 Stay / 7 Nights", "Auto-COUNTIFS / SUMIFS"]}, {"cells": ["Accommodation + Cleaning Revenue", "$2,170.00 + $195.00", "Total Guest Booking"]}, {"cells": ["Less: Channel Service Fee", "-$110.00", "VRBO Platform Fee"]}, {"cells": ["Less: Co-Host Fee (20% ex-Cleaning)", "-$412.00", "Excludes $195 pass-through cleaning"]}, {"cells": ["Less: Turnover & Operating Expenses", "-$185.00", "Coastal Maids Turnover Receipt"]}, {"_total": true, "cells": ["FINAL OWNER PAYOUT CHECK AMOUNT", "$1,658.00", "Ready to Send to Property Owner"]}]}, {"id": "cohost", "label": "CoHost_Split", "kpis": [["Commissionable Revenue", "$20,560.00", "Excludes $1,940 Cleaning"], ["Total Co-Host Owed", "$2,694.15", "Protected Pass-Through Math"], ["Owner Retained Share", "$19,805.85", "Before Operating Expenses"], ["Tracked STRs", "Up to 30 Units", "Custom % Per Property"]], "table_title": "Co-Host Commission Split Calculator", "cols": ["Listing", "Net Host Payout", "Less: Cleaning", "Commissionable Rev.", "Co-Host %", "Co-Host Owed", "Owner Retained"], "rows": [{"cells": ["Skyline Loft 2BR", "$6,072.00", "$560.00", "$5,512.00", "0.0%", "$0.00", "$6,072.00"]}, {"cells": ["Bayside Coastal Villa", "$9,519.00", "$780.00", "$8,739.00", "20.0%", "$1,747.80", "$7,771.20"]}, {"cells": ["Redwood Cabin Retreat", "$6,909.00", "$600.00", "$6,309.00", "15.0%", "$946.35", "$5,962.65"]}]}, {"id": "deal_calc", "label": "Deal_BreakEven_Calc", "kpis": [["Net Kept / Night", "$211.75", "After 3% Fee + 20% Co-Host"], ["Break-Even Nights/Mo", "13.2 Nights", "44.1% Monthly Occupancy"], ["Profit @ 70% Occ (21d)", "$1,646.75 / mo", "Net Cash Flow After Fixed Bills"], ["Direct Booking Savings", "$1,039.50 / yr", "50% Direct Booking Shift"]], "table_title": "STR Break-Even Occupancy & Direct-Booking Savings Simulator", "cols": ["Simulation Metric", "Scenario Result", "Formula Logic"], "rows": [{"blue": [1], "cells": ["Target Nightly ADR / Avg Stay", "$275.00 / 4 Nights", "Editable Blue Assumptions"]}, {"blue": [1], "cells": ["Monthly Fixed Bills (Rent/Util/Ins)", "$2,800.00", "Baseline Overhead"]}, {"cells": ["Net Revenue Kept Per Night", "$211.75", "ADR x (1 - Platform% - CoHost%)"]}, {"cells": ["Break-Even Occupancy Rate", "44.1% (13.2 Nights)", "Minimum Nights to Cover Fixed Costs"]}, {"_total": true, "cells": ["Projected Monthly Net Profit @ 70%", "$1,646.75 / mo", "+$1,039.50/yr Saved via Direct Bookings"]}]}]};
+let activeFilter = APP.filter_options[0];
+let activeTab = APP.tabs[0].id;
+function demoLocked(feat) { alert(feat + " is locked in this Read-Only Interactive Preview.\n\nBuy the full 10-Tab Editable Excel & Google Sheets bundle from BizPulseSystems on Etsy!"); }
+function onFilterChange(v) { activeFilter = v; render(); }
 function switchTab(id) { activeTab = id; render(); }
-function renderChart(ch) {
-  if (!ch) { document.getElementById("chartCard").style.display="none"; return; }
-  document.getElementById("chartCard").style.display="block";
+
+function renderBar(ch) {
   const maxV = Math.max(100, ...ch.s1, ...ch.s2);
-  const W=860, H=210, pL=55, pB=26, cH=H-pB-18, slot=(W-pL-16)/ch.labels.length;
+  const W=660, H=215, pL=52, pB=26, cH=H-pB-18, slot=(W-pL-14)/ch.labels.length;
   let bars="";
   ch.labels.forEach((lb,i) => {
-    const x = pL + i*slot + 6;
+    const x = pL + i*slot + 5;
     const h1 = (ch.s1[i]/maxV)*cH, h2 = (ch.s2[i]/maxV)*cH;
-    bars += `<rect x="${x}" y="${18+cH-h1}" width="18" height="${h1}" rx="3" fill="#4F46E5"/><rect x="${x+20}" y="${18+cH-h2}" width="18" height="${h2}" rx="3" fill="#94A3B8"/><text x="${x+19}" y="${H-7}" text-anchor="middle" font-size="11" fill="#475569">${lb}</text>`;
+    bars += `<rect x="${x}" y="${18+cH-h1}" width="14" height="${h1}" rx="3" fill="#4F46E5"/><rect x="${x+16}" y="${18+cH-h2}" width="14" height="${h2}" rx="3" fill="#94A3B8"/><text x="${x+15}" y="${H-7}" text-anchor="middle" font-size="11" fill="#475569">${lb}</text>`;
   });
-  document.getElementById("chartCard").innerHTML = `<h3><span>${ch.title}</span><span style="font-size:12px;color:#475569;"><span style="color:#4F46E5;font-weight:700;">&#9632; ${ch.s1_name}</span> &nbsp; <span style="color:#64748B;font-weight:700;">&#9632; ${ch.s2_name}</span></span></h3>
+  document.getElementById("barCard").innerHTML = `<h3><span>${ch.title}</span><span style="font-size:11.5px;color:#475569;"><span style="color:#4F46E5;font-weight:700;">&#9632; ${ch.s1_name}</span> &nbsp; <span style="color:#64748B;font-weight:700;">&#9632; ${ch.s2_name}</span></span></h3>
   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
     <line x1="${pL}" y1="18" x2="${W-10}" y2="18" stroke="#E2E8F0" stroke-dasharray="3,3"/>
     <line x1="${pL}" y1="${18+cH/2}" x2="${W-10}" y2="${18+cH/2}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
@@ -97,23 +96,58 @@ function renderChart(ch) {
     ${bars}
   </svg>`;
 }
+
+function renderPie(pie) {
+  const cols = ["#4F46E5", "#0EA5E9", "#F59E0B", "#10B981", "#64748B"];
+  const tot = Math.max(1, pie.slices.reduce((a,b)=>a+b[1], 0));
+  let cum = 0, arcs = "", leg = "";
+  const R = 62, CX = 82, CY = 92;
+  pie.slices.forEach((s, i) => {
+    const pct = s[1]/tot;
+    const a1 = cum*2*Math.PI - Math.PI/2;
+    cum += pct;
+    const a2 = cum*2*Math.PI - Math.PI/2;
+    const large = pct > 0.5 ? 1 : 0;
+    const x1 = CX + R*Math.cos(a1), y1 = CY + R*Math.sin(a1);
+    const x2 = CX + R*Math.cos(a2), y2 = CY + R*Math.sin(a2);
+    const c = cols[i % cols.length];
+    if (pct > 0.999) arcs += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="${c}"/>`;
+    else if (pct > 0) arcs += `<path d="M${CX},${CY} L${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${c}"/>`;
+    leg += `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px;"><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:6px;"></span>${s[0]}</span><strong>$${s[1].toLocaleString()} (${Math.round(pct*100)}%)</strong></div>`;
+  });
+  document.getElementById("pieCard").innerHTML = `<h3><span>${pie.title}</span></h3>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <svg width="166" height="176" viewBox="0 0 166 176">${arcs}<circle cx="${CX}" cy="${CY}" r="32" fill="#fff"/></svg>
+    <div style="flex:1;min-width:155px;">${leg}</div>
+  </div>`;
+}
+
 function render() {
-  document.getElementById("sheetTabs").innerHTML = TABS.map(t => `<button type="button" class="tab-btn ${t.id===activeTab?'active':''}" data-tab="${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`).join("");
-  const cur = TABS.find(t => t.id === activeTab) || TABS[0];
-  document.getElementById("kpiGrid").innerHTML = cur.kpis.map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
-  renderChart(cur.chart);
-  document.getElementById("tableTitle").textContent = cur.table_title;
-  const thead = "<thead><tr>" + cur.cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
-  const tbody = "<tbody>" + cur.rows.map(r => {
-    const isTot = r._total ? ' class="total-row"' : '';
-    const cells = r.cells.map((v, idx) => {
-      const cls = r.blue && r.blue.includes(idx) ? ' class="blue-in"' : '';
-      return `<td${cls}>${v}</td>`;
-    }).join("");
-    return `<tr${isTot}>${cells}</tr>`;
+  document.getElementById("propFilter").innerHTML = APP.filter_options.map(o => `<option value="${o}" ${o===activeFilter?'selected':''}>${o}</option>`).join("");
+  document.getElementById("sheetTabs").innerHTML = APP.tabs.map(t => `<button type="button" class="tab-btn ${t.id===activeTab?'active':''}" data-tab="${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`).join("");
+  const ds = APP.datasets[activeFilter] || APP.datasets[APP.filter_options[0]];
+  const curTab = APP.tabs.find(t => t.id === activeTab) || APP.tabs[0];
+  const isDash = activeTab === APP.tabs[0].id;
+  document.getElementById("chartsRow").style.display = isDash ? "grid" : "none";
+  if (isDash) {
+    document.getElementById("kpiGrid").innerHTML = ds.kpis.map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+    renderBar(ds.bar);
+    renderPie(ds.pie);
+    document.getElementById("tableTitle").textContent = ds.table_title;
+    renderTable(ds.cols, ds.rows);
+  } else {
+    document.getElementById("kpiGrid").innerHTML = curTab.kpis.map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+    document.getElementById("tableTitle").textContent = curTab.table_title;
+    renderTable(curTab.cols, curTab.rows);
+  }
+}
+function renderTable(cols, rows) {
+  const th = "<thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
+  const tb = "<tbody>" + rows.map(r => {
+    const cls = r._total ? ' class="total-row"' : '';
+    return `<tr${cls}>` + r.cells.map((v,i) => `<td${r.blue&&r.blue.includes(i)?' class="blue-in"':''}>${v}</td>`).join("") + "</tr>";
   }).join("") + "</tbody>";
-  document.getElementById("sheetTable").innerHTML = thead + tbody;
+  document.getElementById("sheetTable").innerHTML = th + tb;
 }
 render();
-</script>
-</body></html>
+</script></body></html>
