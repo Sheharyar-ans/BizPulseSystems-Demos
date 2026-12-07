@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>[READ-ONLY PREVIEW] RentRoll 2027 Pro | BizPulseSystems</title>
+<style>
+  :root { --bg:#F8FAFC; --surf:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#CBD5E1; --accent:#047857; --dark:#064E3B; --soft:#ECFDF5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:13.5px; }
+  .demo-bar { background:#1E293B; color:#F8FAFC; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; }
+  .demo-bar.hidden { display:none; }
+  .demo-bar strong { color:#34D399; }
+  .btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:7px 13px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .banner { background:linear-gradient(90deg,#064E3B,#047857); color:#fff; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .banner h1 { margin:0; font-size:19px; }
+  .banner small { opacity:0.88; font-size:12.5px; }
+  .sheet-tabs { background:#E2E8F0; border-bottom:1px solid var(--border); padding:8px 20px 0; display:flex; gap:6px; overflow-x:auto; }
+  .tab-btn { border:1px solid transparent; border-bottom:none; background:rgba(255,255,255,0.55); color:#334155; padding:9px 15px; border-radius:8px 8px 0 0; font-weight:600; font-size:12.5px; cursor:pointer; white-space:nowrap; }
+  .tab-btn.active { background:#fff; color:var(--dark); border-color:var(--border); box-shadow:0 -2px 0 var(--accent) inset; }
+  .wrap { max-width:1340px; margin:0 auto; padding:20px 22px 44px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:18px; }
+  .kpi { background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px 17px; border-top:4px solid var(--accent); }
+  .kpi .lbl { font-size:11.5px; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:0.04em; }
+  .kpi .val { font-size:24px; font-weight:800; color:var(--dark); margin:5px 0 2px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; overflow:hidden; }
+  .card h3 { margin:0 0 12px; font-size:15px; color:var(--dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .table-wrap { overflow-x:auto; border:1px solid #CBD5E1; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:650px; }
+  th { background:#0F172A; color:#fff; text-align:left; padding:9px 11px; font-weight:700; white-space:nowrap; }
+  td { padding:8px 11px; border-top:1px solid #E2E8F0; border-right:1px solid #F1F5F9; white-space:nowrap; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  tr.total-row td { background:var(--soft); font-weight:800; color:var(--dark); border-top:2px solid var(--accent); }
+  .blue-in { color:#1D4ED8; font-weight:600; }
+  .pill-ok { background:#DCFCE7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
+  .pill-warn { background:#FEF3C7; color:#92400E; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
+  .foot-lock { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBanner">
+  <div><strong>INTERACTIVE EXCEL PREVIEW (READ-ONLY):</strong> Click spreadsheet tabs below to inspect real layouts. <strong>.xlsx download, formulas &amp; editing are locked.</strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="btn" onclick="demoLocked('Download .XLSX Workbook')">Download .XLSX</button>
+    <a class="btn btn-primary" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Buy Editable Excel Bundle on Etsy &rarr;</a>
+  </div>
+</div>
+<div class="banner">
+  <div>
+    <h1>RentRoll 2027 Pro &mdash; Interactive Workbook Preview</h1>
+    <small>8-Tab Landlord Rent Roll, Lease Tracker & IRS Schedule-E Tax System &bull; Licensed by BizPulseSystems &bull; Works in Excel &amp; Google Sheets</small>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="btn" onclick="demoLocked('Google Sheets Copy Link')">Save to Google Sheets</button>
+    <button type="button" class="btn" onclick="demoLocked('Export Formula Workbook')">Export .XLSX</button>
+  </div>
+</div>
+<div class="sheet-tabs" id="sheetTabs"></div>
+<div class="wrap">
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="card" id="chartCard"></div>
+  <div class="card">
+    <h3><span id="tableTitle"></span><span style="font-size:11.5px;color:var(--muted);font-weight:500;">Blue cells = User Inputs | Black cells = Protected Formulas</span></h3>
+    <div class="table-wrap"><table id="sheetTable"></table></div>
+  </div>
+  <div class="foot-lock">
+    <span>BizPulseSystems &bull; Sample Preview Data Shown &bull; Clean + Sample .XLSX Workbooks Included in Etsy Download</span>
+    <span>Read-Only Sandbox Preview</span>
+  </div>
+</div>
+<script>
+const TABS = [{"id": "dashboard", "label": "Annual_Dashboard", "kpis": [["Gross Rent Collected (2027)", "$111,100.00", "Across 5 active units"], ["Expected Target Rent", "$111,300.00", "99.8% Collection Rate"], ["Total Operating Expenses", "$5,340.00", "All deductible categories"], ["Net Operating Income (NOI)", "$105,760.00", "Before mortgage principal"]], "chart": {"title": "2027 Monthly Rent Collected vs. Expenses", "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s1_name": "Rent Collected", "s1": [9275, 9275, 9075, 9275, 9275, 9275, 9275, 9275, 9275, 9275, 9275, 9275], "s2_name": "Expenses", "s2": [1600, 985, 180, 145, 350, 310, 0, 0, 620, 0, 1150, 0]}, "table_title": "Portfolio Lease Expiry & Unit Snapshot (5 of 50 Slots Shown)", "cols": ["Unit ID", "Property / Unit", "Tenant", "Lease End", "Monthly Rent", "Status"], "rows": [{"blue": [0, 1, 2, 3, 4], "cells": ["U-101", "142 Oak St \u2014 Unit A", "Marcus & Elena Cole", "2027-05-31", "$1,850.00", "<span class='pill-ok'>Active</span>"]}, {"blue": [0, 1, 2, 3, 4], "cells": ["U-102", "142 Oak St \u2014 Unit B", "Priya Nair", "2027-08-31", "$1,750.00", "<span class='pill-ok'>Active</span>"]}, {"blue": [0, 1, 2, 3, 4], "cells": ["U-201", "88 Pinehurst Duplex #1", "Daniel Brooks", "2027-02-28", "$1,600.00", "<span class='pill-warn'>Renew Soon</span>"]}, {"blue": [0, 1, 2, 3, 4], "cells": ["U-202", "88 Pinehurst Duplex #2", "Sofia Alvarez", "2027-10-31", "$1,625.00", "<span class='pill-ok'>Active</span>"]}, {"blue": [0, 1, 2, 3, 4], "cells": ["U-301", "504 Cedar Ridge SFH", "Jordan & Taylor Reed", "2027-12-31", "$2,450.00", "<span class='pill-ok'>Active</span>"]}]}, {"id": "matrix", "label": "Rent_Roll_12Mo", "kpis": [["Annual Portfolio Collected", "$111,100.00", "Jan-Dec SUM Formula"], ["Annual Portfolio Target", "$111,300.00", "Target Rent x 12 Months"], ["Arrears / Variance", "-$200.00", "Flagged on Unit U-201 (Mar)"], ["Units Tracked Capacity", "50 Units", "Expandable dynamically"]], "chart": null, "table_title": "2027 12-Month Rent Roll Grid", "cols": ["Unit", "Property", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Annual Collected", "Target", "Variance"], "rows": [{"blue": [2, 3, 4, 5, 6, 7], "cells": ["U-101", "142 Oak St \u2014 Unit A", "$1,850", "$1,850", "$1,850", "$1,850", "$1,850", "$1,850", "$22,200.00", "$22,200.00", "$0.00"]}, {"blue": [2, 3, 4, 5, 6, 7], "cells": ["U-102", "142 Oak St \u2014 Unit B", "$1,750", "$1,750", "$1,750", "$1,750", "$1,750", "$1,750", "$21,000.00", "$21,000.00", "$0.00"]}, {"blue": [2, 3, 4, 5, 6, 7], "cells": ["U-201", "88 Pinehurst Duplex #1", "$1,600", "$1,600", "$1,400", "$1,600", "$1,600", "$1,600", "$19,000.00", "$19,200.00", "<span class='pill-warn'>-$200.00</span>"]}, {"blue": [2, 3, 4, 5, 6, 7], "cells": ["U-202", "88 Pinehurst Duplex #2", "$1,625", "$1,625", "$1,625", "$1,625", "$1,625", "$1,625", "$19,500.00", "$19,500.00", "$0.00"]}, {"blue": [2, 3, 4, 5, 6, 7], "cells": ["U-301", "504 Cedar Ridge SFH", "$2,450", "$2,450", "$2,450", "$2,450", "$2,450", "$2,450", "$29,400.00", "$29,400.00", "$0.00"]}, {"_total": true, "cells": ["TOTAL", "All Active Portfolio", "$9,275", "$9,275", "$9,075", "$9,275", "$9,275", "$9,275", "$111,100.00", "$111,300.00", "-$200.00"]}]}, {"id": "expenses", "label": "Expenses_Repairs", "kpis": [["Deductible Operating Exp.", "$5,340.00", "SUMIFS(Tax Deductible=Yes)"], ["Top Expense Category", "Property Taxes", "$1,890.00 (35.4%)"], ["Maintenance & Repairs", "$735.00", "Plumbing, HVAC & Lawn"], ["Dropdown Validation", "14 Categories", "Pre-mapped to IRS Schedule E"]], "chart": null, "table_title": "Deductible Operating Expenses & Repairs Log", "cols": ["Date", "Property", "Schedule-E Category", "Vendor", "Description", "Deductible", "Amount"], "rows": [{"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-01-10", "142 Oak St \u2014 Unit A", "Insurance", "StateFarm Landlord", "Annual Policy Q1 Installment", "Yes", "$620.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-01-18", "504 Cedar Ridge SFH", "Mortgage Interest", "Wells Fargo Home", "Jan Mortgage Interest", "Yes", "$980.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-02-05", "88 Pinehurst Duplex #1", "Repairs", "QuickFix Plumbing", "Kitchen P-trap & valve", "Yes", "$245.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-02-19", "142 Oak St \u2014 Unit B", "Taxes (Property)", "Travis County Tax", "Q1 Property Tax Escrow", "Yes", "$740.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-06-22", "504 Cedar Ridge SFH", "Repairs", "CoolAir HVAC", "AC Capacitor Replacement", "Yes", "$310.00"]}, {"blue": [0, 1, 2, 3, 4, 5, 6], "cells": ["2027-11-05", "504 Cedar Ridge SFH", "Taxes (Property)", "Travis County Tax", "Year-End Property Tax", "Yes", "$1,150.00"]}]}, {"id": "schedule_e", "label": "IRS_Schedule_E", "kpis": [["Line 3: Rents Received", "$111,100.00", "Gross Rental Income"], ["Line 20: Deductible Expenses", "$5,340.00", "4.8% of Gross Rent"], ["Line 21: Net Real Estate Profit", "$105,760.00", "CPA-Ready Summary"], ["Schedule-E Mapping", "Lines 3\u201321", "Zero Manual Copying Needed"]], "chart": null, "table_title": "IRS Schedule-E Annual Tax Summary (Auto-Calculated)", "cols": ["IRS Schedule-E Line Item", "2027 Total", "% of Gross Rent", "CPA Mapping Note"], "rows": [{"cells": ["Line 3: Rents Received (Income)", "$111,100.00", "100.0%", "Total 2027 rent collected across portfolio"]}, {"cells": ["Line 7: Cleaning and Maintenance", "$180.00", "0.2%", "Lawn & gutter service"]}, {"cells": ["Line 9: Insurance", "$1,240.00", "1.1%", "Landlord hazard & liability policies"]}, {"cells": ["Line 10: Legal and Professional Fees", "$350.00", "0.3%", "Annual Schedule-E CPA fee"]}, {"cells": ["Line 12: Mortgage Interest Paid", "$980.00", "0.9%", "Form 1098 deductible interest"]}, {"cells": ["Line 14: Repairs", "$555.00", "0.5%", "Plumbing & HVAC fixes"]}, {"cells": ["Line 16: Taxes (Property)", "$1,890.00", "1.7%", "County property tax escrow"]}, {"cells": ["Line 17: Utilities", "$145.00", "0.1%", "Common water & trash"]}, {"_total": true, "cells": ["Line 21: Net Rental Real Estate Profit", "$105,760.00", "95.2%", "Ready for tax filing (excl. depreciation)"]}]}];
+let activeTab = TABS[0].id;
+function demoLocked(feat) {
+  alert(feat + " is locked in the Free Interactive Preview.\n\nPurchase the full editable Excel & Google Sheets bundle at BizPulseSystems on Etsy to unlock both the Clean Template and Sample Workbook!");
+}
+function switchTab(id) { activeTab = id; render(); }
+function renderChart(ch) {
+  if (!ch) { document.getElementById("chartCard").style.display="none"; return; }
+  document.getElementById("chartCard").style.display="block";
+  const maxV = Math.max(100, ...ch.s1, ...ch.s2);
+  const W=860, H=210, pL=55, pB=26, cH=H-pB-18, slot=(W-pL-16)/ch.labels.length;
+  let bars="";
+  ch.labels.forEach((lb,i) => {
+    const x = pL + i*slot + 6;
+    const h1 = (ch.s1[i]/maxV)*cH, h2 = (ch.s2[i]/maxV)*cH;
+    bars += `<rect x="${x}" y="${18+cH-h1}" width="18" height="${h1}" rx="3" fill="#047857"/><rect x="${x+20}" y="${18+cH-h2}" width="18" height="${h2}" rx="3" fill="#94A3B8"/><text x="${x+19}" y="${H-7}" text-anchor="middle" font-size="11" fill="#475569">${lb}</text>`;
+  });
+  document.getElementById("chartCard").innerHTML = `<h3><span>${ch.title}</span><span style="font-size:12px;color:#475569;"><span style="color:#047857;font-weight:700;">&#9632; ${ch.s1_name}</span> &nbsp; <span style="color:#64748B;font-weight:700;">&#9632; ${ch.s2_name}</span></span></h3>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+    <line x1="${pL}" y1="18" x2="${W-10}" y2="18" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="${pL}" y1="${18+cH/2}" x2="${W-10}" y2="${18+cH/2}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="${pL}" y1="${18+cH}" x2="${W-10}" y2="${18+cH}" stroke="#94A3B8"/>
+    <text x="${pL-6}" y="22" text-anchor="end" font-size="10" fill="#64748B">$${Math.round(maxV).toLocaleString()}</text>
+    <text x="${pL-6}" y="${18+cH}" text-anchor="end" font-size="10" fill="#64748B">$0</text>
+    ${bars}
+  </svg>`;
+}
+function render() {
+  document.getElementById("sheetTabs").innerHTML = TABS.map(t => `<button type="button" class="tab-btn ${t.id===activeTab?'active':''}" data-tab="${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`).join("");
+  const cur = TABS.find(t => t.id === activeTab) || TABS[0];
+  document.getElementById("kpiGrid").innerHTML = cur.kpis.map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+  renderChart(cur.chart);
+  document.getElementById("tableTitle").textContent = cur.table_title;
+  const thead = "<thead><tr>" + cur.cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
+  const tbody = "<tbody>" + cur.rows.map(r => {
+    const isTot = r._total ? ' class="total-row"' : '';
+    const cells = r.cells.map((v, idx) => {
+      const cls = r.blue && r.blue.includes(idx) ? ' class="blue-in"' : '';
+      return `<td${cls}>${v}</td>`;
+    }).join("");
+    return `<tr${isTot}>${cells}</tr>`;
+  }).join("") + "</tbody>";
+  document.getElementById("sheetTable").innerHTML = thead + tbody;
+}
+render();
+</script>
+</body></html>
