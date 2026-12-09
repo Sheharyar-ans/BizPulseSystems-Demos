@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BuildCost 2027 Pro — Mobile Contractor Quotes &amp; WhatsApp Job Costing | BizPulseSystems</title>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --text:#0F172A; --muted:#475569; --border:#CBD5E1;
+    --sidebar:#0F172A; --accent:#D97706; --accent-2:#1E293B; --green:#059669; --green-bg:#ECFDF5;
+    --red:#DC2626; --red-bg:#FEF2F2; --blue:#1D4ED8; --blue-bg:#EFF6FF; --shadow:0 6px 20px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg:#0B1120; --surface:#111827; --surface-2:#1F2937; --text:#F8FAFC; --muted:#94A3B8; --border:#334155;
+    --green-bg:rgba(16,185,129,0.16); --red-bg:rgba(239,68,68,0.16); --blue-bg:rgba(59,130,246,0.16); --shadow:0 6px 22px rgba(0,0,0,0.4);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:14px; line-height:1.45; }
+  button, input, select { font-family:inherit; font-size:inherit; }
+  button { cursor:pointer; }
+  .shell { display:grid; grid-template-columns:255px 1fr; min-height:100vh; }
+  .sidebar { background:var(--sidebar); color:#E2E8F0; padding:18px 14px; display:flex; flex-direction:column; gap:14px; position:sticky; top:0; height:100vh; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+  .brand h1 { margin:0; font-size:15px; color:#fff; }
+  .brand small { font-size:11px; color:#94A3B8; display:block; }
+  .nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+  .nav button { border:0; background:transparent; color:#CBD5E1; padding:10px 12px; border-radius:9px; text-align:left; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .nav button.active { background:var(--accent); color:#fff; }
+  .main { min-width:0; display:flex; flex-direction:column; padding-bottom:66px; }
+  .topbar { background:var(--surface); border-bottom:1px solid var(--border); padding:12px 22px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; position:sticky; top:0; z-index:20; }
+  .topbar h2 { margin:0; font-size:17px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:7px 12px; border-radius:8px; font-weight:600; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+  .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn-wa { background:#16A34A; color:#fff; border-color:#16A34A; }
+  .btn-sm { padding:5px 9px; font-size:12px; }
+  .banner { background:var(--blue-bg); color:var(--blue); padding:10px 22px; display:none; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--border); font-size:13px; }
+  .banner.show { display:flex; }
+  .wrap { padding:20px 22px; max-width:1320px; width:100%; margin:0 auto; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:13px; margin-bottom:16px; }
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px; box-shadow:var(--shadow); border-top:4px solid var(--accent); }
+  .kpi small { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; display:block; }
+  .kpi strong { font-size:22px; display:block; margin:4px 0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:var(--shadow); margin-bottom:16px; }
+  .card h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+  .field label { display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+  .field input, .field select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { background:var(--surface-2); text-align:left; padding:9px 10px; font-size:11.5px; text-transform:uppercase; color:var(--muted); }
+  td { padding:9px 10px; border-top:1px solid var(--border); }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
+  .b-red { background:var(--red-bg); color:var(--red); }
+  .b-ok { background:var(--green-bg); color:var(--green); }
+  .view { display:none; } .view.active { display:block; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.68); display:none; place-items:center; z-index:90; padding:16px; }
+  .modal-bg.open { display:grid; }
+  .modal { background:var(--surface); color:var(--text); border-radius:16px; max-width:560px; width:100%; padding:24px; max-height:90vh; overflow-y:auto; }
+  .mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); z-index:40; justify-content:space-around; padding:6px 4px; }
+  .mobile-bar button { border:0; background:transparent; color:var(--muted); font-size:11px; font-weight:700; padding:6px 8px; border-radius:8px; }
+  .mobile-bar button.active { color:var(--accent); }
+  .toast { position:fixed; bottom:74px; right:20px; background:#0F172A; color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; display:none; z-index:99; }
+  .toast.show { display:block; }
+  @media (max-width:860px) { .shell { grid-template-columns:1fr; } .sidebar { display:none; } .mobile-bar { display:flex; } }
+  @media print { .sidebar, .topbar, .banner, .mobile-bar, .no-print { display:none !important; } .shell { display:block; } body { background:#fff; color:#000; } }
+</style></head><body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">BC</div><div><h1 id="sideBiz">BuildCost 2027</h1><small>by BizPulseSystems &bull; Mobile OS</small></div></div>
+    <div class="nav">
+      <button type="button" class="active" data-view="quotes" onclick="switchView('quotes')">&#9998; Site Quotes &amp; WhatsApp</button>
+      <button type="button" data-view="costs" onclick="switchView('costs')">&#9874; Job Costing (Actuals)</button>
+      <button type="button" data-view="subs" onclick="switchView('subs')">&#9786; 1099 Subcontractors</button>
+      <button type="button" data-view="backup" onclick="switchView('backup')">&#9881; PC Backup &amp; Excel</button>
+    </div>
+    <div style="font-size:11px;color:#94A3B8;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">100% Offline Site App<br>Pair w/ BuildCost-2027-Pro-Excel.xlsx</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2>Mobile Contractor Quotes &amp; Job Costing</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="btnThemeToggle" onclick="toggleTheme()">&#9790; Theme</button>
+        <button type="button" class="btn btn-primary" onclick="exportJobsCSV()">Export CSV to Excel</button>
+      </div>
+    </header>
+    <div class="banner" id="demoBanner">
+      <div><strong>FREE SANDBOX PREVIEW:</strong> Click <strong>WhatsApp Quote</strong> or test Job Cost Variance. <strong>CSV/JSON Exports &amp; Saving are locked.</strong></div>
+      <a class="btn btn-primary btn-sm" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Get Full Offline + Excel Bundle on Etsy &rarr;</a>
+    </div>
+    <div class="wrap">
+      <section class="view active" id="view-quotes">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <h3>Create On-Site Estimate &amp; 1-Tap WhatsApp Quote</h3>
+          <form onsubmit="addQuote(event)" class="form-grid">
+            <div class="field"><label>Project / Job Name *</label><input id="qJob" placeholder="e.g., Oakridge Kitchen Remodel" required></div>
+            <div class="field"><label>Client Name *</label><input id="qClient" placeholder="e.g., David Mercer" required></div>
+            <div class="field"><label>Client WhatsApp Phone</label><input id="qPhone" placeholder="e.g., 15125550171"></div>
+            <div class="field"><label>Est. Cost Budget ($)</label><input id="qCost" type="number" step="0.01" required></div>
+            <div class="field"><label>Markup %</label><input id="qMarkup" type="number" step="1" value="35" required></div>
+            <div class="field"><label>Deposit Required ($)</label><input id="qDep" type="number" step="0.01" value="5000"></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Save Job Estimate</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Active Estimates &amp; Instant Client WhatsApp Actions</h3>
+          <div class="table-wrap"><table><thead><tr><th>Project</th><th>Client</th><th>Client Quote ($)</th><th>Est. Cost</th><th>Actual Spent</th><th>Profit Variance</th><th>Status</th><th>WhatsApp / Print</th></tr></thead><tbody id="jobsBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-costs">
+        <div class="card">
+          <h3>Log Material Receipt, Labor Hours or Approved Change Order</h3>
+          <form onsubmit="addExpense(event)" class="form-grid">
+            <div class="field"><label>Project *</label><select id="exJob"></select></div>
+            <div class="field"><label>Entry Type</label><select id="exType"><option value="cost">Actual Cost (-)</option><option value="co">Approved Change Order (+)</option></select></div>
+            <div class="field"><label>Description *</label><input id="exDesc" placeholder="Lumber, Tile Sub, Change Order" required></div>
+            <div class="field"><label>Amount ($)</label><input id="exAmt" type="number" step="0.01" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Post to Job Ledger</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Job</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-subs">
+        <div class="card">
+          <h3>1099 Subcontractor Payout Tracker ($600 IRS Threshold)</h3>
+          <form onsubmit="addSub(event)" class="form-grid">
+            <div class="field"><label>Subcontractor Name *</label><input id="sbName" required></div>
+            <div class="field"><label>Trade</label><input id="sbTrade" placeholder="Plumbing / Electrical"></div>
+            <div class="field"><label>Amount Paid YTD ($)</label><input id="sbPaid" type="number" step="0.01" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Add 1099 Payout</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Subcontractor</th><th>Trade</th><th>Total Paid YTD</th><th>1099-NEC Alert</th></tr></thead><tbody id="subBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="card">
+          <h3>Local Offline Storage &amp; BuildCost Excel Sync</h3>
+          <p style="color:var(--muted);">No monthly subscriptions. Export CSV into <code>BuildCost-2027-Pro-Excel.xlsx</code> or download local JSON backups anytime.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="downloadJSON()">Download JSON Backup</button>
+            <button type="button" class="btn" onclick="exportJobsCSV()">Export Jobs CSV</button>
+            <button type="button" class="btn" style="color:var(--red);" onclick="resetAll()">Reset Workspace</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-bar">
+  <button type="button" class="active" data-view="quotes" onclick="switchView('quotes')">Quotes</button>
+  <button type="button" data-view="costs" onclick="switchView('costs')">Costs</button>
+  <button type="button" data-view="subs" onclick="switchView('subs')">1099 Subs</button>
+  <button type="button" data-view="backup" onclick="switchView('backup')">Backup</button>
+</nav>
+
+<div class="modal-bg" id="setupModal">
+  <div class="modal">
+    <h2 style="margin:0 0 6px;">Welcome to BuildCost 2027 Pro</h2>
+    <p style="color:var(--muted);margin:0 0 14px;">20-Second Contractor Setup (Clean Workspace — Zero Fake Sample Data)</p>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="field"><label>Company / Contractor Name *</label><input id="wizBiz" placeholder="e.g., SummitCraft Remodeling"></div>
+      <div class="field"><label>License # / Payment Handle (Zelle/Bank)</label><input id="wizPay" placeholder="Lic #48921 • Zelle: pay@summitcraft.com"></div>
+    </div>
+    <button type="button" class="btn btn-primary" style="margin-top:16px;width:100%;" onclick="finishSetup()">Launch Job Costing App</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="printModal">
+  <div class="modal" style="max-width:700px;">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong>Client Estimate &amp; Deposit Summary</strong>
+      <div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" onclick="printQuote()">Print / Save PDF</button><button type="button" class="btn" onclick="document.getElementById('printModal').classList.remove('open')">Close</button></div>
+    </div>
+    <div id="printBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const IS_DEMO_BUILD = true;
+const DB_NAME = "BuildCost2027_DemoDB";
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function demoBlocked(f){ if(!IS_DEMO_BUILD)return false; alert(f+" is locked in the Free Preview Demo.\n\nPurchase BuildCost 2027 Pro at BizPulseSystems on Etsy to unlock permanent saving, Excel CSV & printable PDFs!"); return true; }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("show"),2400); }
+
+function emptyState(){ return {setupComplete:false,bizName:"My Contracting Co",payNote:"",jobs:[],expenses:[],subs:[],dark:false}; }
+function demoState(){
+  return {
+    setupComplete:true, bizName:"SummitCraft Remodeling", payNote:"Lic #48921 • Zelle: pay@summitcraft.example", dark:false,
+    jobs:[
+      {id:1,job:"Oakridge Kitchen Remodel",client:"David Mercer",phone:"15125550171",bid:29950,costBudget:17400,actualCost:15900,deposit:8550},
+      {id:2,job:"Cedar Park Master Bath",client:"Rachel Kim",phone:"15125550245",bid:17120,costBudget:9800,actualCost:10250,deposit:5000},
+      {id:3,job:"Elm St Composite Deck",client:"Mark Thompson",phone:"15125550318",bid:11800,costBudget:6900,actualCost:4950,deposit:3500}
+    ],
+    expenses:[
+      {date:"2027-01-12",job:"Oakridge Kitchen Remodel",type:"cost",desc:"Home Depot Cabinetry & Trim",amt:8150},
+      {date:"2027-01-22",job:"Oakridge Kitchen Remodel",type:"co",desc:"Approved CO-01 LED & Island Outlets",amt:1450},
+      {date:"2027-02-05",job:"Cedar Park Master Bath",type:"cost",desc:"Tile & Rough Plumbing Sub",amt:4800}
+    ],
+    subs:[{name:"Apex Tile & Plumbing",trade:"Plumbing",paid:4800},{name:"StoneWorks Counter",trade:"Stone",paid:3650}]
+  };
+}
+let state = emptyState();
+function saveState(){ if(IS_DEMO_BUILD)return; try{localStorage.setItem(DB_NAME, JSON.stringify(state));}catch(e){} }
+function loadState(){
+  if(IS_DEMO_BUILD){ state=demoState(); return; }
+  try{ const raw=localStorage.getItem(DB_NAME); if(raw) state=JSON.parse(raw); }catch(e){}
+}
+
+window.switchView = v => {
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+};
+window.toggleTheme = () => { state.dark=!state.dark; document.body.classList.toggle("dark",state.dark); saveState(); };
+window.finishSetup = () => {
+  const b = document.getElementById("wizBiz").value.trim(); if(!b){ toast("Enter business name"); return; }
+  state.bizName=b; state.payNote=document.getElementById("wizPay").value.trim();
+  state.setupComplete=true; saveState(); document.getElementById("setupModal").classList.remove("open"); renderAll();
+};
+window.addQuote = e => {
+  e.preventDefault();
+  const cost = Number(document.getElementById("qCost").value), mk = Number(document.getElementById("qMarkup").value);
+  const bid = Math.round(cost*(1+mk/100)*100)/100;
+  state.jobs.unshift({id:Date.now(),job:document.getElementById("qJob").value.trim(),client:document.getElementById("qClient").value.trim(),phone:document.getElementById("qPhone").value.replace(/[^0-9]/g,""),bid,costBudget:cost,actualCost:0,deposit:Number(document.getElementById("qDep").value||0)});
+  e.target.reset(); saveState(); renderAll(); toast("Job estimate created");
+};
+window.addExpense = e => {
+  e.preventDefault();
+  const jnm = document.getElementById("exJob").value, tp = document.getElementById("exType").value, amt = Number(document.getElementById("exAmt").value);
+  const jb = state.jobs.find(x=>x.job===jnm);
+  if(jb){ if(tp==="cost") jb.actualCost += amt; else jb.bid += amt; }
+  state.expenses.unshift({date:new Date().toISOString().slice(0,10),job:jnm,type:tp,desc:document.getElementById("exDesc").value.trim(),amt});
+  e.target.reset(); saveState(); renderAll(); toast("Posted to job ledger");
+};
+window.addSub = e => {
+  e.preventDefault();
+  state.subs.unshift({name:document.getElementById("sbName").value.trim(),trade:document.getElementById("sbTrade").value.trim()||"Subcontractor",paid:Number(document.getElementById("sbPaid").value)});
+  e.target.reset(); saveState(); renderAll(); toast("1099 payout logged");
+};
+window.sendQuoteWhatsApp = id => {
+  const j = state.jobs.find(x=>x.id===id); if(!j)return;
+  const bal = Math.max(0, j.bid - j.deposit);
+  const txt = encodeURIComponent(`Hi ${j.client}, here is your estimate from *${state.bizName}* for *${j.job}*:\nTotal Contract Quote: ${fmt(j.bid)}\nDeposit to Schedule: ${fmt(j.deposit)}\nBalance on Completion: ${fmt(bal)}\n${state.payNote}`);
+  window.open(j.phone ? `https://wa.me/${j.phone}?text=${txt}` : `https://wa.me/?text=${txt}`, "_blank", "noopener");
+};
+window.openQuoteModal = id => {
+  const j = state.jobs.find(x=>x.id===id); if(!j)return;
+  document.getElementById("printBody").innerHTML = `<div style="border:2px solid #0F172A;padding:24px;border-radius:10px;background:#fff;color:#0F172A;">
+    <h2 style="margin:0;">${esc(state.bizName)}</h2><p style="margin:4px 0 14px;color:#475569;">${esc(state.payNote)}</p>
+    <p><strong>Client:</strong> ${esc(j.client)} &bull; <strong>Project:</strong> ${esc(j.job)}</p>
+    <p><strong>Total Quote:</strong> ${fmt(j.bid)} &bull; <strong>Deposit:</strong> ${fmt(j.deposit)} &bull; <strong>Balance:</strong> ${fmt(j.bid-j.deposit)}</p>
+    ${IS_DEMO_BUILD ? '<p style="color:#DC2626;font-weight:700;">DEMO PREVIEW ONLY — Full Printable PDF Included With Etsy Purchase</p>' : ''}
+  </div>`;
+  document.getElementById("printModal").classList.add("open");
+};
+window.printQuote = () => { if(demoBlocked("Print Quote PDF"))return; window.print(); };
+window.exportJobsCSV = () => {
+  if(demoBlocked("CSV Export"))return;
+  const rows = [["Job","Client","QuoteBid","EstCost","ActualCost","Profit"], ...state.jobs.map(j=>[j.job,j.client,j.bid,j.costBudget,j.actualCost,(j.bid-j.actualCost).toFixed(2)])];
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="BuildCost-Jobs.csv"; a.click();
+};
+window.downloadJSON = () => {
+  if(demoBlocked("JSON Backup"))return;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="BuildCost-Backup.json"; a.click();
+};
+window.resetAll = () => { if(demoBlocked("Reset"))return; localStorage.removeItem(DB_NAME); state=emptyState(); renderAll(); document.getElementById("setupModal").classList.add("open"); };
+
+window.renderAll = () => {
+  document.getElementById("sideBiz").textContent = state.bizName;
+  const totBid = state.jobs.reduce((s,j)=>s+Number(j.bid),0), totAct = state.jobs.reduce((s,j)=>s+Number(j.actualCost),0);
+  const over = state.jobs.filter(j=>j.actualCost>j.costBudget).length;
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi"><small>Active Quotes &amp; Jobs</small><strong>${fmt(totBid)}</strong><span>${state.jobs.length} active projects</span></div>
+    <div class="kpi"><small>Actual Job Costs</small><strong>${fmt(totAct)}</strong><span>Materials + Labor + Subs</span></div>
+    <div class="kpi"><small>Net Project Profit</small><strong style="color:var(--green)">${fmt(totBid-totAct)}</strong><span>${totBid>0?(((totBid-totAct)/totBid)*100).toFixed(1):"0.0"}% margin</span></div>
+    <div class="kpi"><small>Over-Budget Alerts</small><strong style="color:${over?'var(--red)':'var(--green)'}">${over} Jobs</strong><span>Exceeded est. cost</span></div>`;
+  document.getElementById("exJob").innerHTML = state.jobs.map(j=>`<option>${esc(j.job)}</option>`).join("");
+  document.getElementById("jobsBody").innerHTML = state.jobs.length ? state.jobs.map(j=>{
+    const ov = j.actualCost > j.costBudget;
+    return `<tr><td><strong>${esc(j.job)}</strong></td><td>${esc(j.client)}</td><td>${fmt(j.bid)}</td><td>${fmt(j.costBudget)}</td><td>${fmt(j.actualCost)}</td><td><strong>${fmt(j.bid-j.actualCost)}</strong></td><td><span class="badge ${ov?'b-red':'b-ok'}">${ov?'OVER BUDGET':'ON BUDGET'}</span></td>
+    <td><button type="button" class="btn btn-sm btn-wa" onclick="sendQuoteWhatsApp(${j.id})">WhatsApp Quote</button> <button type="button" class="btn btn-sm" onclick="openQuoteModal(${j.id})">PDF</button></td></tr>`;
+  }).join("") : `<tr><td colspan="8" style="color:var(--muted);">No jobs yet — add your first estimate above!</td></tr>`;
+  document.getElementById("expBody").innerHTML = state.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.job)}</td><td>${x.type==='co'?'Change Order (+)':'Job Cost (-)'}</td><td>${esc(x.desc)}</td><td>${fmt(x.amt)}</td></tr>`).join("") || `<tr><td colspan="5" style="color:var(--muted);">No cost logs yet.</td></tr>`;
+  document.getElementById("subBody").innerHTML = state.subs.map(s=>`<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.trade)}</td><td>${fmt(s.paid)}</td><td><span class="badge ${s.paid>=600?'b-red':'b-ok'}">${s.paid>=600?'1099 REQUIRED':'UNDER $600'}</span></td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted);">No subcontractors yet.</td></tr>`;
+};
+
+loadState();
+document.body.classList.toggle("dark", Boolean(state.dark));
+if(IS_DEMO_BUILD) document.getElementById("demoBanner").classList.add("show");
+if(!IS_DEMO_BUILD && !state.setupComplete) document.getElementById("setupModal").classList.add("open");
+renderAll();
+</script></body></html>

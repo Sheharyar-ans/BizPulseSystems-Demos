@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>StockBar 2027 Pro — Offline Bar &amp; Kitchen Inventory Counter | BizPulseSystems</title>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --text:#0F172A; --muted:#475569; --border:#CBD5E1;
+    --sidebar:#0F172A; --accent:#EA580C; --accent-2:#7C2D12; --green:#059669; --green-bg:#ECFDF5;
+    --red:#DC2626; --red-bg:#FEF2F2; --blue:#1D4ED8; --blue-bg:#EFF6FF; --shadow:0 6px 20px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg:#0B1120; --surface:#111827; --surface-2:#1F2937; --text:#F8FAFC; --muted:#94A3B8; --border:#334155;
+    --green-bg:rgba(16,185,129,0.16); --red-bg:rgba(239,68,68,0.16); --blue-bg:rgba(59,130,246,0.16); --shadow:0 6px 22px rgba(0,0,0,0.4);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:14px; line-height:1.45; }
+  button, input, select { font-family:inherit; font-size:inherit; }
+  button { cursor:pointer; }
+  .shell { display:grid; grid-template-columns:255px 1fr; min-height:100vh; }
+  .sidebar { background:var(--sidebar); color:#E2E8F0; padding:18px 14px; display:flex; flex-direction:column; gap:14px; position:sticky; top:0; height:100vh; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+  .brand h1 { margin:0; font-size:15px; color:#fff; }
+  .brand small { font-size:11px; color:#94A3B8; display:block; }
+  .nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+  .nav button { border:0; background:transparent; color:#CBD5E1; padding:10px 12px; border-radius:9px; text-align:left; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .nav button.active { background:var(--accent); color:#fff; }
+  .main { min-width:0; display:flex; flex-direction:column; padding-bottom:66px; }
+  .topbar { background:var(--surface); border-bottom:1px solid var(--border); padding:12px 22px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; position:sticky; top:0; z-index:20; }
+  .topbar h2 { margin:0; font-size:17px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:7px 12px; border-radius:8px; font-weight:600; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+  .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn-wa { background:#16A34A; color:#fff; border-color:#16A34A; }
+  .btn-sm { padding:5px 9px; font-size:12px; }
+  .banner { background:var(--blue-bg); color:var(--blue); padding:10px 22px; display:none; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--border); font-size:13px; }
+  .banner.show { display:flex; }
+  .wrap { padding:20px 22px; max-width:1320px; width:100%; margin:0 auto; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:13px; margin-bottom:16px; }
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px; box-shadow:var(--shadow); border-top:4px solid var(--accent); }
+  .kpi small { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; display:block; }
+  .kpi strong { font-size:22px; display:block; margin:4px 0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:var(--shadow); margin-bottom:16px; }
+  .card h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+  .field label { display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+  .field input, .field select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { background:var(--surface-2); text-align:left; padding:9px 10px; font-size:11.5px; text-transform:uppercase; color:var(--muted); }
+  td { padding:9px 10px; border-top:1px solid var(--border); }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
+  .b-red { background:var(--red-bg); color:var(--red); }
+  .b-ok { background:var(--green-bg); color:var(--green); }
+  .view { display:none; } .view.active { display:block; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.68); display:none; place-items:center; z-index:90; padding:16px; }
+  .modal-bg.open { display:grid; }
+  .modal { background:var(--surface); color:var(--text); border-radius:16px; max-width:560px; width:100%; padding:24px; max-height:90vh; overflow-y:auto; }
+  .mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); z-index:40; justify-content:space-around; padding:6px 4px; }
+  .mobile-bar button { border:0; background:transparent; color:var(--muted); font-size:11px; font-weight:700; padding:6px 8px; border-radius:8px; }
+  .mobile-bar button.active { color:var(--accent); }
+  .toast { position:fixed; bottom:74px; right:20px; background:#0F172A; color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; display:none; z-index:99; }
+  .toast.show { display:block; }
+  @media (max-width:860px) { .shell { grid-template-columns:1fr; } .sidebar { display:none; } .mobile-bar { display:flex; } }
+  @media print { .sidebar, .topbar, .banner, .mobile-bar, .no-print { display:none !important; } .shell { display:block; } body { background:#fff; color:#000; } }
+</style></head><body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">SB</div><div><h1 id="sideBiz">StockBar 2027</h1><small>by BizPulseSystems &bull; Offline OS</small></div></div>
+    <div class="nav">
+      <button type="button" class="active" data-view="dash" onclick="switchView('dash')">&#9635; Stock &amp; Par Alerts</button>
+      <button type="button" data-view="recipes" onclick="switchView('recipes')">&#9733; Pour &amp; Plate Costing</button>
+      <button type="button" data-view="waste" onclick="switchView('waste')">&#9888; Waste &amp; Shrinkage</button>
+      <button type="button" data-view="backup" onclick="switchView('backup')">&#9881; PC Backup &amp; Export</button>
+    </div>
+    <div style="font-size:11px;color:#94A3B8;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">100% Offline IndexedDB Vault<br>Pair w/ StockBar-2027-Pro-Excel.xlsx</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2 id="topTitle">Walk-In &amp; Bar Par Counter</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="btnThemeToggle" onclick="toggleTheme()">&#9790; Theme</button>
+        <button type="button" class="btn btn-wa" onclick="sendLowStockWhatsApp()">&#9993; Send Order on WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="exportStockCSV()">Export CSV to Excel</button>
+      </div>
+    </header>
+    <div class="banner" id="demoBanner">
+      <div><strong>FREE SANDBOX PREVIEW:</strong> Tap +/- or Tenths to test Par Alerts. <strong>CSV/JSON Exports &amp; Permanent Save are locked.</strong></div>
+      <a class="btn btn-primary btn-sm" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Get Full Offline Bundle on Etsy &rarr;</a>
+    </div>
+    <div class="wrap">
+      <section class="view active" id="view-dash">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <h3><span>Add Inventory Item / Open Bottle Par</span>
+            <select id="locFilter" onchange="renderAll()" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);">
+              <option value="all">All Storage Locations</option><option>Front Bar</option><option>Bar Back / Cellar</option><option>Walk-In Cooler</option><option>Dry Pantry</option><option>Freezer</option>
+            </select>
+          </h3>
+          <form onsubmit="addItem(event)" class="form-grid">
+            <div class="field"><label>Item / Bottle Name *</label><input id="itName" placeholder="e.g., Casamigos Blanco 750ml" required></div>
+            <div class="field"><label>Location</label><select id="itLoc"><option>Front Bar</option><option>Bar Back / Cellar</option><option>Walk-In Cooler</option><option>Dry Pantry</option><option>Freezer</option></select></div>
+            <div class="field"><label>Supplier / Rep</label><input id="itSup" placeholder="e.g., Southern Glazer / Sysco"></div>
+            <div class="field"><label>Par Level</label><input id="itPar" type="number" step="0.1" value="6" required></div>
+            <div class="field"><label>Current Count (incl. .1-.9 tenth)</label><input id="itQty" type="number" step="0.1" value="3.4" required></div>
+            <div class="field"><label>Unit Cost ($)</label><input id="itCost" type="number" step="0.01" value="34.50" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Add Stock Item</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Live Par Count Sheet <span style="font-size:12px;color:var(--muted);">Tap -0.1 / +0.1 for bar bottles or -1 / +1 for cases</span></h3>
+          <div class="table-wrap"><table><thead><tr><th>Item</th><th>Location</th><th>Supplier</th><th>Par</th><th>Count</th><th>Value</th><th>Status</th><th>Quick Count</th></tr></thead><tbody id="stockBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-recipes">
+        <div class="card">
+          <h3>Signature Cocktail &amp; Menu Plate Cost Calculator</h3>
+          <form onsubmit="addRecipe(event)" class="form-grid">
+            <div class="field"><label>Menu / Drink Name *</label><input id="rcName" placeholder="e.g., Spicy Margarita" required></div>
+            <div class="field"><label>Ingredient Cost ($)</label><input id="rcCost" type="number" step="0.01" required></div>
+            <div class="field"><label>Menu Sell Price ($)</label><input id="rcPrice" type="number" step="0.01" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Save Recipe Margin</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Dish / Cocktail</th><th>Cost</th><th>Menu Price</th><th>Cost %</th><th>Gross Profit</th><th>Health</th></tr></thead><tbody id="recipeBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-waste">
+        <div class="card">
+          <h3>Log Waste, Breakage &amp; Spoilage</h3>
+          <form onsubmit="addWaste(event)" class="form-grid">
+            <div class="field"><label>Item Lost *</label><input id="wsItem" required></div>
+            <div class="field"><label>Reason</label><input id="wsReason" placeholder="Expired, dropped bottle, overpour"></div>
+            <div class="field"><label>Cost Loss ($)</label><input id="wsCost" type="number" step="0.01" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Log Shrinkage</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Reason</th><th>Loss ($)</th></tr></thead><tbody id="wasteBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="card">
+          <h3>Local Device Database &amp; Excel Sync (100% Private)</h3>
+          <p style="color:var(--muted);">No cloud accounts. Backup JSON to your phone/PC or export CSV directly into <code>StockBar-2027-Pro-Excel.xlsx</code>.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="downloadJSON()">Download JSON Backup</button>
+            <button type="button" class="btn" onclick="exportStockCSV()">Export Par Count CSV</button>
+            <button type="button" class="btn" onclick="window.print()">Print Par Sheet PDF</button>
+            <button type="button" class="btn" style="color:var(--red);" onclick="resetAll()">Reset Workspace</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-bar">
+  <button type="button" class="active" data-view="dash" onclick="switchView('dash')">Stock</button>
+  <button type="button" data-view="recipes" onclick="switchView('recipes')">Recipes</button>
+  <button type="button" data-view="waste" onclick="switchView('waste')">Waste</button>
+  <button type="button" onclick="sendLowStockWhatsApp()">WhatsApp Order</button>
+</nav>
+
+<div class="modal-bg" id="setupModal">
+  <div class="modal">
+    <h2 style="margin:0 0 6px;">Welcome to StockBar 2027 Pro</h2>
+    <p style="color:var(--muted);margin:0 0 14px;">Quick 20-Second Kitchen &amp; Bar Setup (Starts 100% Clean — Zero Fake Clutter)</p>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="field"><label>Restaurant / Bar Name *</label><input id="wizBiz" placeholder="e.g., Ember &amp; Oak Kitchen"></div>
+      <div class="field"><label>Vendor / Manager WhatsApp # (Optional)</label><input id="wizWa" placeholder="e.g., 15125550199"></div>
+    </div>
+    <button type="button" class="btn btn-primary" style="margin-top:16px;width:100%;" onclick="finishSetup()">Launch Inventory Counter</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const IS_DEMO_BUILD = true;
+const DB_NAME = "StockBar2027_DemoDB";
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function demoBlocked(f){ if(!IS_DEMO_BUILD)return false; alert(f+" is locked in the Free Preview Demo.\n\nPurchase StockBar 2027 Pro at BizPulseSystems on Etsy to unlock permanent saving, Excel CSV & full workbooks!"); return true; }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("show"),2400); }
+
+function emptyState(){ return {setupComplete:false,bizName:"My Venue",waPhone:"",items:[],recipes:[],waste:[],dark:false}; }
+function demoState(){
+  return {
+    setupComplete:true, bizName:"Ember & Oak Kitchen", waPhone:"15125550199", dark:false,
+    items:[
+      {id:1,name:"Casamigos Blanco Tequila (750ml)",loc:"Front Bar",sup:"Southern Glazer",par:6,qty:3.4,cost:34.5},
+      {id:2,name:"Tito's Handmade Vodka (1L)",loc:"Front Bar",sup:"Southern Glazer",par:8,qty:9.7,cost:21.0},
+      {id:3,name:"Prime Ribeye 12oz Case",loc:"Walk-In Cooler",sup:"US Foods",par:4,qty:2.0,cost:198.0},
+      {id:4,name:"Woodford Reserve Bourbon",loc:"Bar Back / Cellar",sup:"Breakthru Bev",par:5,qty:2.3,cost:29.0},
+      {id:5,name:"Atlantic Salmon Fillets (lb)",loc:"Walk-In Cooler",sup:"Harbor Seafood",par:25,qty:28.0,cost:11.4}
+    ],
+    recipes:[
+      {name:"Spicy Casamigos Margarita",cost:2.95,price:16.00},
+      {name:"12oz Prime Ribeye Dinner",cost:18.40,price:48.00},
+      {name:"Pan-Seared Salmon",cost:8.20,price:31.00}
+    ],
+    waste:[{date:"2027-01-12",item:"Casamigos Blanco (Bottle)",reason:"Dropped during rush",cost:34.50}]
+  };
+}
+let state = emptyState();
+function saveState(){ if(IS_DEMO_BUILD)return; try{localStorage.setItem(DB_NAME, JSON.stringify(state));}catch(e){} }
+function loadState(){
+  if(IS_DEMO_BUILD){ state=demoState(); return; }
+  try{ const raw=localStorage.getItem(DB_NAME); if(raw) state=JSON.parse(raw); }catch(e){}
+}
+
+window.switchView = v => {
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+};
+window.toggleTheme = () => { state.dark=!state.dark; document.body.classList.toggle("dark",state.dark); saveState(); };
+window.finishSetup = () => {
+  const b = document.getElementById("wizBiz").value.trim();
+  if(!b){ toast("Enter venue name"); return; }
+  state.bizName=b; state.waPhone=document.getElementById("wizWa").value.trim().replace(/[^0-9]/g,"");
+  state.setupComplete=true; saveState(); document.getElementById("setupModal").classList.remove("open"); renderAll();
+};
+window.addItem = e => {
+  e.preventDefault();
+  state.items.unshift({id:Date.now(),name:document.getElementById("itName").value.trim(),loc:document.getElementById("itLoc").value,sup:document.getElementById("itSup").value.trim()||"Vendor",par:Number(document.getElementById("itPar").value),qty:Number(document.getElementById("itQty").value),cost:Number(document.getElementById("itCost").value)});
+  e.target.reset(); saveState(); renderAll(); toast("Stock item saved");
+};
+window.adjQty = (id, delta) => {
+  const it = state.items.find(x=>x.id===id); if(!it)return;
+  it.qty = Math.max(0, Math.round((Number(it.qty)+delta)*10)/10);
+  saveState(); renderAll();
+};
+window.addRecipe = e => {
+  e.preventDefault();
+  state.recipes.unshift({name:document.getElementById("rcName").value.trim(),cost:Number(document.getElementById("rcCost").value),price:Number(document.getElementById("rcPrice").value)});
+  e.target.reset(); saveState(); renderAll(); toast("Recipe cost saved");
+};
+window.addWaste = e => {
+  e.preventDefault();
+  state.waste.unshift({date:new Date().toISOString().slice(0,10),item:document.getElementById("wsItem").value.trim(),reason:document.getElementById("wsReason").value.trim()||"Shrinkage",cost:Number(document.getElementById("wsCost").value)});
+  e.target.reset(); saveState(); renderAll(); toast("Waste entry logged");
+};
+window.sendLowStockWhatsApp = () => {
+  const low = state.items.filter(i=>Number(i.qty)<Number(i.par));
+  const lines = low.length ? low.map(i=>`- ${i.name}: Count ${i.qty} / Par ${i.par} (${i.sup})`).join("\n") : "All items stocked above Par!";
+  const msg = encodeURIComponent(`*${state.bizName} — Low-Stock Reorder List*\n` + lines);
+  const url = state.waPhone ? `https://wa.me/${state.waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  window.open(url, "_blank", "noopener");
+};
+window.exportStockCSV = () => {
+  if(demoBlocked("CSV Export"))return;
+  const rows = [["Item","Location","Supplier","Par","CurrentQty","UnitCost","Value"], ...state.items.map(i=>[i.name,i.loc,i.sup,i.par,i.qty,i.cost,(i.qty*i.cost).toFixed(2)])];
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="StockBar-Par-Count.csv"; a.click();
+};
+window.downloadJSON = () => {
+  if(demoBlocked("JSON Backup"))return;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="StockBar-Backup.json"; a.click();
+};
+window.resetAll = () => { if(demoBlocked("Reset"))return; localStorage.removeItem(DB_NAME); state=emptyState(); renderAll(); document.getElementById("setupModal").classList.add("open"); };
+
+window.renderAll = () => {
+  document.getElementById("sideBiz").textContent = state.bizName;
+  const lf = document.getElementById("locFilter").value;
+  const items = lf==="all" ? state.items : state.items.filter(x=>x.loc===lf);
+  const totVal = items.reduce((s,i)=>s+i.qty*i.cost,0);
+  const below = items.filter(i=>i.qty<i.par).length;
+  const wLoss = state.waste.reduce((s,w)=>s+Number(w.cost||0),0);
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi"><small>Inventory Value</small><strong>${fmt(totVal)}</strong><span>${items.length} SKUs counted</span></div>
+    <div class="kpi"><small>Below Par Alerts</small><strong style="color:${below?'var(--red)':'var(--green)'}">${below} Items</strong><span>Need supplier reorder</span></div>
+    <div class="kpi"><small>Waste &amp; Spoilage</small><strong>${fmt(wLoss)}</strong><span>${state.waste.length} logs recorded</span></div>
+    <div class="kpi"><small>Menu Recipes</small><strong>${state.recipes.length}</strong><span>Cost % &amp; Pour margin</span></div>`;
+  document.getElementById("stockBody").innerHTML = items.length ? items.map(i=>{
+    const low = i.qty < i.par;
+    return `<tr><td><strong>${esc(i.name)}</strong></td><td>${esc(i.loc)}</td><td>${esc(i.sup)}</td><td>${i.par}</td><td><strong>${i.qty}</strong></td><td>${fmt(i.qty*i.cost)}</td><td><span class="badge ${low?'b-red':'b-ok'}">${low?'ORDER NOW':'OK'}</span></td>
+    <td><button type="button" class="btn btn-sm" onclick="adjQty(${i.id},-1)">-1</button> <button type="button" class="btn btn-sm" onclick="adjQty(${i.id},-0.1)">-.1</button> <button type="button" class="btn btn-sm" onclick="adjQty(${i.id},0.1)">+.1</button> <button type="button" class="btn btn-sm" onclick="adjQty(${i.id},1)">+1</button></td></tr>`;
+  }).join("") : `<tr><td colspan="8" style="color:var(--muted);">No items yet — add your first bottle or food item above!</td></tr>`;
+  document.getElementById("recipeBody").innerHTML = state.recipes.map(r=>{
+    const pct = r.price>0?(r.cost/r.price)*100:0;
+    return `<tr><td><strong>${esc(r.name)}</strong></td><td>${fmt(r.cost)}</td><td>${fmt(r.price)}</td><td>${pct.toFixed(1)}%</td><td>${fmt(r.price-r.cost)}</td><td><span class="badge ${pct>32?'b-red':'b-ok'}">${pct>32?'REVIEW':'HEALTHY'}</span></td></tr>`;
+  }).join("") || `<tr><td colspan="6" style="color:var(--muted);">No recipes added yet.</td></tr>`;
+  document.getElementById("wasteBody").innerHTML = state.waste.map(w=>`<tr><td>${esc(w.date)}</td><td>${esc(w.item)}</td><td>${esc(w.reason)}</td><td style="color:var(--red);">-${fmt(w.cost)}</td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted);">No waste logged yet.</td></tr>`;
+};
+
+loadState();
+document.body.classList.toggle("dark", Boolean(state.dark));
+if(IS_DEMO_BUILD) document.getElementById("demoBanner").classList.add("show");
+if(!IS_DEMO_BUILD && !state.setupComplete) document.getElementById("setupModal").classList.add("open");
+renderAll();
+</script></body></html>
