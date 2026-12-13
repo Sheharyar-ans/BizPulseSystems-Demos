@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>FlipLedger 2027 Pro — Offline Thrift Sourcing &amp; eBay ROI App | BizPulseSystems</title>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --text:#0F172A; --muted:#475569; --border:#CBD5E1;
+    --sidebar:#0F172A; --accent:#4F46E5; --accent-2:#312E81; --green:#059669; --green-bg:#ECFDF5;
+    --red:#DC2626; --red-bg:#FEF2F2; --blue:#1D4ED8; --blue-bg:#EFF6FF; --shadow:0 6px 20px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg:#0B1120; --surface:#111827; --surface-2:#1F2937; --text:#F8FAFC; --muted:#94A3B8; --border:#334155;
+    --sidebar:#020617; --green-bg:#064E3B; --red-bg:#7F1D1D; --blue-bg:#1E3A8A;
+  }
+  *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
+  .shell{display:flex;min-height:100vh;}
+  .sidebar{width:255px;background:var(--sidebar);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;}
+  .brand{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:8px;}
+  .brand-badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;}
+  .nav button{width:100%;text-align:left;background:transparent;border:0;color:#CBD5E1;padding:11px 12px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:9px;}
+  .nav button.active,.nav button:hover{background:rgba(79,70,229,0.28);color:#fff;}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .topbar h2{margin:0;font-size:18px;}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn-wa{background:#16A34A;color:#fff;border-color:#16A34A;}
+  .btn-sm{padding:5px 9px;font-size:12px;}
+  .banner{background:#FEF3C7;color:#92400E;padding:10px 24px;font-size:13px;border-bottom:1px solid #FDE68A;display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .banner.show{display:flex;}
+  .wrap{padding:22px 24px 90px;max-width:1280px;width:100%;margin:0 auto;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px;}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:var(--shadow);}
+  .kpi small{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;}
+  .kpi strong{display:block;font-size:24px;margin:6px 0 4px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin-bottom:18px;}
+  .card h3{margin:0 0 14px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:13.5px;}
+  .table-wrap{overflow-x:auto;} table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;padding:10px;background:var(--surface-2);color:var(--muted);font-size:11.5px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+  td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+  .b-ok{background:var(--green-bg);color:var(--green);} .b-red{background:var(--red-bg);color:var(--red);}
+  .verdict{padding:14px 16px;border-radius:10px;margin-top:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .view{display:none;} .view.active{display:block;}
+  .mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:8px 6px;justify-content:space-around;z-index:40;}
+  .mobile-bar button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;}
+  .mobile-bar button.active{color:var(--accent);}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,0.7);display:none;place-items:center;padding:16px;z-index:50;}
+  .modal-bg.open{display:grid;} .modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;max-width:480px;width:100%;padding:24px;}
+  .toast{position:fixed;bottom:74px;right:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:9px;font-weight:600;display:none;z-index:60;}
+  .toast.show{display:block;}
+  @media(max-width:900px){.sidebar{display:none;}.mobile-bar{display:flex;}.wrap{padding:14px 14px 86px;}}
+</style></head><body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">FL</div><div><strong id="sideBiz" style="display:block;font-size:15px;">Apex Finds</strong><small style="color:#94A3B8;">by BizPulseSystems &bull; Offline OS</small></div></div>
+    <div class="nav">
+      <button type="button" class="active" data-view="scout" onclick="switchView('scout')">&#9889; Quick-Flip ROI Scout</button>
+      <button type="button" data-view="inv" onclick="switchView('inv')">&#9635; Inventory &amp; Dead Stock</button>
+      <button type="button" data-view="mileage" onclick="switchView('mileage')">&#9992; Sourcing Mileage Log</button>
+      <button type="button" data-view="backup" onclick="switchView('backup')">&#9881; PC Backup &amp; Excel</button>
+    </div>
+    <div style="margin-top:auto;font-size:11.5px;color:#94A3B8;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+      <div><strong>100% Offline Reseller App</strong></div>
+      <div>Pair w/ FlipLedger-2027-Pro-Excel.xlsx</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2>Mobile Reseller ROI &amp; SKU Inventory</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="btnThemeToggle" onclick="toggleTheme()">&#9790; Theme</button>
+        <button type="button" class="btn btn-wa" onclick="sendLotWhatsApp()">&#9993; Share Deal Lot on WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="exportInventoryCSV()">Export CSV to Excel</button>
+      </div>
+    </header>
+    <div class="banner" id="demoBanner">
+      <div><strong>FREE SANDBOX PREVIEW:</strong> Test Goodwill ROI Calculator &amp; Dead-Stock alerts. <strong>CSV/JSON Exports &amp; Saving are locked.</strong></div>
+      <a class="btn btn-primary btn-sm" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Get Full Excel + App Bundle on Etsy &rarr;</a>
+    </div>
+    <div class="wrap">
+      <section class="view active" id="view-scout">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <h3><span>Thrift &amp; Estate Sale Quick-Flip Profit Calculator</span><span style="font-size:12px;color:var(--muted);">Instant Buy vs Pass decision before checkout</span></h3>
+          <form onsubmit="addQuickFlip(event)" class="form-grid">
+            <div class="field"><label>Item / Brand Name *</label><input id="qfName" placeholder="e.g., Carhartt J97 Jacket" oninput="calcScout()" required></div>
+            <div class="field"><label>Platform</label><select id="qfPlat" onchange="calcScout()"><option value="eBay|13.25">eBay (~13.25%)</option><option value="Poshmark|20">Poshmark (20%)</option><option value="Mercari|10">Mercari (10%)</option><option value="Depop|10">Depop (10%)</option><option value="FB Local|0">FB Local (0%)</option></select></div>
+            <div class="field"><label>Bin / Shelf</label><input id="qfBin" placeholder="Bin A-04"></div>
+            <div class="field"><label>Buy Cost ($)</label><input id="qfBuy" type="number" step="0.01" value="18.00" oninput="calcScout()" required></div>
+            <div class="field"><label>Expected Sale ($)</label><input id="qfSell" type="number" step="0.01" value="95.00" oninput="calcScout()" required></div>
+            <div class="field"><label>Est. Label / Pack ($)</label><input id="qfShip" type="number" step="0.01" value="8.50" oninput="calcScout()" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Buy &amp; Add to SKU Vault</button></div>
+          </form>
+          <div class="verdict b-ok" id="scoutVerdict"></div>
+        </div>
+        <div class="card">
+          <h3>Recent Sourced Inventory <span style="font-size:12px;color:var(--muted);">Click Mark Sold to record net profit immediately</span></h3>
+          <div class="table-wrap"><table><thead><tr><th>SKU / Bin</th><th>Item</th><th>Platform</th><th>COGS ($)</th><th>Target List</th><th>Days Aged</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-inv">
+        <div class="card">
+          <h3><span>Master SKU Inventory &amp; 90-Day Dead Stock Filter</span>
+            <select id="invFilter" onchange="renderAll()" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);">
+              <option value="all">All Inventory SKUs</option><option value="Listed">Active Listed</option><option value="Dead">90+ Day Dead Stock</option><option value="Sold">Sold History</option>
+            </select>
+          </h3>
+          <div class="table-wrap"><table><thead><tr><th>SKU / Bin</th><th>Item</th><th>Platform</th><th>COGS ($)</th><th>List / Sold ($)</th><th>Net Profit</th><th>Days Aged</th><th>Status</th><th>Action</th></tr></thead><tbody id="invBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-mileage">
+        <div class="card">
+          <h3>Sourcing Mileage &amp; IRS Deduction Tracker ($0.70/mile)</h3>
+          <form onsubmit="addMileage(event)" class="form-grid">
+            <div class="field"><label>Route / Store *</label><input id="mlRoute" placeholder="Goodwill + Estate Loop" required></div>
+            <div class="field"><label>Round-Trip Miles</label><input id="mlMiles" type="number" step="0.1" value="24" required></div>
+            <div class="field"><label>Cash Spent ($)</label><input id="mlSpent" type="number" step="0.01" value="45.00"></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Log Mileage Run</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Route</th><th>Miles</th><th>IRS Tax Deduction ($0.70/mi)</th><th>Cash Spent</th></tr></thead><tbody id="mileBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="card">
+          <h3>Local Device Vault &amp; FlipLedger Excel Sync (100% Private)</h3>
+          <p style="color:var(--muted);">No cloud accounts or monthly fees. Export clean CSV directly into <code>FlipLedger-2027-Pro-Excel.xlsx</code> or save private JSON backups.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="downloadJSON()">Download JSON Backup</button>
+            <button type="button" class="btn" onclick="exportInventoryCSV()">Export Inventory CSV</button>
+            <button type="button" class="btn" style="color:var(--red);" onclick="resetAll()">Reset Workspace</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-bar">
+  <button type="button" class="active" data-view="scout" onclick="switchView('scout')">ROI Scout</button>
+  <button type="button" data-view="inv" onclick="switchView('inv')">SKUs</button>
+  <button type="button" data-view="mileage" onclick="switchView('mileage')">Mileage</button>
+  <button type="button" onclick="sendLotWhatsApp()">WhatsApp Lot</button>
+</nav>
+
+<div class="modal-bg" id="setupModal">
+  <div class="modal">
+    <h2 style="margin:0 0 6px;">Welcome to FlipLedger 2027 Pro</h2>
+    <p style="color:var(--muted);margin:0 0 14px;">20-Second Reseller Setup (Starts 100% Clean — Zero Fake Clutter)</p>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="field"><label>Reseller Store Name *</label><input id="wizBiz" placeholder="e.g., Apex Finds Vintage &amp; Tech"></div>
+      <div class="field"><label>Wholesale / Buyer WhatsApp # (Optional)</label><input id="wizWa" placeholder="e.g., 15125550144"></div>
+    </div>
+    <button type="button" class="btn btn-primary" style="margin-top:16px;width:100%;" onclick="finishSetup()">Launch Reseller App</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const IS_DEMO_BUILD = true;
+const DB_NAME = "FlipLedger2027_DemoDB";
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function demoBlocked(f){ if(!IS_DEMO_BUILD)return false; alert(f+" is locked in the Free Preview Demo.\n\nPurchase FlipLedger 2027 Pro at BizPulseSystems on Etsy to unlock permanent saving, Excel CSV & 10-Tab Tax Schedule C Workbooks!"); return true; }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("show"),2400); }
+
+function emptyState(){ return {setupComplete:false,bizName:"My Reseller Shop",waPhone:"",items:[],mileage:[],dark:false}; }
+function demoState(){
+  return {
+    setupComplete:true, bizName:"Apex Finds Vintage & Tech", waPhone:"15125550144", dark:false,
+    items:[
+      {id:101,sku:"FL-101",bin:"Bin A-04",name:"Sony Walkman WM-FX290 Cassette",plat:"eBay",feePct:13.25,cogs:8.50,listPrice:89.00,ship:6.20,days:96,status:"Listed",netProfit:0},
+      {id:102,sku:"FL-102",bin:"Rack B-12",name:"Nike Air Jordan 11 Retro (Size 10.5)",plat:"eBay",feePct:13.25,cogs:32.50,listPrice:165.00,ship:12.80,days:8,status:"Sold",netProfit:97.84},
+      {id:103,sku:"FL-103",bin:"Rack C-01",name:"Carhartt J97 Detroit Blanket Jacket L",plat:"Depop",feePct:10.0,cogs:24.00,listPrice:195.00,ship:11.20,days:14,status:"Sold",netProfit:140.30},
+      {id:104,sku:"FL-106",bin:"Rack C-05",name:"Patagonia Synchilla Snap-T Fleece M",plat:"Poshmark",feePct:20.0,cogs:11.00,listPrice:74.00,ship:0.00,days:118,status:"Listed",netProfit:0},
+      {id:105,sku:"FL-109",bin:"Shelf E-03",name:"Milwaukee M18 Impact Driver Bare",plat:"eBay",feePct:13.25,cogs:38.00,listPrice:118.00,ship:9.60,days:5,status:"Listed",netProfit:0}
+    ],
+    mileage:[
+      {date:"2027-01-05",route:"Goodwill Bins + 2 Estate Sales",miles:34,spent:62.50},
+      {date:"2027-01-18",route:"Saturday Garage Sale Loop",miles:28,spent:35.00}
+    ]
+  };
+}
+let state = emptyState();
+function saveState(){ if(IS_DEMO_BUILD)return; try{localStorage.setItem(DB_NAME, JSON.stringify(state));}catch(e){} }
+function loadState(){ if(IS_DEMO_BUILD){ state=demoState(); return; } try{ const r=localStorage.getItem(DB_NAME); if(r) state=JSON.parse(r); }catch(e){} }
+
+window.switchView = v => {
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+};
+window.toggleTheme = () => { state.dark=!state.dark; document.body.classList.toggle("dark",state.dark); saveState(); };
+window.finishSetup = () => {
+  const b = document.getElementById("wizBiz").value.trim(); if(!b){ toast("Enter shop name"); return; }
+  state.bizName=b; state.waPhone=document.getElementById("wizWa").value.trim().replace(/[^0-9]/g,"");
+  state.setupComplete=true; saveState(); document.getElementById("setupModal").classList.remove("open"); renderAll();
+};
+window.calcScout = () => {
+  const [plat, pctStr] = document.getElementById("qfPlat").value.split("|");
+  const feePct = Number(pctStr), buy = Number(document.getElementById("qfBuy").value||0), sell = Number(document.getElementById("qfSell").value||0), ship = Number(document.getElementById("qfShip").value||0);
+  const fee = sell * (feePct/100);
+  const net = sell - fee - ship - buy;
+  const roi = buy > 0 ? (net / buy)*100 : 0;
+  const box = document.getElementById("scoutVerdict");
+  const good = net >= 15 && roi >= 60;
+  box.className = "verdict " + (good ? "b-ok" : "b-red");
+  box.innerHTML = `<span>${good ? "BUY IT! Strong Quick-Flip Margin" : "CAUTION / LOW MARGIN"} (${esc(plat)} Est. Net Profit: ${fmt(net)} | ${roi.toFixed(0)}% ROI)</span><span>Fee: ${fmt(fee)} &bull; Ship: ${fmt(ship)}</span>`;
+};
+window.addQuickFlip = e => {
+  e.preventDefault();
+  const [plat, pctStr] = document.getElementById("qfPlat").value.split("|");
+  const buy = Number(document.getElementById("qfBuy").value), sell = Number(document.getElementById("qfSell").value), ship = Number(document.getElementById("qfShip").value||0);
+  state.items.unshift({id:Date.now(),sku:"FL-"+(100+state.items.length+1),bin:document.getElementById("qfBin").value.trim()||"Unassigned",name:document.getElementById("qfName").value.trim(),plat,feePct:Number(pctStr),cogs:buy,listPrice:sell,ship,days:0,status:"Listed",netProfit:0});
+  document.getElementById("qfName").value=""; saveState(); renderAll(); calcScout(); toast("Added SKU to inventory");
+};
+window.markSold = id => {
+  const it = state.items.find(x=>x.id===id); if(!it)return;
+  const fee = it.listPrice * (Number(it.feePct||13.25)/100);
+  it.status = "Sold";
+  it.netProfit = Math.round((it.listPrice - fee - Number(it.ship||0) - Number(it.cogs||0))*100)/100;
+  saveState(); renderAll(); toast("Marked SOLD! Profit recorded: "+fmt(it.netProfit));
+};
+window.addMileage = e => {
+  e.preventDefault();
+  state.mileage.unshift({date:new Date().toISOString().slice(0,10),route:document.getElementById("mlRoute").value.trim(),miles:Number(document.getElementById("mlMiles").value),spent:Number(document.getElementById("mlSpent").value||0)});
+  e.target.reset(); saveState(); renderAll(); toast("Mileage run logged");
+};
+window.sendLotWhatsApp = () => {
+  const active = state.items.filter(x=>x.status==="Listed");
+  const lines = active.length ? active.map(x=>`- ${x.name} (${x.sku}) — Asking ${fmt(x.listPrice)}`).join("\n") : "No active listed inventory.";
+  const msg = encodeURIComponent(`*${state.bizName} — Available Reseller Deal List*\n` + lines);
+  window.open(state.waPhone ? `https://wa.me/${state.waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+};
+window.exportInventoryCSV = () => {
+  if(demoBlocked("CSV Export"))return;
+  const rows = [["SKU","Bin","Item","Platform","COGS","ListPrice","DaysAged","Status","NetProfit"], ...state.items.map(i=>[i.sku,i.bin,i.name,i.plat,i.cogs,i.listPrice,i.days,i.status,i.netProfit])];
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="FlipLedger-Inventory.csv"; a.click();
+};
+window.downloadJSON = () => { if(demoBlocked("JSON Backup"))return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="FlipLedger-Backup.json"; a.click(); };
+window.resetAll = () => { if(demoBlocked("Reset"))return; localStorage.removeItem(DB_NAME); state=emptyState(); renderAll(); document.getElementById("setupModal").classList.add("open"); };
+
+window.renderAll = () => {
+  document.getElementById("sideBiz").textContent = state.bizName;
+  const listedCogs = state.items.filter(x=>x.status==="Listed").reduce((s,x)=>s+Number(x.cogs),0);
+  const netProfit = state.items.filter(x=>x.status==="Sold").reduce((s,x)=>s+Number(x.netProfit),0);
+  const dead = state.items.filter(x=>x.status==="Listed" && x.days>=90).length;
+  const dedMiles = state.mileage.reduce((s,m)=>s+Number(m.miles)*0.70,0);
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi"><small>Active Shelf COGS</small><strong>${fmt(listedCogs)}</strong><span>Capital currently listed</span></div>
+    <div class="kpi"><small>Realized Flip Profit</small><strong style="color:var(--green)">${fmt(netProfit)}</strong><span>After fees, ship &amp; COGS</span></div>
+    <div class="kpi"><small>90+ Day Dead Stock</small><strong style="color:${dead?'var(--red)':'var(--green)'}">${dead} SKUs</strong><span>Suggest 25% markdown</span></div>
+    <div class="kpi"><small>Mileage Tax Shield</small><strong>${fmt(dedMiles)}</strong><span>$0.70/mi IRS sourcing rate</span></div>`;
+  const rowHtml = i => {
+    const isDead = i.status==="Listed" && i.days>=90;
+    const badge = i.status==="Sold" ? '<span class="badge b-ok">SOLD</span>' : (isDead ? '<span class="badge b-red">90+ DAYS DEAD</span>' : '<span class="badge b-ok">ACTIVE</span>');
+    return `<tr><td><strong>${esc(i.sku)}</strong><br><small style="color:var(--muted)">${esc(i.bin)}</small></td><td><strong>${esc(i.name)}</strong></td><td>${esc(i.plat)}</td><td>${fmt(i.cogs)}</td><td>${fmt(i.listPrice)}</td><td>${i.days}d</td><td>${badge}</td><td>${i.status==="Listed"?`<button type="button" class="btn btn-sm btn-primary" onclick="markSold(${i.id})">Mark Sold</button>`:fmt(i.netProfit)}</td></tr>`;
+  };
+  document.getElementById("recentBody").innerHTML = state.items.slice(0,6).map(rowHtml).join("") || `<tr><td colspan="8" style="color:var(--muted);">Use Quick-Flip ROI Scout above to log your first find!</td></tr>`;
+  const flt = document.getElementById("invFilter").value;
+  const fItems = state.items.filter(i => flt==="all" ? true : (flt==="Dead" ? (i.status==="Listed"&&i.days>=90) : i.status===flt));
+  document.getElementById("invBody").innerHTML = fItems.map(i=>{
+    const isDead = i.status==="Listed" && i.days>=90;
+    const badge = i.status==="Sold" ? '<span class="badge b-ok">SOLD</span>' : (isDead ? '<span class="badge b-red">DEAD STOCK</span>' : '<span class="badge b-ok">ACTIVE</span>');
+    return `<tr><td><strong>${esc(i.sku)}</strong> (${esc(i.bin)})</td><td>${esc(i.name)}</td><td>${esc(i.plat)}</td><td>${fmt(i.cogs)}</td><td>${fmt(i.listPrice)}</td><td><strong>${i.status==="Sold"?fmt(i.netProfit):"—"}</strong></td><td>${i.days}d</td><td>${badge}</td><td>${i.status==="Listed"?`<button type="button" class="btn btn-sm btn-primary" onclick="markSold(${i.id})">Mark Sold</button>`:"Completed"}</td></tr>`;
+  }).join("") || `<tr><td colspan="9" style="color:var(--muted);">No matching SKUs.</td></tr>`;
+  document.getElementById("mileBody").innerHTML = state.mileage.map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.route)}</td><td>${m.miles} mi</td><td><strong style="color:var(--green)">${fmt(m.miles*0.70)}</strong></td><td>${fmt(m.spent)}</td></tr>`).join("") || `<tr><td colspan="5" style="color:var(--muted);">No mileage runs recorded yet.</td></tr>`;
+};
+
+loadState();
+document.body.classList.toggle("dark", Boolean(state.dark));
+if(IS_DEMO_BUILD) document.getElementById("demoBanner").classList.add("show");
+if(!IS_DEMO_BUILD && !state.setupComplete) document.getElementById("setupModal").classList.add("open");
+calcScout(); renderAll();
+</script></body></html>
