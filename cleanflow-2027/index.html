@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>CleanFlow 2027 Pro — Cleaning Business Quote, Route &amp; WhatsApp App | BizPulseSystems</title>
+<style>
+  :root {
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --text:#0F172A; --muted:#475569; --border:#CBD5E1;
+    --sidebar:#0F172A; --accent:#0F766E; --accent-2:#115E59; --green:#059669; --green-bg:#ECFDF5;
+    --red:#DC2626; --red-bg:#FEF2F2; --amber:#D97706; --amber-bg:#FEF3C7; --shadow:0 6px 20px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg:#0B1120; --surface:#111827; --surface-2:#1F2937; --text:#F8FAFC; --muted:#94A3B8; --border:#334155;
+    --sidebar:#020617; --green-bg:#064E3B; --red-bg:#7F1D1D; --amber-bg:#78350F;
+  }
+  *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
+  .shell{display:flex;min-height:100vh;}
+  .sidebar{width:255px;background:var(--sidebar);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;}
+  .brand{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:8px;}
+  .brand-badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#14B8A6,#0F766E);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;}
+  .nav button{width:100%;text-align:left;background:transparent;border:0;color:#CBD5E1;padding:11px 12px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:9px;}
+  .nav button.active,.nav button:hover{background:rgba(20,184,166,0.28);color:#fff;}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .topbar h2{margin:0;font-size:18px;}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn-wa{background:#16A34A;color:#fff;border-color:#16A34A;}
+  .btn-sm{padding:5px 9px;font-size:12px;}
+  .banner{background:#FEF3C7;color:#92400E;padding:10px 24px;font-size:13px;border-bottom:1px solid #FDE68A;display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .banner.show{display:flex;}
+  .wrap{padding:22px 24px 90px;max-width:1280px;width:100%;margin:0 auto;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px;}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:var(--shadow);}
+  .kpi small{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;}
+  .kpi strong{display:block;font-size:24px;margin:6px 0 4px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin-bottom:18px;}
+  .card h3{margin:0 0 14px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:13.5px;}
+  .table-wrap{overflow-x:auto;} table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;padding:10px;background:var(--surface-2);color:var(--muted);font-size:11.5px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+  td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+  .b-ok{background:var(--green-bg);color:var(--green);} .b-warn{background:var(--amber-bg);color:var(--amber);} .b-red{background:var(--red-bg);color:var(--red);}
+  .preview-box{background:var(--surface-2);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-weight:700;}
+  .view{display:none;} .view.active{display:block;}
+  .mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:8px 6px;justify-content:space-around;z-index:40;}
+  .mobile-bar button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;}
+  .mobile-bar button.active{color:var(--accent);}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,0.7);display:none;place-items:center;padding:16px;z-index:50;}
+  .modal-bg.open{display:grid;} .modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;max-width:480px;width:100%;padding:24px;}
+  .toast{position:fixed;bottom:74px;right:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:9px;font-weight:600;display:none;z-index:60;}
+  .toast.show{display:block;}
+  @media(max-width:900px){.sidebar{display:none;}.mobile-bar{display:flex;}.wrap{padding:14px 14px 86px;}}
+  @media print{.sidebar,.topbar,.banner,.mobile-bar,.no-print{display:none!important;}.modal-bg{position:static;background:#fff;padding:0;}.modal{border:0;box-shadow:none;max-width:100%;}}
+</style></head><body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">CF</div><div><strong id="sideBiz" style="display:block;font-size:15px;">SparkleNest Cleaning</strong><small style="color:#94A3B8;">by BizPulseSystems &bull; Offline OS</small></div></div>
+    <div class="nav">
+      <button type="button" class="active" data-view="quotes" onclick="switchView('quotes')">&#9998; Walk-Through Quotes</button>
+      <button type="button" data-view="jobs" onclick="switchView('jobs')">&#9635; Jobs &amp; Partial Pay</button>
+      <button type="button" data-view="crew" onclick="switchView('crew')">&#9786; Cleaners &amp; 1099s</button>
+      <button type="button" data-view="backup" onclick="switchView('backup')">&#9881; PC Backup &amp; Excel</button>
+    </div>
+    <div style="margin-top:auto;font-size:11.5px;color:#94A3B8;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+      <div><strong>100% Offline Field App</strong></div>
+      <div>Pair w/ CleanFlow-2027-Pro-Excel.xlsx</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2>Cleaning Quotes, Routes &amp; WhatsApp Booking</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="btnThemeToggle" onclick="toggleTheme()">&#9790; Theme</button>
+        <button type="button" class="btn btn-primary" onclick="exportJobsCSV()">Export CSV to Excel</button>
+      </div>
+    </header>
+    <div class="banner" id="demoBanner">
+      <div><strong>FREE SANDBOX PREVIEW:</strong> Build a Quote or click <strong>WhatsApp Quote</strong> to test. <strong>CSV/JSON Exports &amp; Saving are locked.</strong></div>
+      <a class="btn btn-primary btn-sm" href="https://www.etsy.com/shop/BizPulseSystems" target="_blank" rel="noopener">Get Full Excel + App Bundle on Etsy &rarr;</a>
+    </div>
+    <div class="wrap">
+      <section class="view active" id="view-quotes">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <h3><span>On-Site Home Walkthrough Quote Builder</span><span style="font-size:12px;color:var(--muted);">Instant quote price protecting 35% profit margin</span></h3>
+          <form onsubmit="addCleaningQuote(event)" class="form-grid">
+            <div class="field"><label>Client / Host Name *</label><input id="cqName" placeholder="e.g., Amanda Hayes" required></div>
+            <div class="field"><label>Client WhatsApp #</label><input id="cqPhone" placeholder="e.g., 15125550112"></div>
+            <div class="field"><label>Service Type</label><select id="cqSvc" onchange="calcClean()"><option value="Standard Recurring|1.0">Standard Recurring</option><option value="Deep Clean|1.45">Deep Clean (+45%)</option><option value="Move-In / Out|1.75">Move-In / Out (+75%)</option><option value="Airbnb Turnover|1.15">Airbnb Turnover</option></select></div>
+            <div class="field"><label>Bedrooms</label><input id="cqBeds" type="number" value="3" min="1" oninput="calcClean()" required></div>
+            <div class="field"><label>Bathrooms</label><input id="cqBaths" type="number" step="0.5" value="2" min="1" oninput="calcClean()" required></div>
+            <div class="field"><label>Add-Ons (Oven/Fridge/Win)</label><input id="cqAdd" type="number" value="30" step="5" oninput="calcClean()"></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Save Quote &amp; Job</button></div>
+          </form>
+          <div class="preview-box" id="quotePreview"></div>
+        </div>
+        <div class="card">
+          <h3>Upcoming Cleans &amp; 1-Tap WhatsApp Client Reminders</h3>
+          <div class="table-wrap"><table><thead><tr><th>Client</th><th>Service</th><th>Size</th><th>Quoted</th><th>Paid</th><th>Balance</th><th>Status</th><th>WhatsApp / PDF</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-jobs">
+        <div class="card">
+          <h3>Record Partial Payment / Deposit Update</h3>
+          <div class="table-wrap"><table><thead><tr><th>Client</th><th>Service</th><th>Quoted ($)</th><th>Paid ($)</th><th>Balance Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="jobsBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-crew">
+        <div class="card">
+          <h3>Independent Cleaner Payouts &amp; 1099-NEC Tracker ($600 Alert)</h3>
+          <form onsubmit="addCleaner(event)" class="form-grid">
+            <div class="field"><label>Cleaner Name *</label><input id="clName" required></div>
+            <div class="field"><label>Pay Model</label><input id="clRole" placeholder="Commission / Hourly"></div>
+            <div class="field"><label>Paid YTD ($)</label><input id="clPaid" type="number" step="0.01" required></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">Log Cleaner Payout</button></div>
+          </form>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Cleaner</th><th>Pay Model</th><th>Total Paid YTD</th><th>1099-NEC Status</th></tr></thead><tbody id="crewBody"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="card">
+          <h3>Local Device Vault &amp; CleanFlow Excel Sync (100% Private)</h3>
+          <p style="color:var(--muted);">No monthly booking software fees. Export CSV right into <code>CleanFlow-2027-Pro-Excel.xlsx</code> or save private JSON backups locally.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="downloadJSON()">Download JSON Backup</button>
+            <button type="button" class="btn" onclick="exportJobsCSV()">Export Jobs CSV</button>
+            <button type="button" class="btn" style="color:var(--red);" onclick="resetAll()">Reset Workspace</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-bar">
+  <button type="button" class="active" data-view="quotes" onclick="switchView('quotes')">Quotes</button>
+  <button type="button" data-view="jobs" onclick="switchView('jobs')">Jobs &amp; Pay</button>
+  <button type="button" data-view="crew" onclick="switchView('crew')">1099 Crew</button>
+  <button type="button" data-view="backup" onclick="switchView('backup')">Backup</button>
+</nav>
+
+<div class="modal-bg" id="setupModal">
+  <div class="modal">
+    <h2 style="margin:0 0 6px;">Welcome to CleanFlow 2027 Pro</h2>
+    <p style="color:var(--muted);margin:0 0 14px;">20-Second Cleaning Business Setup (Clean Vault — Zero Fake Data)</p>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="field"><label>Cleaning Business Name *</label><input id="wizBiz" placeholder="e.g., SparkleNest Cleaning Co."></div>
+      <div class="field"><label>Zelle / Venmo / Payment Note</label><input id="wizPay" placeholder="Zelle: pay@sparklenest.example"></div>
+    </div>
+    <button type="button" class="btn btn-primary" style="margin-top:16px;width:100%;" onclick="finishSetup()">Launch Cleaning OS</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="invModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong>Printable Cleaning Service Invoice</strong>
+      <div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" onclick="printInv()">Print / Save PDF</button><button type="button" class="btn" onclick="document.getElementById('invModal').classList.remove('open')">Close</button></div>
+    </div>
+    <div id="invBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const IS_DEMO_BUILD = true;
+const DB_NAME = "CleanFlow2027_DemoDB";
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function demoBlocked(f){ if(!IS_DEMO_BUILD)return false; alert(f+" is locked in the Free Preview Demo.\n\nPurchase CleanFlow 2027 Pro at BizPulseSystems on Etsy to unlock permanent saving, Excel CSV & Printable PDF Invoices!"); return true; }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("show"),2400); }
+
+function emptyState(){ return {setupComplete:false,bizName:"My Cleaning Co",payNote:"",jobs:[],crew:[],dark:false}; }
+function demoState(){
+  return {
+    setupComplete:true, bizName:"SparkleNest Cleaning Co.", payNote:"Zelle: pay@sparklenest.example", dark:false,
+    jobs:[
+      {id:1,name:"Amanda Hayes",phone:"15125550112",svc:"Standard Recurring",size:"4bd / 3ba",quote:215.00,paid:215.00},
+      {id:2,name:"Oak Street Loft (Airbnb)",phone:"15125550148",svc:"Airbnb Turnover",size:"2bd / 2ba",quote:165.00,paid:165.00},
+      {id:3,name:"Riverfront Dental Clinic",phone:"15125550175",svc:"Commercial Office",size:"Commercial",quote:340.00,paid:170.00},
+      {id:4,name:"Rachel Greenwald",phone:"15125550164",svc:"Move-In / Out",size:"4bd / 3ba",quote:425.00,paid:0.00}
+    ],
+    crew:[{name:"Maria Garcia",role:"Commission",paid:1050.00},{name:"Elena Ruiz",role:"Hourly",paid:410.00}]
+  };
+}
+let state = emptyState();
+function saveState(){ if(IS_DEMO_BUILD)return; try{localStorage.setItem(DB_NAME, JSON.stringify(state));}catch(e){} }
+function loadState(){ if(IS_DEMO_BUILD){ state=demoState(); return; } try{ const r=localStorage.getItem(DB_NAME); if(r) state=JSON.parse(r); }catch(e){} }
+
+window.switchView = v => {
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+};
+window.toggleTheme = () => { state.dark=!state.dark; document.body.classList.toggle("dark",state.dark); saveState(); };
+window.finishSetup = () => {
+  const b = document.getElementById("wizBiz").value.trim(); if(!b){ toast("Enter business name"); return; }
+  state.bizName=b; state.payNote=document.getElementById("wizPay").value.trim();
+  state.setupComplete=true; saveState(); document.getElementById("setupModal").classList.remove("open"); renderAll();
+};
+window.calcClean = () => {
+  const [svc, multStr] = document.getElementById("cqSvc").value.split("|");
+  const mult = Number(multStr), beds = Number(document.getElementById("cqBeds").value||1), baths = Number(document.getElementById("cqBaths").value||1), add = Number(document.getElementById("cqAdd").value||0);
+  const price = Math.round(((75 + beds*28 + baths*32) * mult + add));
+  document.getElementById("quotePreview").innerHTML = `<span>Suggested ${esc(svc)} Quote: <strong style="color:var(--accent);font-size:18px;">${fmt(price)}</strong></span><span style="font-size:12.5px;color:var(--muted);">Est. Net Profit (35% margin): ${fmt(price*0.35)}</span>`;
+  return price;
+};
+window.addCleaningQuote = e => {
+  e.preventDefault();
+  const [svc] = document.getElementById("cqSvc").value.split("|");
+  const price = calcClean();
+  state.jobs.unshift({id:Date.now(),name:document.getElementById("cqName").value.trim(),phone:document.getElementById("cqPhone").value.replace(/[^0-9]/g,""),svc,size:`${document.getElementById("cqBeds").value}bd / ${document.getElementById("cqBaths").value}ba`,quote:price,paid:0});
+  document.getElementById("cqName").value=""; saveState(); renderAll(); toast("Quote & job saved!");
+};
+window.markPaidFull = id => {
+  const j = state.jobs.find(x=>x.id===id); if(!j)return;
+  j.paid = j.quote; saveState(); renderAll(); toast("Marked PAID in full");
+};
+window.addCleaner = e => {
+  e.preventDefault();
+  state.crew.unshift({name:document.getElementById("clName").value.trim(),role:document.getElementById("clRole").value.trim()||"Contractor",paid:Number(document.getElementById("clPaid").value)});
+  e.target.reset(); saveState(); renderAll(); toast("Cleaner payout logged");
+};
+window.sendCleanWhatsApp = id => {
+  const j = state.jobs.find(x=>x.id===id); if(!j)return;
+  const bal = Math.max(0, j.quote - j.paid);
+  const msg = encodeURIComponent(`Hi ${j.name}, here is your cleaning quote / reminder from *${state.bizName}*:\nService: ${j.svc} (${j.size})\nTotal Quote: ${fmt(j.quote)}\nBalance Due: ${fmt(bal)}\n${state.payNote}`);
+  window.open(j.phone ? `https://wa.me/${j.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+};
+window.openInv = id => {
+  const j = state.jobs.find(x=>x.id===id); if(!j)return;
+  document.getElementById("invBody").innerHTML = `<div style="border:2px solid #0F172A;padding:24px;border-radius:10px;background:#fff;color:#0F172A;">
+    <h2 style="margin:0;">${esc(state.bizName)}</h2><p style="margin:4px 0 14px;color:#475569;">${esc(state.payNote)}</p>
+    <p><strong>Client:</strong> ${esc(j.name)} &bull; <strong>Service:</strong> ${esc(j.svc)} (${esc(j.size)})</p>
+    <p><strong>Total Quote:</strong> ${fmt(j.quote)} &bull; <strong>Paid:</strong> ${fmt(j.paid)} &bull; <strong>Balance Due:</strong> ${fmt(Math.max(0,j.quote-j.paid))}</p>
+    ${IS_DEMO_BUILD ? '<p style="color:#DC2626;font-weight:700;">DEMO PREVIEW ONLY — Printable PDF Unlocked With Purchase</p>' : ''}
+  </div>`;
+  document.getElementById("invModal").classList.add("open");
+};
+window.printInv = () => { if(demoBlocked("Print Invoice PDF"))return; window.print(); };
+window.exportJobsCSV = () => {
+  if(demoBlocked("CSV Export"))return;
+  const rows = [["Client","Service","Size","Quote","Paid","Balance"], ...state.jobs.map(j=>[j.name,j.svc,j.size,j.quote,j.paid,Math.max(0,j.quote-j.paid)])];
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="CleanFlow-Jobs.csv"; a.click();
+};
+window.downloadJSON = () => { if(demoBlocked("JSON Backup"))return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="CleanFlow-Backup.json"; a.click(); };
+window.resetAll = () => { if(demoBlocked("Reset"))return; localStorage.removeItem(DB_NAME); state=emptyState(); renderAll(); document.getElementById("setupModal").classList.add("open"); };
+
+window.renderAll = () => {
+  document.getElementById("sideBiz").textContent = state.bizName;
+  const rev = state.jobs.reduce((s,j)=>s+Number(j.paid),0);
+  const due = state.jobs.reduce((s,j)=>s+Math.max(0,j.quote-j.paid),0);
+  const crewTot = state.crew.reduce((s,c)=>s+Number(c.paid),0);
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi"><small>Collected Revenue</small><strong style="color:var(--green)">${fmt(rev)}</strong><span>${state.jobs.length} active bookings</span></div>
+    <div class="kpi"><small>Unpaid Balances</small><strong style="color:${due?'var(--red)':'var(--green)'}">${fmt(due)}</strong><span>Pending client payments</span></div>
+    <div class="kpi"><small>Cleaner 1099 Payouts</small><strong>${fmt(crewTot)}</strong><span>${state.crew.length} team members</span></div>
+    <div class="kpi"><small>Est. Route Profit</small><strong>${fmt(Math.max(0,rev-crewTot))}</strong><span>After crew payouts</span></div>`;
+  const rowSt = j => { const b=Math.max(0,j.quote-j.paid); return b===0?'<span class="badge b-ok">PAID</span>':(j.paid>0?'<span class="badge b-warn">PARTIAL</span>':'<span class="badge b-red">UNPAID</span>'); };
+  document.getElementById("recentBody").innerHTML = state.jobs.map(j=>`<tr><td><strong>${esc(j.name)}</strong></td><td>${esc(j.svc)}</td><td>${esc(j.size)}</td><td>${fmt(j.quote)}</td><td>${fmt(j.paid)}</td><td>${fmt(Math.max(0,j.quote-j.paid))}</td><td>${rowSt(j)}</td><td><button type="button" class="btn btn-sm btn-wa" onclick="sendCleanWhatsApp(${j.id})">WhatsApp</button> <button type="button" class="btn btn-sm" onclick="openInv(${j.id})">PDF</button></td></tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted);">Create your first cleaning quote above!</td></tr>`;
+  document.getElementById("jobsBody").innerHTML = state.jobs.map(j=>`<tr><td><strong>${esc(j.name)}</strong></td><td>${esc(j.svc)}</td><td>${fmt(j.quote)}</td><td>${fmt(j.paid)}</td><td>${fmt(Math.max(0,j.quote-j.paid))}</td><td>${rowSt(j)}</td><td>${j.paid<j.quote?`<button type="button" class="btn btn-sm btn-primary" onclick="markPaidFull(${j.id})">Mark Paid</button>`:"Complete"}</td></tr>`).join("") || `<tr><td colspan="7" style="color:var(--muted);">No jobs yet.</td></tr>`;
+  document.getElementById("crewBody").innerHTML = state.crew.map(c=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.role)}</td><td>${fmt(c.paid)}</td><td><span class="badge ${c.paid>=600?'b-red':'b-ok'}">${c.paid>=600?'1099 REQUIRED':'UNDER $600'}</span></td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted);">No cleaner payouts logged.</td></tr>`;
+};
+
+loadState();
+document.body.classList.toggle("dark", Boolean(state.dark));
+if(IS_DEMO_BUILD) document.getElementById("demoBanner").classList.add("show");
+if(!IS_DEMO_BUILD && !state.setupComplete) document.getElementById("setupModal").classList.add("open");
+calcClean(); renderAll();
+</script></body></html>
